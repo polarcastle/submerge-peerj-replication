@@ -1,0 +1,68 @@
+{
+  "status": "quality_protocol_audit_pass",
+  "model": "models_local/qwen25-3b-instruct",
+  "n_samples": 200,
+  "full_attention_layers": 36,
+  "state_records_checked_per_arm": 7200,
+  "native_exact_token_match_rate": 1.0,
+  "native_exact_text_match_rate": 1.0,
+  "native_mean_task_score_delta": 0.0,
+  "native_gpu_memory_used_mib_max": 9374,
+  "memory_gate_pass": true,
+  "whole_card_memory_observation_mib": {
+    "full": 10992,
+    "continuous": 11562,
+    "release": 9862
+  },
+  "natural_eos_decode_counts_checked": true,
+  "arms": {
+    "full": {
+      "state_records": 7200,
+      "compressed_bytes": 34588205568,
+      "dense_reference_bytes": 38585659392,
+      "compressed_over_dense": 0.8964005310006754,
+      "min_request_layer_ratio": 0.880069249570019,
+      "max_request_layer_ratio": 0.9275328330206379
+    },
+    "continuous": {
+      "state_records": 7200,
+      "compressed_bytes": 34560142848,
+      "dense_reference_bytes": 38553587712,
+      "compressed_over_dense": 0.8964183335197876,
+      "min_request_layer_ratio": 0.8800729232720355,
+      "max_request_layer_ratio": 0.9281309297912713
+    },
+    "release": {
+      "state_records": 7200,
+      "compressed_bytes": 34560142848,
+      "dense_reference_bytes": 0,
+      "compressed_over_dense": null,
+      "min_request_layer_ratio": null,
+      "max_request_layer_ratio": null
+    }
+  },
+  "release_compressed_equals_continuous_for_every_request_layer": true,
+  "release_dense_reference_bytes": 0,
+  "logical_accounting": {
+    "aggregate_compressed_over_dense": 0.8964183335197876,
+    "min_request_layer_compressed_over_dense": 0.8800729232720355,
+    "max_request_layer_compressed_over_dense": 0.9281309297912713,
+    "scope": "includes per-request K/V bases; logical bytes, not physical pool or stable capacity"
+  },
+  "sample_separation": {
+    "development_root": null,
+    "sample_id_overlap": [],
+    "prompt_content_overlap_with_development": null,
+    "sample_level_holdout_only": false,
+    "rank_or_threshold_reselection": false
+  },
+  "source_sha256": {
+    "protocol": "f821f93f83daf2fea311675ae5888505f08c7c4b10e07e3ca9d822b96f9cde05",
+    "comparison": "a58488ca0b4bc19742e2fcc8a0607efe6405023daf1f622cef015a33c119c4f9",
+    "native_comparison": "3a4f446d5ff632b6f655ce7dcf88c6ece3a4691f9603a35befc9c063b5edca22"
+  },
+  "task_metric_gate_not_frozen": true,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false,
+  "scope": "bounded LongBench-derived quality; not the full official benchmark or publication-readiness claim"
+}

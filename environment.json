@@ -1,0 +1,24 @@
+{
+  "captured_at": "2026-12-05T09:45:46.280541+00:00",
+  "python": "3.12.4 | packaged by Anaconda, Inc. | (main, Jun 18 2024, 15:12:24) [GCC 11.2.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.15.1",
+    "sentence-transformers": "6.0.0",
+    "faiss-cpu": "1.15.0",
+    "datasets": "5.0.1",
+    "scipy": "1.18.0",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5"
+  },
+  "cuda_runtime": "12.8",
+  "gpu": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 5080",
+    "total_memory_bytes": 16587751424,
+    "capability": "12.0",
+    "memory_allocated_bytes": 0,
+    "memory_reserved_bytes": 0
+  }
+}
