@@ -1,0 +1,108 @@
+{
+ "n_pairs": 900,
+ "n_same_doc": 60,
+ "n_cross_doc": 840,
+ "curve": [
+  {
+   "tau": 0.65,
+   "same_doc_accept_rate": 1.0,
+   "cross_doc_accept_rate": 0.25357142857142856,
+   "n_same_accepted": 60,
+   "n_cross_accepted": 213
+  },
+  {
+   "tau": 0.7,
+   "same_doc_accept_rate": 1.0,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 60,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.75,
+   "same_doc_accept_rate": 1.0,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 60,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.8,
+   "same_doc_accept_rate": 1.0,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 60,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.85,
+   "same_doc_accept_rate": 1.0,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 60,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.9,
+   "same_doc_accept_rate": 1.0,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 60,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.93,
+   "same_doc_accept_rate": 0.8333333333333334,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 50,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.95,
+   "same_doc_accept_rate": 0.55,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 33,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.97,
+   "same_doc_accept_rate": 0.3,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 18,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.99,
+   "same_doc_accept_rate": 0.08333333333333333,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 5,
+   "n_cross_accepted": 0
+  },
+  {
+   "tau": 0.997,
+   "same_doc_accept_rate": 0.08333333333333333,
+   "cross_doc_accept_rate": 0.0,
+   "n_same_accepted": 5,
+   "n_cross_accepted": 0
+  }
+ ],
+ "zero_cross_acceptance": {
+  "max_same_doc_accept_rate": 1.0,
+  "tau_range": [
+   0.7,
+   0.997
+  ]
+ },
+ "same_doc_s_bar": {
+  "n": 60,
+  "min": 0.9071494051151805,
+  "p25": 0.9390727906591363,
+  "median": 0.9575323089957237,
+  "p75": 0.9733634495900737,
+  "max": 1.000000086509519
+ },
+ "cross_doc_s_bar": {
+  "n": 840,
+  "min": 0.6056538886494107,
+  "p25": 0.6218348894682195,
+  "median": 0.633312044872178,
+  "p75": 0.6500692512426112,
+  "max": 0.6750947870314121
+ },
+ "source": "/tmp/e20_merged.jsonl"
+}

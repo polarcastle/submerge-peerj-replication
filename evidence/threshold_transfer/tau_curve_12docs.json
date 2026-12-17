@@ -1,0 +1,108 @@
+{
+  "n_pairs": 624,
+  "n_same_doc": 36,
+  "n_cross_doc": 588,
+  "curve": [
+    {
+      "tau": 0.65,
+      "same_doc_accept_rate": 1.0,
+      "cross_doc_accept_rate": 0.2687074829931973,
+      "n_same_accepted": 36,
+      "n_cross_accepted": 158
+    },
+    {
+      "tau": 0.7,
+      "same_doc_accept_rate": 1.0,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 36,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.75,
+      "same_doc_accept_rate": 1.0,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 36,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.8,
+      "same_doc_accept_rate": 1.0,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 36,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.85,
+      "same_doc_accept_rate": 1.0,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 36,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.9,
+      "same_doc_accept_rate": 1.0,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 36,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.93,
+      "same_doc_accept_rate": 0.8333333333333334,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 30,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.95,
+      "same_doc_accept_rate": 0.5277777777777778,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 19,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.97,
+      "same_doc_accept_rate": 0.25,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 9,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.99,
+      "same_doc_accept_rate": 0.08333333333333333,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 3,
+      "n_cross_accepted": 0
+    },
+    {
+      "tau": 0.997,
+      "same_doc_accept_rate": 0.08333333333333333,
+      "cross_doc_accept_rate": 0.0,
+      "n_same_accepted": 3,
+      "n_cross_accepted": 0
+    }
+  ],
+  "zero_cross_acceptance": {
+    "max_same_doc_accept_rate": 1.0,
+    "tau_range": [
+      0.7,
+      0.997
+    ]
+  },
+  "same_doc_s_bar": {
+    "n": 36,
+    "min": 0.9071494051151805,
+    "p25": 0.9388543114893966,
+    "median": 0.9559765064881908,
+    "p75": 0.9696557766033543,
+    "max": 1.000000086509519
+  },
+  "cross_doc_s_bar": {
+    "n": 588,
+    "min": 0.6101624733871884,
+    "p25": 0.623253153430091,
+    "median": 0.6374855385058456,
+    "p75": 0.6512478403747082,
+    "max": 0.6750947870314121
+  },
+  "source": "/tmp/e20_calib_4b/samples.jsonl"
+}
