@@ -1,6 +1,6 @@
 # SubMerge release candidate
 
-This package contains the source code and selected derived records needed to reproduce one central result from the SubMerge manuscript: the 200-sample untruncated Qasper QA-F1 comparison. It is a local release candidate prepared for public deposition.
+This package contains the source code and selected derived records needed to reproduce one central result from the SubMerge manuscript: the 200-sample untruncated Qasper QA-F1 comparison. The public repository is https://github.com/polarcastle/submerge-peerj-replication and the immutable release is tag v1.0.1.
 
 ## Contents
 
@@ -36,4 +36,4 @@ No third-party dataset files, model weights, environment secrets, caches, or lar
 
 ## Publication status
 
-This directory is the curated local release candidate. A public repository URL, immutable release tag, and persistent archive identifier must be created by the authors or a repository maintainer before the manuscript's Data and Code Availability statement can be made factual. Author identities and CRediT roles are supplied by the corresponding author.
+This repository is publicly accessible and tag v1.0.1 is the immutable version cited in the manuscript. Author identities and CRediT roles are supplied by the corresponding author in the submission metadata; they are not inferred from the repository owner.
