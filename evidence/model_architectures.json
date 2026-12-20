@@ -1,0 +1,83 @@
+{
+  "description": "Architecture and evaluation-scope matrix for models used in the manuscript. KV bytes are recomputed as 2 tensors x full-attention layers x KV heads x head dimension x 2-byte BF16 elements.",
+  "models": [
+    {
+      "name": "Qwen3.5-4B",
+      "architecture": "hybrid Gated DeltaNet plus full attention",
+      "num_layers": 32,
+      "full_attention_layers": 8,
+      "query_heads": 16,
+      "kv_heads": 4,
+      "head_dim": 256,
+      "rope": "partial_rotary_factor=0.25; rope_theta=10000000",
+      "inference_dtype": "BF16",
+      "kv_bytes_per_token": 32768,
+      "quality_scope": "Main six-task LongBench/RULER/WikiText-2 evaluation and a separate 24-sample bounded QA pilot",
+      "system_scope": "Logical storage, analytic capacity, and exploratory prototype serving; no physical-memory or production gain",
+      "sources": [
+        "evidence/model_config.json",
+        "evidence/models/qwen35_4b_config_assert.json"
+      ]
+    },
+    {
+      "name": "Qwen3.5-2B",
+      "architecture": "hybrid Gated DeltaNet plus full attention",
+      "num_layers": 24,
+      "full_attention_layers": 6,
+      "query_heads": 8,
+      "kv_heads": 2,
+      "head_dim": 256,
+      "rope": "partial_rotary_factor=0.25",
+      "inference_dtype": "BF16",
+      "kv_bytes_per_token": 12288,
+      "quality_scope": "24-sample bounded QA pilot and 512-token CPU threshold-transfer checks",
+      "system_scope": "Bounded implementation and cache checks; no complete quality or production serving evaluation",
+      "sources": [
+        "evidence/models/qwen35_2b_config_check.json",
+        "Qwen/Qwen3.5-2B"
+      ]
+    },
+    {
+      "name": "Qwen2.5-3B-Instruct",
+      "architecture": "standard full-attention Transformer; use_sliding_window=false",
+      "num_layers": 36,
+      "full_attention_layers": 36,
+      "query_heads": 16,
+      "kv_heads": 2,
+      "head_dim": 128,
+      "rope": "full rotary; rope_theta=1000000",
+      "inference_dtype": "BF16",
+      "kv_bytes_per_token": 36864,
+      "quality_scope": "200-sample truncated and untruncated Qasper evaluations with fixed ranks 96/128",
+      "system_scope": "Logical-byte ratios and bounded native/output checks; no production serving evaluation",
+      "sources": [
+        "evidence/models/qwen25_3b_model_protocol.json",
+        "evidence/models/qwen25_3b_config.json",
+        "https://hf-mirror.com/Qwen/Qwen2.5-3B-Instruct/raw/main/config.json",
+        "source_revision=aa8e72537993ba99e69dfaafa59ed015b17504d1"
+      ]
+    },
+    {
+      "name": "Qwen2.5-1.5B-Instruct",
+      "architecture": "standard full-attention Transformer; use_sliding_window=false",
+      "num_layers": 28,
+      "full_attention_layers": 28,
+      "query_heads": 12,
+      "kv_heads": 2,
+      "head_dim": 128,
+      "rope": "full rotary; rope_theta=1000000",
+      "inference_dtype": "BF16",
+      "kv_bytes_per_token": 28672,
+      "quality_scope": "16-sample held-out QA pilot and fixed-budget native/dense-reference implementation checks",
+      "system_scope": "Fixed-budget scheduler feasibility and direct backing bytes; no stable-capacity or production serving claim",
+      "sources": [
+        "evidence/models/qwen25_1_5b_evaluation_protocol.json",
+        "evidence/models/qwen25_1_5b_config.json",
+        "https://hf-mirror.com/Qwen/Qwen2.5-1.5B-Instruct/raw/main/config.json",
+        "weight_sha256=dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+      ]
+    }
+  ],
+  "cross_model_limitation": "The evaluation tasks, sample counts, and system protocols differ by model. This matrix documents architecture and evidence scope; it is not a matched cross-model superiority or generalization experiment.",
+  "qwen25_config_access_date": "2026-12-19"
+}

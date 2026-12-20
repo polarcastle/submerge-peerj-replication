@@ -9,7 +9,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from scripts.rev7_vllm_server_bench import (GPUMemoryMonitor, _arrival_offsets,
-                                            _chat_template_arguments, _execute_round,
+                                            _chat_template_arguments, _cpu_offload_arguments,
+                                            _execute_round,
                                             _measurement_summary,
                                             _parse_nvidia_smi_memory,
                                             _percentile, _prompts, _stream_request,
@@ -43,7 +44,10 @@ class _SSEHandler(BaseHTTPRequestHandler):
 
 @contextmanager
 def _server(handler_class):
-    server = ThreadingHTTPServer(("127.0.0.1", 0), handler_class)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", 0), handler_class)
+    except PermissionError as exc:
+        pytest.skip(f"local TCP sockets are not permitted in this environment: {exc}")
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -52,6 +56,16 @@ def _server(handler_class):
         server.shutdown()
         server.server_close()
         thread.join(timeout=2)
+
+
+def test_socket_permission_restriction_is_an_explicit_skip(monkeypatch):
+    def denied(*args):
+        raise PermissionError(1, "Operation not permitted")
+
+    monkeypatch.setattr(sys.modules[__name__], "ThreadingHTTPServer", denied)
+    with pytest.raises(pytest.skip.Exception, match="local TCP sockets"):
+        with _server(_SSEHandler):
+            pass
 
 
 def test_stream_request_reads_ttft_usage_and_output():
@@ -117,8 +131,8 @@ class _CompletionHandler(_SSEHandler):
         self.send_header("Content-Type", "text/event-stream")
         self.send_header("Connection", "close")
         self.end_headers()
-        for text in ("A", "B"):
-            self.wfile.write(f'data: {json.dumps({"choices": [{"text": text}]})}\n\n'.encode())
+        for index, text in enumerate(("A", "B")):
+            self.wfile.write(f'data: {json.dumps({"choices": [{"text": text, "token_ids": [50 + index]}]})}\n\n'.encode())
         usage = {"choices": [], "usage": {"prompt_tokens": 3, "completion_tokens": 2}}
         self.wfile.write(f"data: {json.dumps(usage)}\n\n".encode())
         self.wfile.write(b"data: [DONE]\n\n")
@@ -135,6 +149,11 @@ def test_token_prompt_uses_completions_without_another_chat_template():
     assert record["text"] == "AB"
     assert record["prompt_format"] == "token_ids"
     assert record["prompt_tokens"] == 3
+    with _server(_CompletionHandler) as server:
+        record = _stream_request(server.server_address[1], "test-model", [10, 20, 30], 4,
+                                 "tokens", return_token_ids=True)
+    assert server.received_payload["return_token_ids"] is True
+    assert record["output_token_ids"] == [50, 51]
 
 
 def test_measurement_summary_aggregates_only_successful_requests():
@@ -194,6 +213,14 @@ def test_execute_round_records_reproducible_open_loop_schedule():
     summary = _measurement_summary(records, wall_ms)
     assert summary["n_ok"] == 4
     assert summary["queue_delay_ms"]["p50"] >= 0.0
+
+
+def test_cpu_offload_arguments_are_explicit_and_default_is_unchanged():
+    assert _cpu_offload_arguments(0, "auto") == []
+    assert _cpu_offload_arguments(2.0, "uva") == [
+        "--cpu-offload-gb", "2.0", "--offload-backend", "uva"]
+    with pytest.raises(ValueError, match="non-negative"):
+        _cpu_offload_arguments(-0.1, "auto")
 
 
 def test_negative_prefix_flag_is_accepted_by_benchmark_cli():
@@ -292,3 +319,55 @@ def test_submerge_capture_summary_requires_all_layers_and_counts_logical_bytes(t
     with pytest.raises(RuntimeError, match="invalid SubMerge serving capture"):
         _submerge_capture_summary(tmp_path, "active")
     assert _submerge_capture_summary(tmp_path, "native")["submerge_shadow_records"] is None
+
+
+def test_prefix_first_requires_the_complete_hybrid_protocol(tmp_path):
+    result = subprocess.run([sys.executable, "scripts/rev7_vllm_server_bench.py",
+                             "--submerge_prefix_first", "--out_dir", str(tmp_path)],
+                            capture_output=True, text=True)
+    assert result.returncode == 1
+    assert "prefix-first hybrid requires" in result.stderr
+    help_result = subprocess.run([sys.executable, "scripts/rev7_vllm_server_bench.py",
+                                  "--submerge_prefix_first", "--hybrid_workload", "x", "--help"],
+                                 capture_output=True, text=True)
+    assert help_result.returncode == 0
+    assert "--submerge_prefix_first" in help_result.stdout
+    assert "--hybrid_workload" in help_result.stdout
+
+
+def test_hybrid_schedule_excludes_warmup_from_measurement():
+    from scripts.rev7_vllm_server_bench import _hybrid_schedule
+
+    rows = [{"phase": "warmup", "expected_path": "prefix_only"},
+            {"phase": "measurement", "expected_path": "prefix_only"},
+            {"phase": "measurement", "expected_path": "submerge"},
+            {"phase": "measurement", "expected_path": "submerge"}]
+    assert _hybrid_schedule(rows) == ([0], [1, 2, 3])
+    with pytest.raises(ValueError, match="warmup and measurement"):
+        _hybrid_schedule(rows[1:])
+
+
+def test_eviction_round_submits_target_and_waits_for_reset(monkeypatch, tmp_path):
+    from scripts import rev7_vllm_server_bench as module
+    from submerge.eval import vllm_cache_reset
+
+    calls = []
+
+    def fake_round(port, model, prompts, indices, *args, **kwargs):
+        return ([{"request_id": f"request-{indices[0]}", "status": "ok"}], 1.0, {})
+
+    def fake_reset(control, token_ids, *, submit, timeout_s=30.0):
+        calls.append(list(token_ids))
+        submit()
+        return {"success": True, "target_sha256": "target"}
+
+    monkeypatch.setattr(module, "_execute_round", fake_round)
+    monkeypatch.setattr(vllm_cache_reset, "request_native_prefix_reset", fake_reset)
+    workload = [{"prompt_token_ids": [9], "reset_prefix_cache_before": False},
+                {"prompt_token_ids": [10], "reset_prefix_cache_before": True},
+                {"prompt_token_ids": [11], "reset_prefix_cache_before": True}]
+    records, _, info = module._execute_eviction_round(
+        0, "model", [[9], [10], [11]], [0, 1, 2], workload, tmp_path, 0, 4, True)
+    assert calls == [[10], [11]]
+    assert [row["request_id"] for row in records] == ["request-0", "request-1", "request-2"]
+    assert info["native_prefix_reset_count"] == 2

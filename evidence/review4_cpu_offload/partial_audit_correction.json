@@ -1,0 +1,24 @@
+{
+  "status": "review4_cpu_offload_partial_audit_correction",
+  "date": "2026-12-20",
+  "initial_audit": {
+    "path": "full_partial/cpu_offload_partial_audit.json",
+    "sha256": "029fa619fa27a53c0add0061c380137754af468118635732eee00046784b90e7",
+    "issue": "The fields all_original_path_token_match=false and memory_warning_gate_pass=false combined incomplete-protocol status with the results of completed processes."
+  },
+  "corrected_audit": {
+    "path": "full_partial/cpu_offload_partial_audit_v2.json",
+    "sha256": "9251c310a1cd22c0ed28faab44bd33d53e06836b609845e21ab6dfdf6c5d338b",
+    "completed_arm_processes": 30,
+    "completed_measurement_outputs": 45,
+    "completed_original_path_token_matches": 45,
+    "all_original_path_token_match": true,
+    "all_required_original_path_token_match": false,
+    "completed_processes_memory_warning_gate_pass": true,
+    "memory_warning_gate_pass": false,
+    "max_peak_mib": 14280
+  },
+  "raw_outputs_or_experiment_configuration_changed": false,
+  "initial_audit_retained": true,
+  "five_round_protocol_complete": false
+}

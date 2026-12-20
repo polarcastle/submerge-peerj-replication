@@ -1,0 +1,191 @@
+{
+  "status": "review4_cpu_offload_reader_revision_pass",
+  "main": {
+    "sha256": "0fe46a642a1ea589633d1b0ede4fc33f8dc226acacac93df4c266ebe7383ab98",
+    "paragraphs": 516,
+    "math_objects": 315
+  },
+  "supplement": {
+    "sha256": "5b66ec2887a85980b50d546ad744ea92f8cd73ecd322038661e92cf2c93c108c",
+    "paragraphs": 214,
+    "math_objects": 0
+  },
+  "pdf": {
+    "SubMerge_PeerJ_Computer_Science_revised_r6.pdf": {
+      "sha256": "82ca7c2012ede2b9749c455a9b8b4eb4f78eac177d8315532674ac02d26aefeb",
+      "pages": 27
+    },
+    "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r6.pdf": {
+      "sha256": "1dafdb3ef52e4294eeb61e8f74737498c4076b09cf2603760b4d0bc685f9241c",
+      "pages": 16
+    }
+  },
+  "response_sha256": "4f562e916ef04d564a5dab88bb338c6d4cc02560a9e909377b82e8b7d90845e7",
+  "reader_revision": {
+    "sha256": "0fe46a642a1ea589633d1b0ede4fc33f8dc226acacac93df4c266ebe7383ab98",
+    "abstract_words": 257,
+    "highlights_words": 76,
+    "main_body_words": 8947,
+    "main_body_with_tables_words": 9686,
+    "word_count_convention": "Abstract excludes keywords; main body covers Sections 1–6 narrative, captions and algorithms, excluding table cells, acknowledgements, references and declarations.",
+    "reference_count": 50,
+    "uncited_references": [],
+    "headings": [
+      "Abstract",
+      "Highlights",
+      "1. Introduction",
+      "2. Background and Related Work",
+      "3. Materials & Methods",
+      "4. Results",
+      "5. Discussion",
+      "6. Conclusions",
+      "Acknowledgements",
+      "References",
+      "Additional information and declarations"
+    ],
+    "tables_in_main_body": 8,
+    "figures": 7,
+    "math_objects": 315,
+    "typography": {
+      "algorithm_titles": [
+        "Algorithm 1 (member-side encoding of corrections and residuals).",
+        "Algorithm 2 (SubMerge online serving pipeline)."
+      ],
+      "algorithm_line_counts": [
+        20,
+        20
+      ],
+      "algorithm_max_line_lengths": [
+        72,
+        72
+      ],
+      "algorithm_font": "Consolas 9.5 pt",
+      "body_font": "Times New Roman 11 pt",
+      "heading_fonts": "Calibri 16/13 pt",
+      "math_explicit_fonts": {
+        "Cambria Math": 1133,
+        "inherit": 4
+      },
+      "math_objects": 315
+    },
+    "checks": {
+      "abstract_250_350_words": true,
+      "main_body_8000_10000_words": true,
+      "references_50_90": true,
+      "all_references_cited": true,
+      "reader_roadmap": true,
+      "logical_representation_definition": true,
+      "policy_screen_not_quality_certificate": true,
+      "algorithm_details_retained": true,
+      "comparison_and_ablation_retained": true,
+      "historical_diagnostics_demoted": true,
+      "algorithm_order_and_titles": true,
+      "algorithm_reference_mapping": true,
+      "two_algorithm_blocks": true,
+      "algorithm_explicit_20_lines": true,
+      "algorithm_lines_ascii": true,
+      "algorithm_lines_max_88_chars": true,
+      "algorithm_verbatim_style": true,
+      "algorithm_consolas_9_5_pt": true,
+      "algorithm_blocks_keep_together": true,
+      "body_times_11_pt": true,
+      "headings_calibri_16_13_pt": true,
+      "algorithm_base_defined": true,
+      "algorithm_native_prefix_branch": true,
+      "math_objects_315": true,
+      "math_objects_nonempty": true,
+      "math_explicit_font_cambria": true,
+      "fig3_stray_times_removed": true,
+      "pdf_20_28_pages": true,
+      "seven_figures_visually_reviewed": true,
+      "visual_audit_matches_current_documents": true,
+      "fig2_layout_pass": true,
+      "fig2_no_measured_intersection": true,
+      "fig2_embedded_source_match": true,
+      "fig5_embedded_source_match": true,
+      "figure_values_and_runtime_unchanged": true
+    },
+    "pdf_sha256": "82ca7c2012ede2b9749c455a9b8b4eb4f78eac177d8315532674ac02d26aefeb",
+    "pdf_pages": 27,
+    "figure_revision": {
+      "visual_audit_sha256": "50b1ea084fd13c37239fda25cdac5ff83a9543e4d080aaf4492745343f5ef557",
+      "fig2_layout_audit_sha256": "94169e5f38b1a430288702d94e85b285423071771e6269773fdd01d01d0c6e90",
+      "fig2_embedded_sha256": "9dae3d88454e0361529de2b7bc9b59b34f025a749858069a754fe5d0fa6588af",
+      "fig5_embedded_sha256": "529f45cd1a57af275da4dde70fc4ef881ccc7078f092e9e4407cb0ee2055db29"
+    },
+    "status": "reader_revision_format_pass"
+  },
+  "tests": {
+    "local": {
+      "passed": 465,
+      "skipped": 3
+    },
+    "remote": {
+      "passed": 467,
+      "skipped": 1
+    }
+  },
+  "smoke_audit_sha256": "a280d588e356fc36e740ac630f67d48cf7525c70b44ff4c281625d89a23bc500",
+  "partial_audit_sha256": "9251c310a1cd22c0ed28faab44bd33d53e06836b609845e21ab6dfdf6c5d338b",
+  "memory_only_audit_sha256": "3f1cdb944bebf1ee41bd7ad8fbd35980c0e906665b55d3523776507de209d431",
+  "smoke_status": "review4_cpu_offload_smoke_pass",
+  "partial_status": "review4_cpu_offload_runtime_repeats_partial",
+  "memory_only_status": "review4_cpu_offload_memory_only_pass",
+  "original_failed_arm_peak_mib": 14354,
+  "offload_failed_arm_peak_mib": 14208,
+  "mandatory_review_closure": {
+    "single_generator_and_c1_scope": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "closed_set_retrieval": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "frozen_policy_screening": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "logical_not_physical_memory": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "direct_fullkv_quality": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "matched_kivi": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "closed_similarity_interval": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "within_generator_bootstrap": {
+      "status": "fully_addressed",
+      "missing_text_evidence": []
+    },
+    "repeated_runtime_statistics": {
+      "status": "partially_addressed",
+      "reason": "Two original sliced rounds and targeted memory controls are reported; five rounds remain incomplete by protocol and user-directed scope."
+    },
+    "immutable_release_or_doi": {
+      "status": "current_state_accepted",
+      "reason": "The user has decided to proceed with the current r6 working set; no new immutable tag, release or DOI is claimed."
+    }
+  },
+  "mandatory_review_summary": {
+    "fully_addressed": 8,
+    "partially_addressed": 1,
+    "current_state_accepted": 1
+  },
+  "five_round_protocol_complete": false,
+  "offload_timing_included_in_runtime_statistics": false,
+  "dense_reference_retained": true,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false,
+  "immutable_release_or_doi_created": false,
+  "tqa_license_audit_sha256": "60d593f573737fd1632c33613ab756cddf2ff8cf8147dd5ee4145937b2ac7cef",
+  "tqa_license_conflict_resolved": false
+}

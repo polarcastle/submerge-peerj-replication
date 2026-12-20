@@ -1,0 +1,61 @@
+{
+  "experiment": "e16_dense_qwen25_instruct_heldout_evaluation_v1",
+  "date": "2026-12-13",
+  "out_dir": "results_rev7/e16_dense_qwen25_instruct/long_quality_eval_v1",
+  "source_development": "results_rev7/e16_dense_qwen25_instruct/long_quality_serial_dev",
+  "source_development_audit_sha256": "5b63ef4d53113fb7a1dab20c940734cc2b1275df2028350ba0ceedae011727ae",
+  "development_conclusion": "The development output-agreement gate failed. No rank, task, threshold or sample is selected for this evaluation based on a favorable outcome.",
+  "model": "models_local/qwen25-1_5b-instruct",
+  "source_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "weight_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "architecture": "SubmergeTransformersForCausalLM",
+  "tasks": [
+    "hotpotqa",
+    "qasper"
+  ],
+  "n_per_task": 8,
+  "n_samples": 16,
+  "split": "evaluation",
+  "sample_offset": 8,
+  "sample_separation": "Development used IDs 0-3 in each task. Evaluation uses IDs 8-15; IDs 4-7 are a gap. This is sample-level holdout, not an independent dataset or source-document partition.",
+  "selection_policy": "Frozen before any evaluation generation; do not inspect, discard or reorder evaluation samples to improve results. No rank selection or threshold tuning is allowed on this split.",
+  "max_input_tokens": 2048,
+  "max_new_tokens": 64,
+  "max_model_len": 4096,
+  "max_num_seqs": 1,
+  "request_batch_mode": "serial_memory_fallback",
+  "synchronized_prefill_requests": 1,
+  "rK": 96,
+  "rV": 128,
+  "allow_eos": true,
+  "decoding": "greedy with explicit SamplingParams; repetition_penalty=1.0",
+  "output_agreement_threshold": 0.90,
+  "absolute_task_metric_gate": null,
+  "paired_bootstrap": {
+    "minimum_samples": 16,
+    "n_boot": 2000,
+    "seed": 42,
+    "stratified_by_task": true,
+    "scope": "Bounded task-stratified paired intervals; small-sample uncertainty remains and no publication-grade superiority is implied."
+  },
+  "memory_warning_mib": 14336,
+  "memory_redline_mib": 16384,
+  "memory_observation_scope": "whole-card nvidia-smi samples every 0.5s; not process-only peak or stable capacity",
+  "native_reference": {
+    "script": "scripts/rev7_vllm_native_reference.py",
+    "same_workload_protocol_and_batch_size": true,
+    "submerge_registration": false,
+    "required_before_compressed_arms": true,
+    "raw_engine_scheduling_instrumented": false
+  },
+  "stop_conditions": [
+    "invalid or nonsensical FullKV/native baseline output",
+    "sample identity or workload mismatch",
+    "memory observation above the warning line; stop subsequent arms with this configuration",
+    "state lifecycle or same-schedule audit failure"
+  ],
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false,
+  "springer_publication_readiness_claim_allowed": false,
+  "external_data_uploaded": false
+}

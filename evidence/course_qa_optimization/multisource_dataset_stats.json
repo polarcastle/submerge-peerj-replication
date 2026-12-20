@@ -1,0 +1,57 @@
+{
+  "n_documents": 12,
+  "n_questions": 48,
+  "n_reviews": 0,
+  "n_courses": 12,
+  "course_splits": {
+    "synthetic_multisource_course_00": "validation",
+    "synthetic_multisource_course_01": "validation",
+    "synthetic_multisource_course_02": "validation",
+    "synthetic_multisource_course_03": "validation",
+    "synthetic_multisource_course_04": "validation",
+    "synthetic_multisource_course_05": "validation",
+    "synthetic_multisource_course_06": "validation",
+    "synthetic_multisource_course_07": "validation",
+    "synthetic_multisource_course_08": "validation",
+    "synthetic_multisource_course_09": "validation",
+    "synthetic_multisource_course_10": "validation",
+    "synthetic_multisource_course_11": "validation"
+  },
+  "questions_with_two_approvals": 0,
+  "question_type_counts": {
+    "fact": 12,
+    "calculation": 12,
+    "concept": 12,
+    "open": 12
+  },
+  "source_type_counts": {
+    "synthetic_unique_text": 48
+  },
+  "formal_review_gate_pass": false,
+  "config_hash": "baf2d4457c8b1f9504f10c1ea3bc1b5d2ff1b024d38360ef3ba2baa4c5bb638a",
+  "n_requests": 480,
+  "n_pairs": 408,
+  "n_cohorts": 348,
+  "n_workload_rows": 240,
+  "pairs_by_split_and_type": {
+    "validation:C1_same_document": 96,
+    "validation:C2_same_document_lead": 96,
+    "validation:C3_same_document_shift": 96,
+    "validation:C6_cross_tenant": 96,
+    "validation:C8_unrelated_document": 24
+  },
+  "requests_by_split_and_length": {
+    "validation:16384": 120,
+    "validation:2048": 120,
+    "validation:4096": 120,
+    "validation:8192": 120
+  },
+  "context_policy": "shared_document",
+  "shared_context_groups": 48,
+  "primary_questions": {
+    "validation": 48
+  },
+  "length_panel_rows": {
+    "validation": 192
+  }
+}

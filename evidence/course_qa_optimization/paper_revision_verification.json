@@ -1,0 +1,48 @@
+{
+  "status": "peerj_revision_verification_pass",
+  "main": {
+    "docx": "SubMerge_PeerJ_Computer_Science_revised.docx",
+    "pdf": "SubMerge_PeerJ_Computer_Science_revised.pdf",
+    "pages": 31,
+    "paragraphs": 407,
+    "tables": 5,
+    "math_objects": 317,
+    "abstract_words": 212,
+    "docx_sha256": "8de0b72529dd69b9aeea3dcec38b8e6675967909366863286d5cee5e4d6d9234",
+    "pdf_sha256": "748f5d616ea0e061f2d02633a3a1c27337c76c1e387196d82452939a2c38003c"
+  },
+  "supplementary_information": {
+    "docx": "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised.docx",
+    "pdf": "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised.pdf",
+    "pages": 6,
+    "paragraphs": 184,
+    "s9_present": true,
+    "docx_sha256": "83ac30665f92aaeaad968e921b937f90ba31bb1efaec484204d6e271b4d038f1",
+    "pdf_sha256": "4629774f8668765166bb37e0c7c4817648d6935d8bf22331b2def26fa17f8fc9"
+  },
+  "originals_preserved": true,
+  "formula_object_count_preserved": true,
+  "historical_primary_savings_removed_from_current_main": true,
+  "targeted_evidence_present": true,
+  "external_failures_retained": true,
+  "figure_sha256": "c9a67740faeae036d1666508e3437b9081641aa89d31024fd73a538f3e96235f",
+  "embedded_figure_matches": true,
+  "local_pytest": "404 passed, 2 skipped",
+  "remote_pytest": "405 passed, 1 skipped",
+  "review_environment_separate": true,
+  "immutable_release_claimed": false,
+  "ai_disclosure_updated_for_programmatic_figure": true,
+  "visual_spotcheck": {
+    "main_pages": [1, 19, 20, 21, 26, 28],
+    "supplementary_pages": [6],
+    "result": "no clipping or unintended overlap observed in the inspected pages"
+  },
+  "automated_pdf_quick_audit": {
+    "used_as_gate": false,
+    "reason": "The formula-heavy, line-numbered PDF generated many automated block-overlap warnings; actual page images were inspected separately. The first run also used an incorrect Chinese input-language setting and was preserved before the corrected English run.",
+    "reports": [
+      "results_rev7/course_qa_paper_revision/quick_audit.md",
+      "results_rev7/course_qa_paper_revision/quick_audit_en.md"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "sliced_protocol_provenance_correction",
+  "date": "2026-12-20",
+  "source_run": "results_rev7/course_qa_v1/optimization_v6/review4_closure_v1",
+  "source_protocol_sha256": "329e85ca4f9d2244a3e165b4f00b012df58db47d99fef5ff53e5b36b376f7dc2",
+  "original_failed_arm_label": "round_03/micro_03/submerge_only",
+  "actual_failed_arm": "round_03/micro_03/hybrid",
+  "actual_failed_summary_sha256": "b2cb410bf7f5db968a8ee2fc77fa0a2de0f7b756a5cabb7934b195b63cfe048d",
+  "actual_hybrid_peak_mib": 14354,
+  "actual_submerge_only_peak_mib": 14252,
+  "submerge_only_summary_sha256": "4b6fc5b14252da59443ac6e97f9aece073d35cc810938e3b87e871b9158a175e",
+  "correction": "The original trigger label named submerge_only. The preserved raw summaries show that hybrid reached 14354 MiB, while submerge_only reached 14252 MiB. Hybrid is the actual warning-line failure.",
+  "experiment_inputs_or_schedule_changed": false,
+  "runtime_protocol_parameters_changed": false,
+  "original_protocol_retained": true,
+  "physical_memory_saving_claimed": false
+}

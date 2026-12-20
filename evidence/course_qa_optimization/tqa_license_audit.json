@@ -1,0 +1,30 @@
+{
+  "status": "tqa_license_conflict_verified_noncommercial_use_only",
+  "verified_at": "2026-12-20",
+  "dataset": "AI2 Textbook Question Answering (TQA)",
+  "registry": {
+    "url": "https://registry.opendata.aws/allenai-tqa/",
+    "observed_license": "CC BY-SA",
+    "version_specified": false
+  },
+  "archive": {
+    "url": "https://ai2-public-datasets.s3.amazonaws.com/tqa/tqa_train_val_test.zip",
+    "sha256": "56cc8bc6deb8b841b65cb1e5679948d4610bf12fa175a0342f7a427e812e0da5",
+    "bytes": 1756935955,
+    "readme_member": "tqa_train_val_test/README.md",
+    "readme_sha256": "1c7c761d7d382b4e37eef4073eb8b47c42b7686e9b99a4682f7aaffa105e73e6",
+    "readme_bytes": 10337,
+    "source_excerpt": "This dataset was constructed in large part from material freely available as part of ck12's open-source science curriculum. It is distributed under a Creative Commons Attribution – Non-Commerical 3.0 license.",
+    "note": "The spelling Non-Commerical is preserved from the bundled README. The archive was read locally and was not uploaded or redistributed."
+  },
+  "historical_metadata": {
+    "initial_conversion_log": "results_rev7/course_qa_v1/logs/remote_tqa_convert.log",
+    "initial_label": "CC BY-SA 4.0 from the registry",
+    "later_label": "CC BY-NC 3.0 according to the bundled README",
+    "correction_scope": "Later source manifests disclose both labels and use the stricter non-commercial interpretation. Historical records are retained rather than rewritten."
+  },
+  "conflict_resolved": false,
+  "current_use_interpretation": "CC BY-NC 3.0 non-commercial terms",
+  "third_party_archive_or_dataset_redistributed_in_package": false,
+  "public_redistribution_requires_author_rights_review": true
+}

@@ -1,0 +1,31 @@
+{
+  "status": "model_config_2b_check_pass",
+  "model": "models_local/qwen35-2b",
+  "source": "Qwen/Qwen3.5-2B",
+  "download_endpoint": "https://hf-mirror.com",
+  "num_hidden_layers": 24,
+  "full_attention_layers": [
+    3,
+    7,
+    11,
+    15,
+    19,
+    23
+  ],
+  "num_attention_heads": 8,
+  "num_key_value_heads": 2,
+  "head_dim": 256,
+  "partial_rotary_factor": 0.25,
+  "kv_bytes_per_token": 12288,
+  "weight_files": [
+    "model.safetensors-00001-of-00001.safetensors"
+  ],
+  "weight_bytes_total": 4548221488,
+  "weight_dtypes": [
+    "BF16",
+    "F32"
+  ],
+  "prompt_tokens_with_thinking_disabled": 212,
+  "config_sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4",
+  "tokenizer_config_sha256": "49e2b6e395f959f077f1e992b338919c0d4a9732fc6e613995e06557f843500c"
+}

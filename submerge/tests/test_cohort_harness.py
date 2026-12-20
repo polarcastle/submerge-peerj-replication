@@ -18,8 +18,8 @@ import torch
 from submerge.compress.svd_compressor import SVDCompressor
 from submerge.cache.submerge_cache import CompressedKVLayer
 from submerge.eval.cohort_harness import (CohortHarness, FullKVCohortHarness, admit_by_budget,
-                                          full_cache_num_bytes, spectral_energy_per_token,
-                                          _json_safe)
+                                          full_cache_num_bytes, private_value_basis_num_bytes,
+                                          spectral_energy_per_token, _json_safe)
 from transformers.cache_utils import DynamicCache
 
 torch.manual_seed(42)
@@ -185,17 +185,19 @@ def test_m1_degenerate_equals_independent_compression():
         c.compress_prefill(K, V)
         ref += c.num_bytes()
     assert g.group_total_bytes == ref == st.req_bytes
-    # 五分量：shared_basis_amortized = Key 基字节；master_cache = 其余
+    # 七分量：共享 Key 基与逐请求 Value 基分别列出
     basis_bytes = sum(c.key_basis.numel() * c.key_basis.element_size()
                       for c in st.req.compressors.values())
     assert st.breakdown["shared_basis_amortized"] == basis_bytes
-    assert st.breakdown["master_cache"] == ref - basis_bytes
+    private_value_bytes = private_value_basis_num_bytes(st.cache)
+    assert st.breakdown["private_value_basis"] == private_value_bytes
+    assert st.breakdown["master_cache"] == ref - basis_bytes - private_value_bytes
     assert sum(st.breakdown.values()) == st.req_bytes
     assert g.kv_equiv_bytes_per_token() == ref / T
 
 
-def test_forced_hit_five_component_reconciliation():
-    """合成群组（同文档复制+小扰动）强制命中；五分量之和=总量（组与成员两级）。"""
+def test_forced_hit_seven_component_reconciliation():
+    """合成群组（同文档复制+小扰动）强制命中；七分量之和=总量（组与成员两级）。"""
     kv_data: dict = {}
     cohort = _make_cohort("c1", "docB", 3, kv_data)
     h = _make_harness(kv_data)
@@ -210,7 +212,7 @@ def test_forced_hit_five_component_reconciliation():
         zv = sum(c.Z_V.numel() * 2 for c in st.req.compressors.values())
         assert st.breakdown["value_latent"] == zv
         assert st.deltaC_rank_rc == max(1, round(0.15 * R))
-    # 组级对账：五分量之和 = 组总等效字节
+    # 组级对账：七分量之和 = 组总等效字节
     five = g.bytes_breakdown_sum()
     assert sum(five.values()) == g.group_total_bytes
     assert all(v >= 0 for v in five.values())
@@ -238,7 +240,7 @@ def test_fallback_paths_coarse_and_fine_reject():
     # 回退成员字节 = 其 cache num_bytes（无残差不过计）；分量全额入 master_cache
     for st in (st_fine, st_coarse):
         assert st.req_bytes == st.cache.num_bytes()
-        assert st.breakdown["master_cache"] == st.req_bytes
+        assert st.breakdown["master_cache"] == st.req_bytes - private_value_basis_num_bytes(st.cache)
         assert sum(st.breakdown.values()) == st.req_bytes
     assert sum(g.bytes_breakdown_sum().values()) == g.group_total_bytes
 
@@ -376,7 +378,8 @@ def test_partial_layer_merge_preserves_independent_layers_and_accounts_bytes(tmp
     assert member.layer_bytes[3]["role"] == "merged"
     assert member.layer_bytes[7]["role"] == "independent"
     assert sum(x["stored_bytes"] for x in member.layer_bytes.values()) == member.req_bytes
-    assert member.breakdown["master_cache"] == member.layer_bytes[7]["independent_bytes"]
+    assert member.breakdown["master_cache"] == member.layer_bytes[7]["master_cache"]
+    assert member.breakdown["private_value_basis"] == private_value_basis_num_bytes(member.cache)
     assert sum(member.breakdown.values()) == member.req_bytes
 
     K, V = kv_data[member.request.request_id][7]
@@ -409,7 +412,7 @@ def test_partial_layer_all_false_falls_back_and_unshares_master_basis():
     assert member.layer_mask == {3: False, 7: False}
     assert member.req_bytes == member.cache.num_bytes()
     assert master.breakdown["shared_basis_amortized"] == 0
-    assert master.breakdown["master_cache"] == master.req_bytes
+    assert master.breakdown["master_cache"] == master.req_bytes - private_value_basis_num_bytes(master.cache)
     assert sum(g.bytes_breakdown_sum().values()) == g.group_total_bytes
 
 

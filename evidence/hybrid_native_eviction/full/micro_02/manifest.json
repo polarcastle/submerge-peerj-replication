@@ -1,0 +1,34 @@
+{
+  "status": "hybrid_workload_and_registry_frozen",
+  "base_selection_sha256": "86b102a2313a0773bd8cd23e239f36b9f28026215e9a7bea653f5753844daf6f",
+  "selected_pair_ids": [
+    "validation_l2048_multisource_04_data_normalization_0000_c1",
+    "validation_l2048_multisource_05_thread_scheduling_0000_c1"
+  ],
+  "documents": [
+    "multisource_04_data_normalization",
+    "multisource_05_thread_scheduling"
+  ],
+  "n_documents": 2,
+  "n_warmup": 1,
+  "n_measurement": 3,
+  "n_prefix_measurement": 1,
+  "n_submerge_measurement": 2,
+  "actual_tokens_range": [
+    2020,
+    2024
+  ],
+  "selection_rule": "first frozen eligible C1 pair per document; even documents exact-prefix warm path, odd documents cold fuzzy path",
+  "native_cache_eviction": true,
+  "cold_pair_concurrency_required": null,
+  "cohort_schedule": "serial fuzzy requests with actual native-prefix reset before each",
+  "textual_nonprefix_claimed": false,
+  "cross_document_prefix_guard_lt_16_verified": false,
+  "natural_course_material": false,
+  "physical_memory_saving_claimed": false,
+  "plan_sha256": "2ac649726c84c55922eadcfc87610a496a5c357b4ad5c01c01601b96fc608da5",
+  "registry_final_sha256": "324fb3fb93830d50da2ae6ed20f674f7e511881b5ede4dbd485d3c894816efd0",
+  "registry_manifest_sha256": "3e370658cc8cba35faddd3fdbeeef2ae7882cfcd719f55453f3c4d9dc6726793",
+  "master_first_eviction_order": true,
+  "prefix_audit_registry_sha256": "c25cfba12f22ef927ebe6f787726feeccf0f017dead585081b22b71bf809c718"
+}

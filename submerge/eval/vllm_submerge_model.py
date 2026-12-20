@@ -1,4 +1,4 @@
-"""Single-request vLLM pre-RoPE capture and compressed-attention validation."""
+"""vLLM pre-RoPE capture, per-request compression and explicit hybrid cache paths."""
 from __future__ import annotations
 
 import json
@@ -17,10 +17,11 @@ from .vllm_latent_cache import (bind_latent_backing, compressed_layer_config,
                                 record_hybrid_cache_view, record_cache_layout,
                                 validate_pooled_protocol)
 from .vllm_request_registry import load_prompt_registry, parse_request_batch
-from .vllm_request_state import RequestStateStore
+from .vllm_request_state import RequestStateStore, request_state_bytes_breakdown
 
 
 _INPUT_IDS_BY_MODEL = weakref.WeakKeyDictionary()
+_INPUT_REQUEST_IDS_BY_MODEL = weakref.WeakKeyDictionary()
 
 
 def _install_input_capture() -> None:
@@ -44,6 +45,7 @@ def _install_input_capture() -> None:
         input_batch = original(runner, *args, **kwargs)
         if type(runner.model).__name__ in {"SubmergeQwen3_5ForCausalLM", "SubmergeTransformersForCausalLM"}:
             _INPUT_IDS_BY_MODEL[runner.model] = input_batch.input_ids[:input_batch.num_tokens].detach().clone()
+            _INPUT_REQUEST_IDS_BY_MODEL[runner.model] = [str(x) for x in input_batch.req_ids]
             _record_input_batch_debug(input_batch)
         return input_batch
 
@@ -297,26 +299,37 @@ def _suspend_native_validation():
 
 
 def _compressed_attention_batch(attention, query, key, value, rows):
-    if os.environ.get("SUBMERGE_MULTI_INDEPENDENT") != "1":
+    if os.environ.get("SUBMERGE_MULTI_INDEPENDENT") != "1" \
+            and os.environ.get("SUBMERGE_PREFIX_FIRST") != "1":
         raise NotImplementedError("multi-request support is limited to explicitly independent SVD")
-    states = [attention._submerge_state_store.get(row.block_id) for row in rows]
-    if any(state.compressor is None for state in states):
+    store = attention._submerge_state_store
+    native_mask = [_native_prefix_reason(attention, row, key.shape[0]) is not None for row in rows]
+    states = [None if native else store.get(row.block_id, request_key=row.request_key)
+              for row, native in zip(rows, native_mask)]
+    if any(state.compressor is None for state in states if state is not None):
         raise RuntimeError("a request is missing its independent compressed state")
+    original = getattr(attention, "_submerge_original_attn_forward",
+                       attention._submerge_original_attn)
+    native_output = original(query, key, value) \
+        if any(native_mask) or os.environ.get("SUBMERGE_VALIDATE_NATIVE") == "1" else None
     outputs = []
     with _suspend_native_validation():
-        for row, state in zip(rows, states):
+        for row, state, native in zip(rows, states, native_mask):
+            if native:
+                outputs.append(native_output[row.start:row.end])
+                continue
             view = _state_attention_view(attention, state, rows)
             outputs.append(_CompressedAttention(view)._compressed_attention_single(
                 query[row.start:row.end], key[row.start:row.end], value[row.start:row.end]))
+    if native_output is not None:
+        attention._submerge_native_batch_calls = getattr(attention, "_submerge_native_batch_calls", 0) + 1
     if os.environ.get("SUBMERGE_VALIDATE_NATIVE") != "1":
         return torch.cat(outputs, dim=0)
-    original = getattr(attention, "_submerge_original_attn_forward",
-                       attention._submerge_original_attn)
-    native_reference = original(query, key, value)
-    attention._submerge_native_batch_calls = getattr(attention, "_submerge_native_batch_calls", 0) + 1
-    for row, state in zip(rows, states):
+    for row, state, native in zip(rows, states, native_mask):
+        if native:
+            continue
         view = _state_attention_view(
-            attention, state, rows, reference=native_reference[row.start:row.end])
+            attention, state, rows, reference=native_output[row.start:row.end])
         _CompressedAttention(view)._compressed_attention_single(
             query[row.start:row.end], key[row.start:row.end], value[row.start:row.end])
         view._submerge_shadow_record["native_batch_calls"] = attention._submerge_native_batch_calls
@@ -400,7 +413,7 @@ def _record_metadata_probe(attention, metadata, is_prefill: bool) -> None:
     block_table = getattr(metadata, "block_table", None)
     block_head = None
     if isinstance(block_table, torch.Tensor) and block_table.ndim == 2:
-        block_head = block_table.detach().cpu()[:4, :4].tolist()
+        block_head = block_table.detach().cpu().tolist()
     slot_mapping = getattr(metadata, "slot_mapping", None)
     if isinstance(slot_mapping, torch.Tensor):
         slot_mapping = slot_mapping.detach().cpu().flatten()[:8].tolist()
@@ -495,6 +508,61 @@ def _audit_gdn_forward(attention, *args, **kwargs):
 
 
 
+def _native_prefix_reason(attention, row, token_count: int) -> str | None:
+    if os.environ.get("SUBMERGE_PREFIX_FIRST") != "1":
+        return None
+    store = attention._submerge_state_store
+    registration = None
+    if row.is_prefill and not row.cached_prefix:
+        token_ids = _request_token_ids(attention, row, token_count)
+        registration = store.tracker.registry.lookup(token_ids) if token_ids is not None else None
+    if row.cached_prefix:
+        reason = "prefix_cache_hit"
+    elif registration is not None and registration.merge_policy == "prefix_only":
+        reason = "prefix_only_prefill"
+    elif row.request_key in store.native_prefix_request_ids:
+        reason = "prefix_only_decode"
+    elif row.request_key is None and row.block_id in store.native_prefix_blocks:
+        reason = "prefix_only_decode"
+    else:
+        reason = None
+    _metadata_debug_write({"event": "native_prefix_decision", "layer_idx": int(attention.layer_idx),
+                           "block_id": row.block_id, "request_key": row.request_key,
+                           "is_prefill": row.is_prefill,
+                           "cached_prefix": row.cached_prefix, "reason": reason,
+                           "merge_policy": registration.merge_policy if registration is not None else None,
+                           "native_prefix_blocks": sorted(store.native_prefix_blocks),
+                           "native_prefix_request_ids": sorted(store.native_prefix_request_ids)})
+    return reason
+
+
+def _record_native_prefix_event(attention, row, reason: str, token_count: int) -> None:
+    if reason == "prefix_only_decode" or not row.is_prefill and not row.cached_prefix:
+        return
+    output = os.environ.get("SUBMERGE_SHADOW_OUT")
+    if not output:
+        return
+    store = attention._submerge_state_store
+    store.native_prefix_blocks.add(row.block_id)
+    if row.request_key is not None:
+        store.native_prefix_request_ids.add(row.request_key)
+    registration = None
+    if row.is_prefill:
+        token_ids = _request_token_ids(attention, row, token_count)
+        registration = store.tracker.registry.lookup(token_ids) if token_ids is not None else None
+    request_id = row.request_key if row.request_key is not None else (
+        registration.envelope.request_id if registration is not None else None)
+    event = {"layer_idx": int(attention.layer_idx), "block_id": row.block_id,
+             "reason": reason, "request_id": request_id,
+             "cohort_id": registration.cohort_id if registration is not None else None,
+             "sequence_tokens": row.sequence_tokens, "query_tokens": row.query_tokens,
+             "reused_prefix_tokens": max(0, row.sequence_tokens - row.query_tokens)}
+    path = Path(output) / "prefix_events.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write(json.dumps(event, ensure_ascii=False) + "\n")
+
+
 def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> None:
     if os.environ.get("SUBMERGE_MULTI_INDEPENDENT") != "1":
         raise NotImplementedError("SubMerge shadow is explicitly single-request; cohort metadata is not implemented")
@@ -502,14 +570,29 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
         positions = torch.arange(key.shape[0], device=key.device)
     if positions.shape[-1] != key.shape[0]:
         raise ValueError("native rotary positions do not match captured tokens")
+    active_block_ids = [row.block_id for row in rows
+                        if _native_prefix_reason(attention, row, key.shape[0]) is None]
+    if len(set(active_block_ids)) != len(active_block_ids):
+        raise ValueError("SubMerge request-state identity is shared by concurrent requests")
     for row in rows:
         _record_metadata_probe(attention, metadata, row.is_prefill)
     attention._submerge_current_rows = rows
     store = attention._submerge_state_store
+    if os.environ.get("SUBMERGE_PRUNE_FINISHED") == "1":
+        retired = store.prune_finished(
+            int(os.environ["SUBMERGE_MAX_TOKENS"]),
+            retain_masters=os.environ.get("SUBMERGE_RETAIN_MASTER") == "1")
+        if retired:
+            _metadata_debug_write({"event": "retire_finished", "block_ids": retired,
+                                   "layer_idx": int(attention.layer_idx)})
     states = []
     for row in rows:
+        native_prefix = _native_prefix_reason(attention, row, key.shape[0])
+        if native_prefix is not None:
+            _record_native_prefix_event(attention, row, native_prefix, key.shape[0])
+            continue
         token_ids = _request_token_ids(attention, row, key.shape[0])
-        request_key = key[row.start:row.end]
+        request_k = key[row.start:row.end]
         request_value = value[row.start:row.end]
         request_positions = positions[..., row.start:row.end]
         if row.is_prefill:
@@ -518,12 +601,13 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
                     and os.environ.get("SUBMERGE_COHORT_ENABLE") != "1"):
                 for active in list(store.active_states()):
                     store.retire(active.identity.block_id)
-            state = store.begin_prefill(row.block_id, token_ids, request_key,
+            state = store.begin_prefill(row.block_id, token_ids, request_k,
                                         request_value, request_positions,
-                                        block_ids=row.block_ids)
+                                        block_ids=row.block_ids, request_key=row.request_key)
         else:
-            state = store.append_decode(row.block_id, request_key, request_value,
-                                        request_positions, block_ids=row.block_ids)
+            state = store.append_decode(row.block_id, request_k, request_value,
+                                        request_positions, block_ids=row.block_ids,
+                                        request_key=row.request_key)
         previous_max_batch = state.shadow_record.get("batch_size_max", 0)
         reconstructed_k, reconstructed_v = state.compressor.reconstruct()
         reconstructed_k = reconstructed_k.transpose(0, 1)
@@ -541,7 +625,9 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
             dense_reference_bytes = 0
         state.shadow_record = {
             "layer_idx": int(attention.layer_idx),
-            "block_id": row.block_id,
+            "block_id": state.identity.block_id,
+            "physical_block_id": row.block_id,
+            "vllm_request_id": row.request_key,
             "generation": state.identity.generation,
             "prefill_count": store.prefill_count,
             "prefill_index": state.prefill_index,
@@ -578,7 +664,12 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
         state.shadow_record["prefill_count"] = store.prefill_count
         state.shadow_record["role"] = state.role
         state.shadow_record["compressed_bytes"] = state.logical_bytes
+        state.shadow_record["bytes_breakdown"] = request_state_bytes_breakdown(state)
         state.shadow_record["merge"] = state.merge_report
+        state.shadow_record["merge_policy"] = state.identity.registration.merge_policy \
+            if state.identity.registration is not None else None
+        state.shadow_record["plan_sha256"] = state.identity.registration.plan_sha256 \
+            if state.identity.registration is not None else None
         if os.environ.get("SUBMERGE_CACHE_VIEW_AUDIT") and torch.cuda.is_available():
             state.shadow_record["cuda_allocated_bytes"] = torch.cuda.memory_allocated()
             state.shadow_record["cuda_reserved_bytes"] = torch.cuda.memory_reserved()
@@ -626,8 +717,14 @@ def _record_shadow(attention, key: torch.Tensor, value: torch.Tensor,
     sequence_lengths = getattr(metadata, "seq_lens", None)
     if sequence_lengths is None:
         raise RuntimeError("captured attention metadata is missing sequence lengths")
-    rows = parse_request_batch(metadata, key.shape[0])
-    if len(rows) > 1 or os.environ.get("SUBMERGE_MULTI_INDEPENDENT") == "1":
+    owner = getattr(attention, "_submerge_model_owner", None)
+    model = owner() if owner is not None else None
+    request_ids = _INPUT_REQUEST_IDS_BY_MODEL.get(model) if model is not None else None
+    rows = parse_request_batch(metadata, key.shape[0],
+                               allow_cached_prefix=os.environ.get("SUBMERGE_PREFIX_FIRST") == "1",
+                               request_ids=request_ids)
+    if len(rows) > 1 or os.environ.get("SUBMERGE_MULTI_INDEPENDENT") == "1" \
+            or any(row.cached_prefix for row in rows):
         _record_shadow_batch(attention, metadata, rows, key, value, positions)
         return
     is_prefill = rows[0].is_prefill
@@ -886,6 +983,10 @@ def register_submerge_model():
 
     _install_input_capture()
     _install_prefill_synchronization()
+    from .vllm_cold_schedule import install_cold_cohort_schedule
+    install_cold_cohort_schedule(debug_write=_metadata_debug_write)
+    from .vllm_cache_reset import install_native_cache_reset
+    install_native_cache_reset(debug_write=_metadata_debug_write)
     name = "SubmergeQwen3_5ForCausalLM"
     if name not in ModelRegistry.get_supported_archs():
         class SubmergeQwen3_5ForCausalLM(Qwen3_5ForCausalLM):

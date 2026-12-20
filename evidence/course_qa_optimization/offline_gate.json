@@ -1,0 +1,90 @@
+{
+  "n_pass": 14,
+  "n_fail": 0,
+  "n_warn": 0,
+  "n_skip": 2,
+  "failed": [],
+  "checks": [
+    {
+      "name": "required_files",
+      "status": "PASS",
+      "detail": "all present"
+    },
+    {
+      "name": "self_test:rev7_risk_interval.py",
+      "status": "PASS",
+      "detail": "self_test ok (n_required one-sided=268, two-sided=381) (0.02s)"
+    },
+    {
+      "name": "self_test:rev7_paired_analysis.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.02s)"
+    },
+    {
+      "name": "self_test:rev7_prefix_oracle.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.02s)"
+    },
+    {
+      "name": "self_test:rev7_baseline_compare.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.03s)"
+    },
+    {
+      "name": "self_test:rev7_bound_check.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.07s)"
+    },
+    {
+      "name": "self_test:rev7_security_audit.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.02s)"
+    },
+    {
+      "name": "self_test:rev7_serving_bench.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.02s)"
+    },
+    {
+      "name": "self_test:rev7_e20_workload.py",
+      "status": "PASS",
+      "detail": "self_test ok (0.02s)"
+    },
+    {
+      "name": "springer_lint",
+      "status": "PASS",
+      "detail": "pass=18/18  fail=[]  warn=[]"
+    },
+    {
+      "name": "reference_audit(cached)",
+      "status": "PASS",
+      "detail": "references=54 arxiv=46 verified=46 mismatch=0 not_found=0"
+    },
+    {
+      "name": "pytest",
+      "status": "PASS",
+      "detail": "365 passed in 8.53s",
+      "note": "完整工作区须全部通过；实际数量以测试收集为准"
+    },
+    {
+      "name": "rev7_freeze.py --verify",
+      "status": "PASS",
+      "detail": "freeze check OK: 243 files unchanged"
+    },
+    {
+      "name": "E11-test frozen evidence audit",
+      "status": "PASS",
+      "detail": "stored protocol valid: n=1233, safe=298, 400-safe gate=False; labels not rerun"
+    },
+    {
+      "name": "check_model.py --out results_rev7/env",
+      "status": "SKIP",
+      "detail": "not requested; cuda_available=True; use --run_gpu_checks only when the GPU is idle"
+    },
+    {
+      "name": "E20/E21/E22/E13/E16 scale validation",
+      "status": "SKIP",
+      "detail": "separate scale experiments are not rerun by this gate; see NOTES.md"
+    }
+  ]
+}

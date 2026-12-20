@@ -1,0 +1,94 @@
+{
+  "sha256": "0fe46a642a1ea589633d1b0ede4fc33f8dc226acacac93df4c266ebe7383ab98",
+  "abstract_words": 257,
+  "highlights_words": 76,
+  "main_body_words": 8947,
+  "main_body_with_tables_words": 9686,
+  "word_count_convention": "Abstract excludes keywords; main body covers Sections 1–6 narrative, captions and algorithms, excluding table cells, acknowledgements, references and declarations.",
+  "reference_count": 50,
+  "uncited_references": [],
+  "headings": [
+    "Abstract",
+    "Highlights",
+    "1. Introduction",
+    "2. Background and Related Work",
+    "3. Materials & Methods",
+    "4. Results",
+    "5. Discussion",
+    "6. Conclusions",
+    "Acknowledgements",
+    "References",
+    "Additional information and declarations"
+  ],
+  "tables_in_main_body": 8,
+  "figures": 7,
+  "math_objects": 315,
+  "typography": {
+    "algorithm_titles": [
+      "Algorithm 1 (member-side encoding of corrections and residuals).",
+      "Algorithm 2 (SubMerge online serving pipeline)."
+    ],
+    "algorithm_line_counts": [
+      20,
+      20
+    ],
+    "algorithm_max_line_lengths": [
+      72,
+      72
+    ],
+    "algorithm_font": "Consolas 9.5 pt",
+    "body_font": "Times New Roman 11 pt",
+    "heading_fonts": "Calibri 16/13 pt",
+    "math_explicit_fonts": {
+      "Cambria Math": 1133,
+      "inherit": 4
+    },
+    "math_objects": 315
+  },
+  "checks": {
+    "abstract_250_350_words": true,
+    "main_body_8000_10000_words": true,
+    "references_50_90": true,
+    "all_references_cited": true,
+    "reader_roadmap": true,
+    "logical_representation_definition": true,
+    "policy_screen_not_quality_certificate": true,
+    "algorithm_details_retained": true,
+    "comparison_and_ablation_retained": true,
+    "historical_diagnostics_demoted": true,
+    "algorithm_order_and_titles": true,
+    "algorithm_reference_mapping": true,
+    "two_algorithm_blocks": true,
+    "algorithm_explicit_20_lines": true,
+    "algorithm_lines_ascii": true,
+    "algorithm_lines_max_88_chars": true,
+    "algorithm_verbatim_style": true,
+    "algorithm_consolas_9_5_pt": true,
+    "algorithm_blocks_keep_together": true,
+    "body_times_11_pt": true,
+    "headings_calibri_16_13_pt": true,
+    "algorithm_base_defined": true,
+    "algorithm_native_prefix_branch": true,
+    "math_objects_315": true,
+    "math_objects_nonempty": true,
+    "math_explicit_font_cambria": true,
+    "fig3_stray_times_removed": true,
+    "pdf_20_28_pages": true,
+    "seven_figures_visually_reviewed": true,
+    "visual_audit_matches_current_documents": true,
+    "fig2_layout_pass": true,
+    "fig2_no_measured_intersection": true,
+    "fig2_embedded_source_match": true,
+    "fig5_embedded_source_match": true,
+    "figure_values_and_runtime_unchanged": true
+  },
+  "pdf_sha256": "82ca7c2012ede2b9749c455a9b8b4eb4f78eac177d8315532674ac02d26aefeb",
+  "pdf_pages": 27,
+  "figure_revision": {
+    "visual_audit_sha256": "50b1ea084fd13c37239fda25cdac5ff83a9543e4d080aaf4492745343f5ef557",
+    "fig2_layout_audit_sha256": "94169e5f38b1a430288702d94e85b285423071771e6269773fdd01d01d0c6e90",
+    "fig2_embedded_sha256": "9dae3d88454e0361529de2b7bc9b59b34f025a749858069a754fe5d0fa6588af",
+    "fig5_embedded_sha256": "529f45cd1a57af275da4dde70fc4ef881ccc7078f092e9e4407cb0ee2055db29"
+  },
+  "status": "reader_revision_format_pass"
+}

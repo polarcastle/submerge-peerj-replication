@@ -136,6 +136,7 @@ class SVDCompressor:
         self.Z_V: torch.Tensor | QuantizedTensor | None = None  # [H, T, rV]
         self.residual_k: torch.Tensor | None = None  # 预留：合并残差用（T5）
         self.residual_v: torch.Tensor | None = None
+        self.merged_correction = None
         self.n_tokens = 0
         self._tokens_since_reestimate = 0
         self.singular_values: torch.Tensor | None = None  # [H, d] 谱（E1/调试用）
@@ -179,6 +180,7 @@ class SVDCompressor:
             self.Z_K = self._quantize_k(torch.stack(zs_k))   # [H, T, rK]
             self.Z_V = self._quantize_v(torch.stack(zs_v))   # [H, T, rV]
         self.singular_values = torch.stack(spectra).sqrt()     # [H, d]
+        self.merged_correction = None
         self.n_tokens = T
         self._tokens_since_reestimate = 0
 
@@ -205,6 +207,7 @@ class SVDCompressor:
                               device=self.residual_k.device)
             self.residual_k = torch.cat([self.residual_k, pad], dim=1)
             self.residual_v = torch.cat([self.residual_v, pad], dim=1)
+        self.merged_correction = None
         self.n_tokens += 1
         self._tokens_since_reestimate += 1
         if self.reestimate_every and self._tokens_since_reestimate >= self.reestimate_every:
@@ -226,6 +229,7 @@ class SVDCompressor:
         Z_K = maybe_dequantize(self.Z_K)
         self.Z_K = self._quantize_k(torch.bmm(Z_K.float(), transition).to(Z_K.dtype))
         self.key_basis = new_basis
+        self.merged_correction = None
         self._tokens_since_reestimate = 0
 
     # ---------------- 重构 ----------------

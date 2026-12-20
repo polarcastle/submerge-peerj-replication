@@ -1,0 +1,302 @@
+{
+  "status": "serving_comparison_complete",
+  "metrics": {
+    "native": {
+      "wall_ms": 1721.6145930015045,
+      "throughput_completion_tokens_per_s": 148.69762433512102,
+      "ttft_ms_p50": 151.71067400115135,
+      "tpot_ms_p50": 11.18918936220676,
+      "tpot_ms_p95": 12.279015448808694,
+      "e2e_ms_p50": 1711.1456359998556,
+      "gpu_memory_used_mib_max": 13072,
+      "completion_tokens": 256
+    },
+    "independent_svd": {
+      "wall_ms": 4722.731174000728,
+      "throughput_completion_tokens_per_s": 54.2059224986835,
+      "ttft_ms_p50": 566.3633869990008,
+      "tpot_ms_p50": 32.42522028346333,
+      "tpot_ms_p95": 32.71775611024419,
+      "e2e_ms_p50": 4721.5184130000125,
+      "gpu_memory_used_mib_max": 13402,
+      "completion_tokens": 256
+    },
+    "cohort": {
+      "wall_ms": 5288.178762999451,
+      "throughput_completion_tokens_per_s": 48.40986121558361,
+      "ttft_ms_p50": 719.6346759992593,
+      "tpot_ms_p50": 35.647379732277685,
+      "tpot_ms_p95": 35.963509417328396,
+      "e2e_ms_p50": 5287.000371999966,
+      "gpu_memory_used_mib_max": 13496,
+      "completion_tokens": 256
+    }
+  },
+  "ratios": {
+    "independent_over_native_throughput": 0.36453791875328945,
+    "cohort_over_native_throughput": 0.3255590762262746,
+    "cohort_over_independent_throughput": 0.8930732839526777,
+    "cohort_over_native_tpot_p50": 3.185876883331897,
+    "independent_over_native_tpot_p50": 2.897906115789281,
+    "cohort_over_independent_tpot_p50": 1.099372014149666,
+    "cohort_over_independent_ttft_p50": 1.2706235828774168
+  },
+  "output_comparison": {
+    "cohort_vs_independent": {
+      "token_f1_mean": 1.0,
+      "token_f1_min": 1.0,
+      "exact_match_rate": 1.0,
+      "per_request": [
+        {
+          "request_id": "measurement_00_000",
+          "token_f1": 1.0,
+          "exact_output_match": true
+        },
+        {
+          "request_id": "measurement_00_001",
+          "token_f1": 1.0,
+          "exact_output_match": true
+        }
+      ]
+    },
+    "cohort_vs_native": {
+      "token_f1_mean": 0.05100714749837557,
+      "token_f1_min": 0.04938271604938272,
+      "exact_match_rate": 0.0,
+      "per_request": [
+        {
+          "request_id": "measurement_00_000",
+          "token_f1": 0.052631578947368425,
+          "exact_output_match": false
+        },
+        {
+          "request_id": "measurement_00_001",
+          "token_f1": 0.04938271604938272,
+          "exact_output_match": false
+        }
+      ]
+    }
+  },
+  "storage_comparison": {
+    "logical_cohort_over_independent": 0.9488937835409323,
+    "logical_savings_fraction": 0.051106216459067655,
+    "independent_bytes": 103419904,
+    "cohort_bytes": 98134504,
+    "bytes_breakdown": {
+      "deltaC_factors": 2851200,
+      "master_cache": 71652352,
+      "private_value_basis": 6291456,
+      "residual_delta": 3723264,
+      "residual_index": 7272,
+      "shared_basis_amortized": 1179648,
+      "value_latent": 12429312
+    },
+    "per_layer": [
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 3,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 4311552,
+        "cohort_over_independent": 1.0,
+        "n_versions": 1,
+        "roles": [
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 3,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 7,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 4311552,
+        "cohort_over_independent": 1.0,
+        "n_versions": 1,
+        "roles": [
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 7,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 11,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 3430652,
+        "cohort_over_independent": 0.795688420318252,
+        "n_versions": 1,
+        "roles": [
+          "cohort_member"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 11,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "cohort_master",
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 15,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 3430652,
+        "cohort_over_independent": 0.795688420318252,
+        "n_versions": 1,
+        "roles": [
+          "cohort_member"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 15,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "cohort_master",
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 19,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 3430652,
+        "cohort_over_independent": 0.795688420318252,
+        "n_versions": 1,
+        "roles": [
+          "cohort_member"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 19,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "cohort_master",
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 23,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 3430652,
+        "cohort_over_independent": 0.795688420318252,
+        "n_versions": 1,
+        "roles": [
+          "cohort_member"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 23,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "cohort_master",
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 27,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 3430652,
+        "cohort_over_independent": 0.795688420318252,
+        "n_versions": 1,
+        "roles": [
+          "cohort_member"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 27,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "cohort_master",
+          "independent_svd"
+        ]
+      },
+      {
+        "content_hash": "8f7f31fafea605ee35bb3c1052f0d63ecc2c6c2e9a93354e4dca67f7f1f2c694",
+        "layer_idx": 31,
+        "independent_bytes": 4311552,
+        "cohort_bytes": 3430652,
+        "cohort_over_independent": 0.795688420318252,
+        "n_versions": 1,
+        "roles": [
+          "cohort_member"
+        ]
+      },
+      {
+        "content_hash": "fa3363a801ea9639597e3828001a9fa46eb77f95fe227827678c606b15641c1d",
+        "layer_idx": 31,
+        "independent_bytes": 8615936,
+        "cohort_bytes": 8615936,
+        "cohort_over_independent": 1.0,
+        "n_versions": 2,
+        "roles": [
+          "cohort_master",
+          "independent_svd"
+        ]
+      }
+    ],
+    "scope": "all active request versions, including warmup",
+    "dense_reference_retained": true,
+    "independent_dense_reference_bytes": 211222528,
+    "cohort_dense_reference_bytes": 211222528,
+    "physical_memory_saving_claimed": false
+  },
+  "gpu_memory_peak_delta_mib": {
+    "independent_minus_native": 330,
+    "cohort_minus_independent": 94
+  },
+  "dense_reference_retained": true,
+  "physical_memory_saving_claimed": false,
+  "task_quality_evaluated": false,
+  "slo_goodput_evaluated": false,
+  "sources": {
+    "native": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v1/development/vllm_shared_window/native/summary.json",
+    "independent_svd": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v1/development/vllm_shared_window/independent/summary.json",
+    "cohort": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v1/development/vllm_shared_window/cohort/summary.json"
+  },
+  "source_sha256": {
+    "native": "96405c30bfd0d7234f5e59891f00e39ab59406a6dc1829a94b2876fb82b276ec",
+    "independent_svd": "eff5e733742e0a50bc283fa0f6ffd689f2c822f925423ba7c5bc41e3a90695c7",
+    "cohort": "0e87506963584e16c4a36b9c55f0c0da043a8de8a156cb45669e54f1ebb5d8bf"
+  }
+}

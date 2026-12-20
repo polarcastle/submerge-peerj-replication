@@ -1,0 +1,25 @@
+{
+  "status": "curated_package_verification_pass",
+  "root": "/home/msi/llm_svd/dist/SubMerge_PeerJ_replication",
+  "checks": [
+    {
+      "name": "required_files",
+      "status": "PASS",
+      "detail": "32 required files present"
+    },
+    {
+      "name": "manifest_sha256",
+      "status": "PASS",
+      "detail": "374 manifest entries match SHA-256"
+    },
+    {
+      "name": "structured_records",
+      "status": "PASS",
+      "detail": "parsed 65 JSON and 7 JSONL files (4041 rows)"
+    }
+  ],
+  "n_pass": 3,
+  "n_fail": 0,
+  "failed": [],
+  "scope": "curated package integrity only; not the full research-workspace gate, model inference or publication release verification"
+}

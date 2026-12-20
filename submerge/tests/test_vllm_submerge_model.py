@@ -9,7 +9,7 @@ import torch
 from submerge.eval.vllm_submerge_model import (
     _CompressedAttention, _install_shadow, _request_token_ids, _state_attention_view,
     _install_input_capture, register_submerge_model, submerge_shadow_metrics,
-    _requested_ranks)
+    _requested_ranks, _native_prefix_reason)
 from submerge.compress.svd_compressor import SVDCompressor
 from submerge.eval.vllm_request_registry import (
     PromptRegistry, RequestBatchRow, RequestRegistration)
@@ -163,6 +163,8 @@ def test_prepare_inputs_capture_supports_inputs_embeds(monkeypatch):
     runner = Runner()
     runner.model = model
     runner.prepare_inputs()
+    from submerge.eval.vllm_submerge_model import _INPUT_REQUEST_IDS_BY_MODEL
+    assert _INPUT_REQUEST_IDS_BY_MODEL[model] == ["request"]
     attention = _Attention()
     attention._submerge_model_owner = weakref.ref(model)
     row = RequestBatchRow(0, 3, 3, 17, True)
@@ -712,3 +714,54 @@ def test_explicit_rank_exceeding_head_dim_is_rejected(monkeypatch):
     model.model.layers[0].self_attn.head_dim = 8
     with pytest.raises(ValueError, match="head_dim"):
         _install_shadow(model)
+
+def test_hybrid_batch_uses_native_output_for_prefix_and_compressed_state_for_member(monkeypatch):
+    from submerge.eval.vllm_request_state import RequestStateStore
+    from submerge.eval.vllm_submerge_model import _compressed_attention_batch
+
+    monkeypatch.setenv("SUBMERGE_PREFIX_FIRST", "1")
+    monkeypatch.setenv("SUBMERGE_ACTIVE", "1")
+    monkeypatch.setenv("SUBMERGE_MULTI_INDEPENDENT", "1")
+    monkeypatch.setenv("SUBMERGE_VALIDATE_NATIVE", "0")
+    store = RequestStateStore(3, 1, 4, rK=1, rV=1)
+    key = torch.randn(2, 1, 4)
+    value = torch.randn(2, 1, 4)
+    state = store.begin_prefill(23, [9, 10], key, value, torch.arange(2))
+    native_calls = []
+
+    def native(q, k, v):
+        native_calls.append(1)
+        return torch.full_like(q, 3.0)
+
+    attention = SimpleNamespace(layer_idx=3, num_heads=1, num_kv_heads=1, head_dim=4,
+                                _submerge_state_store=store,
+                                _submerge_original_rotary=lambda positions, q, k: (q, k),
+                                _submerge_original_attn=object(),
+                                _submerge_original_attn_forward=native)
+    query = torch.randn(4, 4)
+    rows = [RequestBatchRow(0, 2, 6, 17, False, cached_prefix=True),
+            RequestBatchRow(2, 4, 2, 23, True)]
+    output = _compressed_attention_batch(attention, query, query.clone(), query.clone(), rows)
+    assert torch.equal(output[:2], torch.full_like(query[:2], 3.0))
+    view = _state_attention_view(attention, state, rows)
+    expected = _CompressedAttention(view)._compressed_attention_single(
+        query[2:], query[2:], query[2:])
+    torch.testing.assert_close(output[2:], expected)
+    assert len(native_calls) == 1
+    assert store.native_prefix_blocks == set()
+    store.native_prefix_blocks.add(17)
+    decode = RequestBatchRow(0, 1, 7, 17, False)
+    assert _native_prefix_reason(attention, decode, 1) == "prefix_only_decode"
+
+
+def test_hybrid_prefix_request_identity_survives_decode_block_change(monkeypatch):
+    from submerge.eval.vllm_request_state import RequestStateStore
+
+    monkeypatch.setenv("SUBMERGE_PREFIX_FIRST", "1")
+    store = RequestStateStore(3, 1, 4, rK=1, rV=1)
+    attention = SimpleNamespace(layer_idx=3, _submerge_state_store=store)
+    store.native_prefix_request_ids.add("prefix-request")
+    decode = RequestBatchRow(0, 1, 9, 31, False, request_key="prefix-request")
+    assert _native_prefix_reason(attention, decode, 1) == "prefix_only_decode"
+    unrelated = RequestBatchRow(0, 1, 8, 17, False, request_key="fuzzy-request")
+    assert _native_prefix_reason(attention, unrelated, 1) is None

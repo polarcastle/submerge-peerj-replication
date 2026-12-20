@@ -1,0 +1,27 @@
+{
+  "model": "models_local/qwen25-3b-instruct",
+  "source_repo": "Qwen/Qwen2.5-3B-Instruct",
+  "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "download_endpoint": "https://hf-mirror.com",
+  "model_card": "https://hf-mirror.com/Qwen/Qwen2.5-3B-Instruct/raw/main/README.md",
+  "model_role": "instruction-tuned model; Pretraining & Post-training",
+  "architecture": "Qwen2ForCausalLM",
+  "dtype": "bfloat16",
+  "num_hidden_layers": 36,
+  "num_attention_heads": 16,
+  "num_key_value_heads": 2,
+  "head_dim": 128,
+  "expected_weight_files": {
+    "model-00001-of-00002.safetensors": {
+      "size": 3968658944,
+      "sha256": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2"
+    },
+    "model-00002-of-00002.safetensors": {
+      "size": 2203268048,
+      "sha256": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+    }
+  },
+  "local_model_existed_before_download": false,
+  "task_quality_evaluated": false,
+  "production_performance_claim_allowed": false
+}

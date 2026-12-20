@@ -1,0 +1,57 @@
+{
+  "status": "calibration_only_policy_frozen_before_external_inference",
+  "date": "2026-12-19",
+  "reason": "optimization_v1 improved the synthetic development saving to 0.04976241558711891 but its unseen external saving CI included zero (0.0024641556217894767, [0, 0.004885375291588723]).",
+  "data_policy": {
+    "dataset": "results_rev7/course_qa_v1/optimization_v1/dataset_shared_synthetic_v2",
+    "context_policy": "shared_document",
+    "calibration_split": "calibration",
+    "pair_selection": "all non-isolation C1/C2/C3/C5/C8 pairs at all four frozen lengths",
+    "quality_reference_arms": ["fullkv", "svd_only", "merge_reference"],
+    "merge_induced_loss_max": 0.02,
+    "total_loss_vs_fullkv_max": 0.05,
+    "max_fmr": 0.01,
+    "test_or_external_outputs_used_for_calibration": false,
+    "human_reviewed": false,
+    "formal_400_400_gate_expected": false
+  },
+  "threshold_rule": {
+    "script": "scripts/rev7_course_qa_calibrate.py",
+    "calibration_split": "calibration",
+    "in_sample_threshold_selection_only": true,
+    "objective": "maximize calibration safe recall subject to max_fmr=0.01 and aligned reference labels",
+    "selection_after_external_results": false,
+    "rc_psm_layer_rule": "unchanged per-layer similarity >= tau_s and projection_residual <= tau_rho",
+    "rank": 96,
+    "value_rank": 128,
+    "eta": 0.15
+  },
+  "new_external_confirmation": {
+    "source": "TQA test; deterministic longest-text ordering, lesson_offset=8, n_lessons=4, questions_per_lesson=4",
+    "dataset": "results_rev7/course_qa_v1/optimization_v2/dataset_tqa_unseen",
+    "context_policy": "shared_document",
+    "selection_role": "primary",
+    "new_documents_relative_to_all_prior_course_qa_runs": true,
+    "thresholds_must_be_frozen_before_plan": true,
+    "max_new_tokens": 128,
+    "decode_micro_batch": 1,
+    "cuda_allocator_env": {"PYTORCH_NO_CUDA_MEMORY_CACHING": "1"}
+  },
+  "acceptance_gates_before_new_external_inference": {
+    "paired_contrast": "SubMerge minus independent SVD with identical prompt token IDs",
+    "logical_saving": "source-document cluster-bootstrap 95% CI lower bound > 0, 2000 resamples, seed 42",
+    "quality_noninferiority": "SubMerge-minus-SVD QA-F1 cluster-bootstrap 95% CI lower bound > -0.02",
+    "output_agreement": "minimum per-request token-F1 versus independent SVD >= 0.90",
+    "all_six_quality_arms_complete": true,
+    "whole_card_peak_mib_max": 14336,
+    "negative_controls": "new external C8 cross-document has no merge; new external C6 cross-tenant policy_reject=true",
+    "external_control_pair_ids": ["external_l2048_cross_0000", "external_l2048_L_0381_0000_c6"]
+  },
+  "preserved_evidence": [
+    "optimization_v1/development/quality_primary/comparison.json",
+    "optimization_v1/external_unseen/quality_primary/comparison.json",
+    "optimization_v1/external_unseen/quality_controls/submerge/records.jsonl",
+    "optimization_v1/dataset_shared_synthetic (invalid shift evidence, rejected by audit)"
+  ],
+  "scope": "Draft engineering evidence only. No formal external validity, physical-memory saving, production throughput or general course-quality claim."
+}

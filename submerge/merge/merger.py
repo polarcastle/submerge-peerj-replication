@@ -3,7 +3,7 @@
 两级判定：嵌入粗筛（BGE + faiss，τ_e）→ 特征空间主夹角精判（式 6，阈值 τ）。
 合并存储（式 8）：共享特征基 Q_s + 主请求全量压缩缓存 + 成员系数修正 δC + 稀疏残差 Δ。
 诚实性约束（说明书 T5）：成员请求的 K 必须经完整 prefill 得到，不声明 prefill 计算节省；
-合并收益只落在存储与解码侧 KV 读取。
+合并收益仅以逻辑字节记账；GPU KV 读取与端到端解码收益未验证。
 """
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def pair_principal_angle_score(req_a: CompressedReq, req_b: CompressedReq,
 def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
                  residual_mode: str = "both",
                  breakdown: dict | None = None,
-                 basis_transition: bool = False) -> int:
+                 basis_transition: bool = True) -> int:
     """residual_mode: "both"（默认）/ "sink"（仅 sink+窗口）/ "highdev"（仅高偏差）——A4 消融用。"""
     """把成员请求 mc（单层压缩机）并入主请求 pc 的共享基：δC 低秩 + Δ 稀疏残差。
 
@@ -92,20 +92,26 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
 
     breakdown（可选，T11 cohort 记账/dump 用；不传则行为与接口完全不变）：
     传入 dict 时填充分量明细——deltaC_factors（δC 二次 SVD 因子字节，FP32）、
-    residual_delta（稀疏残差行字节）、tail_bytes（超出主请求长度的尾部 Z_K 字节）、
-    value_latent（成员 Z^V 存储字节）、delta_rank_rc（δC 目标秩）、
+    residual_delta（稀疏 Key 校正行字节）、residual_index（共享 int32 行号）、
+    tail_bytes（超出主请求长度的尾部 Z_K 字节）、value_latent（成员 Z^V 存储字节）、
+    private_value_basis（逐请求 Value 基；全局基为 0）、delta_rank_rc（δC 目标秩）、
     residual_rows / residual_row_idx（残差行数/行索引）、
     dev（逐 token 残差范数 [H, T_i]，本次 η 下 δC 截断后的在线口径）、
     C_shared（共享基坐标系数 [H, T_i, rK] BF16；basis_transition=False 时即 Z_K 本身）。
 
-    basis_transition（可选，T11 修复，默认 False 保持 E3 冻结路径逐字节不变）：
-    True 时先把成员系数过渡到共享基坐标——C^(i) = Z^K (V_i^T Q_s)，即 rev4
-    Algorithm 2 的 C^(i)=K^(i)Q_s 口径——再算 δC。False 时直接以成员自身基坐标
-    充当共享基坐标（隐含假设 V_i ≈ Q_s 逐列对齐）：E3 负载实测逐列对齐成立
-    （δ 相对能量≈0），但 E7 cohort 8K 文档上子空间内旋转显著（主夹角 s̄≈0.9999
-    只约束子空间、不约束坐标），无过渡时 δC 满载旋转能量（δ/‖Z‖≈1），
-    全秩也无法挽救重构（实测 rel_err≈0.85–1.11 @ratio=1.0）。
+    basis_transition 默认 True：先以 Z^K (V_i^T Q_s) 把成员独立重构系数换到
+    共享基坐标，再算 δC。False 仅用于复现旧 E3 无坐标变换路径；子空间相同仍可能
+    存在符号或正交旋转，不能把这种旧路径与当前 Algorithm 1 混为一谈。
+
+    η 分别决定校正目标秩与残差目标行数，不是两者的联合字节预算。sink 和近期窗口
+    在 both 模式下为保护行；其余位置按所有头的最大偏差及位置序确定性补足。
+    residual_delta 是选中行的 Key 校正张量字节，residual_index 是跨头共享的
+    int32 行号字节。逐请求 Value 基由 private_value_basis 单独计费；全局校准
+    Value 基不在成员上重复计费。运行时 residual_k 仍为带零行的稠密张量，返回值
+    仅表示可序列化逻辑字节，不表示运行时分配量。
     """
+    if residual_mode not in {"sink", "highdev", "both"}:
+        raise ValueError(f"unknown residual_mode: {residual_mode}")
     ratio = delta_rank_ratio if delta_rank_ratio is not None else eta
     tgt_dev = mc.key_basis.device
     Q_s = pc.key_basis.to(tgt_dev)                  # [H, d, rK] 共享特征基（主请求基）
@@ -125,38 +131,35 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
     else:
         Z_shared = Z_K.float()
     delta = Z_shared[:, :T_align] - C1[:, :T_align]
-    tail = Z_shared[:, T_align:]
+    tail = Z_shared[:, T_align:].to(Z_K.dtype)
     r_delta = max(1, int(round(ratio * r)))
     z_k_recon = torch.zeros_like(Z_shared)
     delta_bytes = 0
+    delta_payload = []
     for h in range(H):
         U, S, Vh = torch.linalg.svd(delta[h], full_matrices=False)
         rd = min(r_delta, U.shape[1])
         delta_rec = (U[:, :rd] * S[:rd]) @ Vh[:rd]
         z_k_recon[h, :T_align] = C1[h, :T_align] + delta_rec
-        delta_bytes += (U[:, :rd].numel() + S[:rd].numel() + Vh[:rd].numel()) * 4
+        delta_payload.append(((U[:, :rd] * S[:rd]).contiguous(), Vh[:rd].contiguous()))
+        delta_bytes += (U[:, :rd].numel() + Vh[:rd].numel()) * 4
     z_k_recon[:, T_align:] = tail
-    # 稀疏残差 Δ：sink + 最近窗口计入预算，高偏差 token 补足至总比例 η
-    # K_full 始终是成员自身基下的重构（不受 basis_transition 影响）
+    # K_full 是成员独立 SVD 重构；残差存选中行的校正量，而非原始 Key/Value 行。
     K_full = Z_K.float() @ mc.key_basis.float().transpose(1, 2)
     K_shared = z_k_recon @ Q_s.float().transpose(1, 2)
     dev = (K_full - K_shared).norm(dim=-1)                        # [H, T_i]
     idx_base = set(range(min(SINK_TOKENS, T_i)))
     idx_base.update(range(max(0, T_i - RECENT_WINDOW), T_i))
-    n_res = max(int(round(eta * T_i)), len(idx_base), 1)
-    top = dev.topk(min(n_res, T_i), dim=1).indices
+    mandatory = set(idx_base) if residual_mode in {"sink", "both"} else set()
+    target = max(int(round(eta * T_i)), 1)
     if residual_mode == "sink":
-        idx_rows = set(idx_base)
-    elif residual_mode == "highdev":
-        idx_rows = set()
+        idx = sorted(mandatory)
     else:
-        idx_rows = set(idx_base)
-    if residual_mode != "sink":
-        for h in range(H):
-            idx_rows.update(top[h].cpu().tolist())
-            if len(idx_rows) >= n_res:
-                break
-    idx = sorted(idx_rows)[:max(n_res, len(idx_base))]
+        target = max(target, len(mandatory))
+        candidates = sorted(set(range(T_i)) - mandatory)
+        pooled_dev = dev.max(dim=0).values
+        ranked = sorted(candidates, key=lambda i: (-float(pooled_dev[i]), i))
+        idx = sorted(mandatory | set(ranked[:target - len(mandatory)]))
     res_k = torch.zeros(H, T_i, mc.head_dim, device=tgt_dev)
     res_k[:, idx] = (K_full - K_shared)[:, idx]
     mc.key_basis = Q_s
@@ -164,23 +167,34 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
                             min(128, z_k_recon.shape[-1]))
     mc.residual_k = res_k.to(Z_K.dtype)
     mc.residual_v = torch.zeros(H, T_i, mc.head_dim, device=tgt_dev).to(Z_K.dtype)
+    mc.merged_correction = {"factors": delta_payload, "tail": tail,
+                            "residual_row_idx": idx, "master_tokens": T1}
     res_bytes = len(idx) * mc.head_dim * 2 * H
+    index_bytes = len(idx) * 4
     # T13：量化开启时 Z^V 按量化口径记账；尾块按 bits/8 折算（逐组 scale/zero 开销忽略）
     tail_bytes = tail.numel() * (2 if mc.quant_bits is None else mc.quant_bits // 8)
     value_bytes = stored_bytes(mc.Z_V)
+    private_value_basis_bytes = (mc.value_basis_used.numel() * mc.value_basis_used.element_size()
+                                 if mc.value_basis is None else 0)
     if breakdown is not None:
         breakdown.update({
             "deltaC_factors": delta_bytes,
             "residual_delta": res_bytes,
+            "residual_index": index_bytes,
             "tail_bytes": tail_bytes,
             "value_latent": value_bytes,
+            "private_value_basis": private_value_basis_bytes,
+            "runtime_residual_bytes": (mc.residual_k.numel() * mc.residual_k.element_size()
+                                       + mc.residual_v.numel() * mc.residual_v.element_size()),
+            "serialized_residual_bytes": res_bytes + index_bytes,
             "delta_rank_rc": r_delta,
             "residual_rows": len(idx),
             "residual_row_idx": idx,
             "dev": dev,
             "C_shared": Z_shared.to(Z_K.dtype),  # 共享基坐标系数（kv_dump 口径）
         })
-    return delta_bytes + res_bytes + tail_bytes + value_bytes
+    return (delta_bytes + res_bytes + index_bytes + tail_bytes + value_bytes
+            + private_value_basis_bytes)
 
 
 class GroupStorage:
@@ -188,8 +202,8 @@ class GroupStorage:
 
     在线增量路径请用 merge_member()。成员解码用重构：
     K̃_i = C_i Q_s^T + Δ_K（加性修正），与原压缩路径同一 reconstruct 接口。
-    注意：成员的 Z^V 不参与合并（Value 全局基已共享），实测节省因此小于
-    式 (10) 的解析上界——该差异是 E3 对假设 (H1)–(H3) 的实测检验内容。
+    注意：成员的 Z^V 不参与合并；逐请求 Value 基由 merge_member 单独计费，
+    全局校准基不重复计费。
     """
 
     def __init__(self, primary: CompressedReq, members: list[CompressedReq],
@@ -210,7 +224,7 @@ class GroupStorage:
             total += pc.num_bytes()                  # 主请求全量压缩缓存（含基）
             for m in self.members:
                 total += merge_member(pc, m.compressors[l], self.eta,
-                                      self.delta_rank_ratio)
+                                      self.delta_rank_ratio, basis_transition=True)
         self.group_bytes = total
 
     def equiv_bytes_per_token(self) -> float:

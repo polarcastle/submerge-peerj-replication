@@ -6,12 +6,14 @@ from submerge.eval.vllm_request_state import RequestStateStore
 from submerge.serving.schema import PromptEnvelope
 
 
-def _registration(request_id, token_ids, master):
+def _registration(request_id, token_ids, master, policy="principal_angle"):
     envelope = PromptEnvelope(
         request_id=request_id, tenant_id="tenant-a", system_scope_id="system-a",
         model_key="qwen", tokenizer_hash="tokenizer", chat_template_hash="template",
         prompt_token_ids=tuple(token_ids), rope_config_hash="rope", dtype="bf16")
-    return RequestRegistration(envelope, "cohort-a", master)
+    return RequestRegistration(envelope, "cohort-a", master, merge_policy=policy,
+                               layer_mask=((3, True),) if policy == "frozen_rc_psm" else None,
+                               plan_sha256="plan" if policy == "frozen_rc_psm" else None)
 
 
 def _positions(start, count):
@@ -38,6 +40,47 @@ def test_two_request_states_are_independent_and_registered():
     assert {row["prefill_count"] for row in manifest} == {2}
     assert all(row["reference_storage_not_freed"] for row in manifest)
     assert "token_ids" not in str(manifest)
+
+
+def test_request_identity_resolves_decode_after_block_change():
+    registration = _registration("request-a", [1, 2, 3], "request-a")
+    store = RequestStateStore(3, 2, 8, rK=8, rV=8,
+                              registry=PromptRegistry([registration]))
+    state = store.begin_prefill(17, [1, 2, 3], torch.randn(3, 2, 8),
+                                torch.randn(3, 2, 8), _positions(0, 3),
+                                request_key="request-a")
+    updated = store.append_decode(35, torch.randn(1, 2, 8), torch.randn(1, 2, 8),
+                                  _positions(3, 1), request_key="request-a")
+    assert updated is state
+    assert store.get(35, request_key="request-a") is state
+    assert state.compressor.n_tokens == 4
+    with pytest.raises(KeyError, match="unknown request ID"):
+        store.get(17, request_key="request-b")
+    assert store.prune_finished(2) == [17]
+    with pytest.raises(KeyError):
+        store.get(35, request_key="request-a")
+
+
+def test_completed_master_survives_native_block_reuse_until_member_finishes():
+    master = _registration("master", [1, 2, 3], "master", policy="frozen_rc_psm")
+    member = _registration("member", [4, 5], "master", policy="frozen_rc_psm")
+    store = RequestStateStore(3, 2, 8, rK=8, rV=8,
+                              registry=PromptRegistry([master, member]))
+    master_state = store.begin_prefill(17, [1, 2, 3], torch.randn(3, 2, 8),
+                                       torch.randn(3, 2, 8), _positions(0, 3),
+                                       request_key="external-master")
+    store.append_decode(17, torch.randn(1, 2, 8), torch.randn(1, 2, 8),
+                        _positions(3, 1), request_key="external-master")
+    assert store.prune_finished(2, retain_masters=True) == []
+    member_state = store.begin_prefill(17, [4, 5], torch.randn(2, 2, 8),
+                                       torch.randn(2, 2, 8), _positions(0, 2),
+                                       request_key="external-member")
+    assert member_state.identity.block_id != master_state.identity.block_id
+    assert store.get(17, request_key="external-master") is master_state
+    store.append_decode(17, torch.randn(1, 2, 8), torch.randn(1, 2, 8),
+                        _positions(2, 1), request_key="external-member")
+    assert set(store.prune_finished(2, retain_masters=True)) == {
+        17, member_state.identity.block_id}
 
 
 def test_block_reuse_resets_state_and_drops_previous_active_reference():

@@ -1,0 +1,26 @@
+........................................................................ [ 15%]
+....................................s................................... [ 31%]
+..................s..................................................... [ 47%]
+...............................s........................................ [ 62%]
+........................................................................ [ 78%]
+..................................F..................................... [ 94%]
+..........................                                               [100%]
+=================================== FAILURES ===================================
+____________ test_hybrid_schedule_excludes_warmup_from_measurement _____________
+
+    def test_hybrid_schedule_excludes_warmup_from_measurement():
+        from scripts.rev7_vllm_server_bench import _hybrid_schedule
+    
+        rows = [{"phase": "warmup", "expected_path": "prefix_only"},
+                {"phase": "measurement", "expected_path": "prefix_only"},
+                {"phase": "measurement", "expected_path": "submerge"},
+                {"phase": "measurement", "expected_path": "submerge"}]
+        assert _hybrid_schedule(rows) == ([0], [1, 2, 3])
+>       with pytest.raises(ValueError, match="warmup and measurement"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+submerge/tests/test_vllm_server_bench.py:337: Failed
+=========================== short test summary info ============================
+FAILED submerge/tests/test_vllm_server_bench.py::test_hybrid_schedule_excludes_warmup_from_measurement
+1 failed, 454 passed, 3 skipped in 18.58s

@@ -1,0 +1,80 @@
+{
+  "status": "frozen_before_review4_closure_experiments",
+  "date": "2026-12-20",
+  "experiment_id": "review4_closure_v1",
+  "source_evidence": {
+    "path": "evidence/hybrid_native_eviction/full",
+    "index_sha256": "e6fb367ff04c4c0062284ab3055a0540762b24bf61444fc239cacfe74f852bc3",
+    "protocol_sha256": "a18696aa865ae206c3e85deb87b29cb21962d991507cdfc79b35a651895f0fcc",
+    "reproduction_required": "hybrid_native_eviction_micro_reproduction_pass"
+  },
+  "scope": "Controlled native-prefix eviction on the same 12 deterministic synthetic-template documents from one generator; logical representation accounting, not natural-course or production validation.",
+  "unchanged_conditions": {
+    "model": "models_local/qwen35-4b-bf16-text",
+    "dtype": "bfloat16",
+    "rank_K": 96,
+    "rank_V": 128,
+    "eta": 0.15,
+    "frozen_thresholds_sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+    "tau_s": 0.9963068693048425,
+    "tau_rho": 0.23661886074396277,
+    "max_tokens": 128,
+    "ignore_eos": true,
+    "decoding": "greedy; apply_chat_template; enable_thinking=False",
+    "max_model_len": 4096,
+    "enable_chunked_prefill": false,
+    "server_max_num_seqs": 1,
+    "client_concurrency": 2,
+    "gpu_memory_utilization": 0.85,
+    "whole_card_peak_warning_mib": 14336,
+    "whole_card_peak_redline_mib": 16384
+  },
+  "quality_and_baseline_arms": {
+    "full_kv": "New native vLLM arm with prefix caching disabled and the same per-fuzzy reset calls; all 18 requests.",
+    "native_prefix": "Existing prefix_only arm, native vLLM with observed prefix hits and per-fuzzy resets; all 18 requests.",
+    "native_prefix_independent_fuzzy_svd": "New vLLM arm using native prefix for the six prefix requests and an explicit all-false frozen layer mask for the 12 fuzzy requests; no cohort member merge is allowed.",
+    "submerge_only": "Existing original r4 SubMerge-only records; all 18 requests.",
+    "hybrid": "Existing original r4 hybrid records for logical accounting; new repeats separately check path outputs.",
+    "kivi2_and_kivi4": "New matched model-side PyTorch arms for the 12 fuzzy requests, group_size=32, residual_length=32, greedy and fixed 128 tokens with EOS ignored. Native-prefix accounting uses the six observed native-prefix requests separately; this is not a vLLM KIVI kernel claim."
+  },
+  "quality_reporting": {
+    "units": "All 18 request IDs for vLLM arms; 12 fuzzy IDs for KIVI.",
+    "metrics": [
+      "actual output token IDs",
+      "exact token agreement and token-F1 against new direct FullKV",
+      "native-prefix path agreement",
+      "synthetic reference-answer token-overlap diagnostics"
+    ],
+    "human_score": null,
+    "human_review_performed": false,
+    "quality_preservation_or_noninferiority_claim_allowed": false
+  },
+  "runtime_repeats": {
+    "rounds": 5,
+    "micro_batches_per_round": 6,
+    "arms": ["prefix_only", "submerge_only", "hybrid"],
+    "order": "For round r and micro-batch m, cyclically rotate [prefix_only, submerge_only, hybrid] by (r+m) mod 3. Each arm is a fresh serial server process; wait for an idle GPU between processes.",
+    "warmup": "Original per-micro warmup is repeated but excluded from measured wall time and included only in the original logical accounting.",
+    "statistics": "Per-run wall time and whole-card peak; mean, sample standard deviation, median, range and t-based 95% interval over five runs. Per-request TTFT/TPOT median, p95 and p99 over raw request measurements. Five runs are descriptive, not an SLO or production-capacity proof.",
+    "logical_byte_rule": "Do not average repeated logical ledgers into new workload-level savings; preserve the original 18-request ledger and verify repeated path outputs separately."
+  },
+  "retrieval_and_screening_audit": {
+    "primary_claim": "closed-set candidate retrieval check only; the previous 6/6 result is not an open-set or natural-distribution recall estimate",
+    "index_build": "Use the existing frozen canonical context-only vectors and request order. For a leave-one-document-out distractor control, remove every vector from the query document, including its intended prior member; recovery is then undefined, and only false candidate retrieval and final eligibility are measured.",
+    "report": "Candidate counts, intended-prior recovery in the original closed set, false candidates after document exclusion, registry-scope rejection, frozen-mask coverage, and embedding-inclusive per-request encoding plus ANN latency.",
+    "per_layer": "Export all six fuzzy members by eight full-attention layers: similarity, projection residual, both frozen thresholds, mask, explicit rejection reason, actual independent/merged logical bytes and positive byte gain.",
+    "rc_psm_term": "frozen policy screening; no safety certification or superiority claim",
+    "formal_gate_disclosure": "The previous 400-safe/400-unsafe formal gate failed; frozen test pairs contain 298 safe and 935 unsafe cases, and the McNemar comparison gives p=0.383310.",
+    "calibration_boundary": "The frozen thresholds predate the 12 multisource templates. Record their source calibration identity and do not claim an independent retrieval calibration/test split after inspecting the closed-set retrieval variants."
+  },
+  "failure_and_reporting_rules": [
+    "Use a new output directory; never overwrite an experiment arm or a failed log.",
+    "Do not change samples, thresholds, ranks, output length or scorer after observing outcomes.",
+    "A whole-card peak above 14336 MiB fails the warning gate. Only reduce serial process/cohort scope under a separately recorded protocol; retain the failed result.",
+    "One model process at a time; verify GPU memory returns below 100 MiB between runs.",
+    "Report negative KIVI, FullKV, retrieval and runtime outcomes without converting them into quality, physical-memory or serving advantages."
+  ],
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false,
+  "natural_course_generalization_claim_allowed": false
+}

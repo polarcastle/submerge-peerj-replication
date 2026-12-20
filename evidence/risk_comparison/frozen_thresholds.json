@@ -1,0 +1,73 @@
+{
+  "status": "frozen_from_calibration",
+  "source_frozen_thresholds": "results_rev7/e11_calibration/evaluation_on_development/frozen_thresholds.json",
+  "max_fmr": 0.01,
+  "configs": {
+    "embedding_prompt": {
+      "tau": 1.000001,
+      "false_merge_rate": 0.0,
+      "miss_rate": 1.0,
+      "score_field": "embedding_prompt"
+    },
+    "embedding_question": {
+      "tau": 1.000001,
+      "false_merge_rate": 0.0,
+      "miss_rate": 1.0,
+      "score_field": "embedding_question"
+    },
+    "aligned_key_cosine": {
+      "tau": 0.999795526266098,
+      "false_merge_rate": 0.009287925696594427,
+      "miss_rate": 1.0,
+      "score_field": "aligned_key_cosine"
+    },
+    "principal_angle": {
+      "tau": 1.0000980976555083,
+      "false_merge_rate": 0.009287925696594427,
+      "miss_rate": 1.0,
+      "score_field": "similarity"
+    },
+    "residual_only": {
+      "tau": -0.22594457926406303,
+      "false_merge_rate": 0.009287925696594427,
+      "miss_rate": 0.9887640449438202,
+      "score_field": "projection_residual"
+    },
+    "exact_prefix": {
+      "tau": 0.9964788732394366,
+      "false_merge_rate": 0.009287925696594427,
+      "miss_rate": 1.0,
+      "score_field": "common_prefix_fraction"
+    },
+    "rev6_two_stage": {
+      "tau_embedding": 1.0000001192092898,
+      "tau_similarity": 0.9983750710056889,
+      "calibration": {
+        "tau_a": 1.0000001192092898,
+        "tau_b": 0.9983750710056889,
+        "safe_recall": 0.02247191011235955,
+        "fmr": 0.009287925696594427,
+        "n_accepted": 5,
+        "score_a": "embedding_prompt",
+        "score_b": "similarity"
+      }
+    },
+    "rc_psm": {
+      "tau_s": 0.9963068693048425,
+      "tau_rho": 0.23661886074396277,
+      "fmr": 0.009287925696594427,
+      "safe_recall": 0.033707865168539325,
+      "mean_quality_loss": 0.0,
+      "n_accepted": 6,
+      "byte_gain": 0.0,
+      "feasible": true
+    },
+    "oracle": {
+      "deployable": false
+    }
+  },
+  "calibration_pair_ids_sha256": "0e2a549c2e3dff0e198bf9a834b029cdaf69df7ac22edd0d55d3fb7f7fe43521",
+  "evaluation_pair_ids_sha256": "54127b61fa49c5ab2aa7ec8f119ac48557cfa7b82c89471de4e86b22c74eb9ac",
+  "evaluation_split": "test",
+  "test_tuning_allowed": false
+}

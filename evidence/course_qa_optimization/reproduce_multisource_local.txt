@@ -1,0 +1,30 @@
+{
+  "selection_integrity": true,
+  "designs": {
+    "D4_pairs": {
+      "n_questions": 48,
+      "n_source_clusters": 12,
+      "saving_vs_independent_svd": 0.030748706589739605,
+      "document_cluster_ci95": [
+        0.026981201713942027,
+        0.03532847682065143
+      ],
+      "qa_f1_submerge_minus_svd": 0.0,
+      "exact_token_match_vs_svd": 1.0,
+      "scope": "synthetic-generator document clusters only; no natural-course population inference"
+    },
+    "D5_group4": {
+      "n_questions": 48,
+      "n_source_clusters": 12,
+      "saving_vs_independent_svd": 0.05562247511542329,
+      "document_cluster_ci95": [
+        0.04980974594222631,
+        0.061016677056497826
+      ],
+      "qa_f1_submerge_minus_svd": 0.0,
+      "exact_token_match_vs_svd": 1.0,
+      "scope": "synthetic-generator document clusters only; no natural-course population inference"
+    }
+  },
+  "status": "multisource_result_reproduction_pass"
+}

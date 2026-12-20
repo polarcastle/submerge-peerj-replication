@@ -59,9 +59,7 @@ def test_group_storage_residual_monotonic():
 def test_group_storage_bytes_less_than_independent():
     """合并存储总字节应低于两请求独立压缩之和。
 
-    注意：成员的 Z^V（Value 潜表示）不参与合并（Value 全局基已共享），
-    因此实测节省小于论文式 (10) 的解析上界——该差异正是 E3 要实测检验的
-    假设 (H1)–(H3) 的一部分，此处只要求"有节省"。
+    成员的 Z^V 和逐请求 Value 基均由成员自身承担；测试只要求完整记账后有节省。
     """
     Q = torch.linalg.qr(torch.randn(64, 64))[0][:, :16]
     primary = _make_req("p", shared_basis=Q, T=2000)
@@ -69,7 +67,7 @@ def test_group_storage_bytes_less_than_independent():
     indep_bytes = sum(c.num_bytes() for c in primary.compressors.values()) + \
         sum(c.num_bytes() for c in member.compressors.values())
     gs = GroupStorage(primary, [member], LAYERS, eta=0.15)
-    assert gs.group_bytes < indep_bytes * 0.95, \
+    assert gs.group_bytes < indep_bytes, \
         f"group={gs.group_bytes} indep={indep_bytes}"
 
 
@@ -88,7 +86,7 @@ def test_calibrate_tau():
 
 def test_merge_member_basis_transition_rotation():
     """T11 修复（2026-08-25，NOTES 条目 41）：子空间内旋转下 basis_transition=True
-    恢复 rev4 Algorithm 2（C^(i)=K^(i)Q_s）重构；默认 False 保持 E3 冻结口径逐字节不变。
+    恢复 rev4 Algorithm 2（C^(i)=K^(i)Q_s）重构；False 仅保留旧 E3 对照。
 
     构造：主/成员 K 同 span(Q)（主夹角相似度 s=1——s 只约束子空间、不约束坐标），
     但成员基带已知旋转 R（V_m = Q R）。无过渡时 δC = Z_m − C1 满载旋转能量
@@ -123,7 +121,7 @@ def test_merge_member_basis_transition_rotation():
         K_rec = (torch.bmm(mc.Z_K.float(), mc.key_basis.float().transpose(1, 2))
                  + mc.residual_k.float())
         errs[bt] = ((K_rec - Km_true).norm() / Km_true.norm()).item()
-    # 无过渡（默认/E3 冻结口径）：旋转能量进 δC，rank-2(=round(0.15×16)) 不可救
+    # 无过渡（旧 E3 冻结口径）：旋转能量进 δC，rank-2(=round(0.15×16)) 不可救
     assert errs[False] > 0.3, errs
     # 过渡后：δC 只含 2% 内容差，η=0.15 预算下重构误差小
     assert errs[True] < 0.1, errs
@@ -131,8 +129,8 @@ def test_merge_member_basis_transition_rotation():
     assert nbytes[False] == nbytes[True], nbytes
 
 
-def test_merge_member_default_unchanged():
-    """basis_transition 缺省 = False：不传参与显式 False 数值逐字节一致（冻结保护）。"""
+def test_merge_member_default_uses_basis_transition():
+    """当前默认执行坐标变换；显式 True 与不传参逐字节一致。"""
     torch.manual_seed(11)
     H, T, d, r = 2, 400, 64, 16
     Q = torch.linalg.qr(torch.randn(d, d))[0][:, :r]
@@ -154,8 +152,8 @@ def test_merge_member_default_unchanged():
     torch.manual_seed(101)   # 重置使 _comp 内 Z_V/value_basis 逐字节相同
     pc2, mc2 = _comp(Z_p), _comp(Z_m)
     b_default = merge_member(pc1, mc1, 0.15)
-    b_false = merge_member(pc2, mc2, 0.15, basis_transition=False)
-    assert b_default == b_false
+    b_true = merge_member(pc2, mc2, 0.15, basis_transition=True)
+    assert b_default == b_true
     assert torch.equal(mc1.Z_K, mc2.Z_K)
     assert torch.equal(mc1.residual_k, mc2.residual_k)
 
@@ -183,3 +181,30 @@ def test_merge_member_identical_basis_has_exact_reconstruction():
     merge_member(pc, mc, eta=0.15, basis_transition=True)
     reconstructed = mc.reconstruct()[0]
     assert torch.equal(reconstructed, reference)
+
+
+def test_merge_member_accounts_private_value_basis_and_indices():
+    primary = _make_req("private-primary", T=120)
+    member = _make_req("private-member", T=120, noise=0.02)
+    pc = primary.compressors[3]
+    mc = member.compressors[3]
+    bd = {}
+    stored = merge_member(pc, mc, 0.15, breakdown=bd)
+    expected_basis = mc.value_basis_used.numel() * mc.value_basis_used.element_size()
+    assert bd["private_value_basis"] == expected_basis
+    assert bd["residual_index"] == 4 * len(bd["residual_row_idx"])
+    assert bd["serialized_residual_bytes"] == bd["residual_delta"] + bd["residual_index"]
+    assert bd["runtime_residual_bytes"] > bd["serialized_residual_bytes"]
+    components = ("deltaC_factors", "tail_bytes", "residual_delta", "residual_index",
+                  "value_latent", "private_value_basis")
+    assert sum(bd[k] for k in components) == stored
+    assert len(mc.merged_correction["factors"]) == 2
+    mc.update_decode(torch.randn(2, 1, 64), torch.randn(2, 1, 64))
+    assert mc.merged_correction is None
+
+    global_member = _make_req("global-member", T=120, noise=0.02)
+    global_mc = global_member.compressors[3]
+    global_mc.value_basis = global_mc.value_basis_used
+    global_bd = {}
+    merge_member(pc, global_mc, 0.15, breakdown=global_bd)
+    assert global_bd["private_value_basis"] == 0

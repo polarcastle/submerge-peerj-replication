@@ -3,24 +3,26 @@
 职责：按同步群组（cohort）语义调度 E7/E8/E10 流水线——
 组内成员串行 prefill（batch=1，16GB 约束）→ 组锚（主请求）选择（rev4 Sec 3.3：
 组内谱能量最大者，先对 m 个成员预检谱能量后定锚并记录实际选择）→
-嵌入粗筛（τ_e）+ 主夹角精判（τ，逐成员 s̄ 落盘）→ 命中则 Algorithm 2 编码入组
+嵌入粗筛（τ_e）+ 主夹角精判（τ，逐成员 s̄ 落盘）→ 命中则 Algorithm 1 编码入组
 （merge_member 返回值记账；成员的 SVDCompressor.num_bytes() 在合并后会稠密过计
 零填充残差，**禁用**——成员字节一律用 merge_member 返回值累加，同 scripts/e3_merge.py
 口径）→ 未命中回退独立压缩 → 组内成员各自独立解码（批量并行：从合并存储重构
 各成员 post-RoPE K/V 堆叠成批 + 逐成员 GDN 状态堆叠，走原生模型 SDPA 路径）→
 字节/开销/并发指标采集。
 
-记账（§6.1）：每成员 bytes_breakdown 五分量
-  shared_basis_amortized + master_cache + deltaC_factors + residual_delta + value_latent
+记账（§6.1）：每成员 bytes_breakdown 七分量
+  shared_basis_amortized + master_cache + deltaC_factors + residual_delta + residual_index
+  + value_latent + private_value_basis
 分量划分约定：
   - 主请求（组锚）：shared_basis_amortized = 其 Key 基字节（即共享基 Q_s，全组一份），
-    master_cache = 其 num_bytes() 其余部分（Z^K + Z^V + 逐请求 Value 基）；
+    master_cache = 其 num_bytes() 扣除共享 Key 基与逐请求 Value 基后的其余部分；
   - 命中成员：deltaC_factors = δC 二次 SVD 因子字节 + 超出主请求长度的尾部 Z_K 字节
     （tail 是稠密 Key 侧系数，归入此分量并在此注明），residual_delta = 稀疏残差行字节，
-    value_latent = 成员各自 Z^V 字节（Value 潜变量不参与合并）；
+    value_latent = 成员各自 Z^V 字节（Value 潜变量不参与合并），residual_index = 选中行
+    的跨头共享 int32 行号，private_value_basis = 逐请求 Value 基（全局校准基不重复计）；
   - 回退成员：master_cache = 其独立压缩 cache 的 num_bytes() 全额，其余分量 0
     （它自成单例组，基不共享，故不计入 shared_basis_amortized）。
-对账断言：每成员五分量之和 == 其 req_bytes；全组五分量之和 == 组总等效字节
+对账断言：每成员七分量之和 == 其 req_bytes；全组七分量之和 == 组总等效字节
 （master num_bytes + Σ merge_member 返回值 + Σ 回退 num_bytes），不等即 RuntimeError。
 
 kv_dump（dump_kv=True，E8 离线扫 η 复用，不落原始 KV）：
@@ -54,13 +56,11 @@ import numpy as np
 import torch
 
 from ..constants import FULL_ATTN_LAYERS, SEED
+from ..compress.accounting import BYTE_COMPONENTS
 from ..merge.merger import (CompressedReq, merge_member,
                             pair_principal_angle_score)
 
 STOP_TOKEN_MIN_ID = 248044  # 任一特殊 token id 即停（同基座 harness 口径）
-
-FIVE_COMPONENTS = ("shared_basis_amortized", "master_cache", "deltaC_factors",
-                   "residual_delta", "value_latent")
 
 DEFAULT_MERGE_CONFIG_PATH = "results/env/supplement/merge_config.json"
 DEFAULT_RANK_TABLE_PATH = "results/env/supplement/rank_table_uniform.json"
@@ -183,6 +183,17 @@ def _move_cache(cache, device) -> None:
                         states[k] = t.to(device)
 
 
+def private_value_basis_num_bytes(cache) -> int:
+    total = 0
+    for _, layer in _iter_layers(cache):
+        comp = getattr(layer, "compressor", None)
+        if comp is not None and comp.value_basis is None:
+            basis = comp.value_basis_used
+            if basis is not None:
+                total += basis.numel() * basis.element_size()
+    return total
+
+
 def full_cache_num_bytes(cache, include_gdn: bool = False) -> int:
     total = 0
     for _, layer in _iter_layers(cache):
@@ -218,7 +229,7 @@ class MemberState:
     spectral_energy: float = 0.0
     input_len: int = 0
     req_bytes: int = 0
-    breakdown: dict = field(default_factory=lambda: {k: 0 for k in FIVE_COMPONENTS})
+    breakdown: dict = field(default_factory=lambda: {k: 0 for k in BYTE_COMPONENTS})
     deltaC_rank_rc: int | None = None
     decision_overhead: dict = field(default_factory=lambda: {
         "embedding_ms": None, "principal_angle_ms": None, "prefill_ms": None})
@@ -245,9 +256,9 @@ class GroupResult:
         return self.group_total_bytes / max(self.group_total_tokens, 1)
 
     def bytes_breakdown_sum(self) -> dict:
-        out = {k: 0 for k in FIVE_COMPONENTS}
+        out = {k: 0 for k in BYTE_COMPONENTS}
         for st in self.members:
-            for k in FIVE_COMPONENTS:
+            for k in BYTE_COMPONENTS:
                 out[k] += int(st.breakdown.get(k, 0))
         return out
 
@@ -605,7 +616,7 @@ class CohortHarness:
         self._empty_cache()
 
         group = self._build_group_result(cohort_id, m, eta, master_pos, states)
-        self._reconcile_bytes(group)          # 五分量对账断言（不等即报警）
+        self._reconcile_bytes(group)          # 七分量对账断言（不等即报警）
         if self.dump_kv:
             self._dump_group(group)
         if decode_max_new_tokens is not None:
@@ -627,13 +638,15 @@ class CohortHarness:
             if isinstance(kb, torch.Tensor):
                 basis_bytes += kb.numel() * kb.element_size()
         st.req_bytes = int(total)
-        st.breakdown = {k: 0 for k in FIVE_COMPONENTS}
+        st.breakdown = {k: 0 for k in BYTE_COMPONENTS}
+        private_value_bytes = int(private_value_basis_num_bytes(st.cache))
         st.breakdown["shared_basis_amortized"] = int(basis_bytes)
-        st.breakdown["master_cache"] = int(total) - int(basis_bytes)
+        st.breakdown["private_value_basis"] = private_value_bytes
+        st.breakdown["master_cache"] = int(total) - int(basis_bytes) - private_value_bytes
 
     def _merge_into_master(self, st: MemberState, master: MemberState,
                            eta: float, dev: str, layer_mask=None) -> None:
-        """Algorithm 2 编码入组：逐层 merge_member，返回值记账（禁 num_bytes 稠密过计）。
+        """Algorithm 1 编码入组：逐层 merge_member，返回值记账（禁 num_bytes 稠密过计）。
 
         分量拆分来自 merge_member(breakdown=...)：deltaC_factors 含尾部 Z_K；
         dump_kv 时 C^(i) 取 breakdown 的 C_shared（共享基坐标系数）。
@@ -649,7 +662,8 @@ class CohortHarness:
         if layer_mask is not None:
             st.layer_bytes = {}
         member_bytes = 0
-        bd_sum = {"master_cache": 0, "deltaC_factors": 0, "residual_delta": 0, "value_latent": 0}
+        bd_sum = {"master_cache": 0, "deltaC_factors": 0, "residual_delta": 0,
+                  "residual_index": 0, "value_latent": 0, "private_value_basis": 0}
         rc = None
         C_pre, resid = {}, {}
         for l in layers:
@@ -658,11 +672,15 @@ class CohortHarness:
             independent_bytes = int(mc.num_bytes())
             if layer_mask is not None and not layer_mask[l]:
                 member_bytes += independent_bytes
-                bd_sum["master_cache"] += independent_bytes
+                private_value_bytes = (mc.value_basis_used.numel() * mc.value_basis_used.element_size()
+                                       if mc.value_basis is None else 0)
+                bd_sum["master_cache"] += independent_bytes - private_value_bytes
+                bd_sum["private_value_basis"] += private_value_bytes
                 st.layer_bytes[l] = {"role": "independent",
                                      "independent_bytes": independent_bytes,
                                      "stored_bytes": independent_bytes,
-                                     "master_cache": independent_bytes}
+                                     "master_cache": independent_bytes - private_value_bytes,
+                                     "private_value_basis": private_value_bytes}
                 continue
             bd: dict = {}
             stored_bytes = int(merge_member(pc, mc, eta, breakdown=bd,
@@ -671,7 +689,9 @@ class CohortHarness:
             delta_c_bytes = bd["deltaC_factors"] + bd["tail_bytes"]
             bd_sum["deltaC_factors"] += delta_c_bytes
             bd_sum["residual_delta"] += bd["residual_delta"]
+            bd_sum["residual_index"] += bd["residual_index"]
             bd_sum["value_latent"] += bd["value_latent"]
+            bd_sum["private_value_basis"] += bd["private_value_basis"]
             rc = bd["delta_rank_rc"]
             if st.layer_bytes is not None:
                 st.layer_bytes[l] = {"role": "merged",
@@ -680,7 +700,9 @@ class CohortHarness:
                                      "master_cache": 0,
                                      "deltaC_factors": delta_c_bytes,
                                      "residual_delta": bd["residual_delta"],
+                                     "residual_index": bd["residual_index"],
                                      "value_latent": bd["value_latent"],
+                                     "private_value_basis": bd["private_value_basis"],
                                      "delta_rank_rc": rc}
             if self.dump_kv:
                 C_pre[l] = bd["C_shared"].detach().to("cpu", torch.bfloat16)
@@ -689,7 +711,7 @@ class CohortHarness:
         st.group_role, st.merge_hit = "merged", True
         st.req_bytes = int(member_bytes)
         st.deltaC_rank_rc = rc
-        st.breakdown = {k: 0 for k in FIVE_COMPONENTS}
+        st.breakdown = {k: 0 for k in BYTE_COMPONENTS}
         st.breakdown.update(bd_sum)
         st.C_pre_merge, st.resid_dump = C_pre, resid
 
@@ -698,22 +720,24 @@ class CohortHarness:
         total = int(st.cache.num_bytes())
         st.group_role, st.merge_hit = "fallback", False
         st.req_bytes = total
-        st.breakdown = {k: 0 for k in FIVE_COMPONENTS}
-        st.breakdown["master_cache"] = total
+        st.breakdown = {k: 0 for k in BYTE_COMPONENTS}
+        private_value_bytes = int(private_value_basis_num_bytes(st.cache))
+        st.breakdown["private_value_basis"] = private_value_bytes
+        st.breakdown["master_cache"] = total - private_value_bytes
 
     def _reconcile_bytes(self, group: GroupResult) -> None:
-        """对账断言（§6.1 约束）：每成员五分量之和=req_bytes；全组之和=组总字节。"""
+        """对账断言（§6.1 约束）：每成员七分量之和=req_bytes；全组之和=组总字节。"""
         for st in group.members:
-            s = sum(int(st.breakdown.get(k, 0)) for k in FIVE_COMPONENTS)
+            s = sum(int(st.breakdown.get(k, 0)) for k in BYTE_COMPONENTS)
             assert s == st.req_bytes, \
-                f"成员 {st.member_idx} 五分量 {s} != req_bytes {st.req_bytes}"
+                f"成员 {st.member_idx} 七分量 {s} != req_bytes {st.req_bytes}"
         total = sum(st.req_bytes for st in group.members)
         assert total == group.group_total_bytes
         five = group.bytes_breakdown_sum()
         s5 = sum(five.values())
         if s5 != group.group_total_bytes:
             raise RuntimeError(
-                f"五分量对账失败：Σ分量={s5} != 组总字节={group.group_total_bytes} "
+                f"七分量对账失败：Σ分量={s5} != 组总字节={group.group_total_bytes} "
                 f"（cohort={group.cohort_id}, m={group.m}, eta={group.eta}）")
 
     @staticmethod
@@ -744,6 +768,15 @@ class CohortHarness:
     def _member_record(self, st: MemberState, cohort_id: str, m: int,
                        eta: float, master: MemberState) -> dict:
         equiv_bpt = st.req_bytes / max(st.input_len, 1)
+        compressors = []
+        if st.cache is not None:
+            for layer in st.cache.full_attn_layers:
+                compressor = getattr(st.cache.layers[layer], "compressor", None)
+                if compressor is not None:
+                    compressors.append(compressor)
+        bit_widths = sorted({int(getattr(comp, "bits", getattr(st.cache, "quant_bits", None)))
+                             for comp in compressors
+                             if getattr(comp, "bits", getattr(st.cache, "quant_bits", None)) is not None})
         rec = {
             "experiment": self.experiment,
             "phase": "prefill",
@@ -764,11 +797,14 @@ class CohortHarness:
             "input_len": st.input_len,
             "req_bytes": st.req_bytes,
             "kv_equiv_bytes_per_token": equiv_bpt,
-            "bytes_breakdown": {k: int(st.breakdown.get(k, 0)) for k in FIVE_COMPONENTS},
+            "bytes_breakdown": {k: int(st.breakdown.get(k, 0)) for k in BYTE_COMPONENTS},
             "deltaC_rank_rc": st.deltaC_rank_rc,
             "eta": eta,
             "decision_overhead": dict(st.decision_overhead),
-            "quant_bits": None,
+            "quant_bits": bit_widths[0] if len(bit_widths) == 1 else (bit_widths or None),
+            "cache_mode": getattr(st.cache, "mode", None),
+            "kivi_group_size": getattr(st.cache, "kivi_group_size", None),
+            "kivi_residual_length": getattr(st.cache, "kivi_residual_length", None),
             "false_merge_label": None,
             "forced": self.forced,
             "decode_micro_batch": None,
@@ -1236,15 +1272,19 @@ class FullKVCohortHarness(CohortHarness):
     def _finalize_master(self, st: MemberState, shared_layers=None) -> None:
         total = full_cache_num_bytes(st.cache)
         st.req_bytes = total
-        st.breakdown = {k: 0 for k in FIVE_COMPONENTS}
-        st.breakdown["master_cache"] = total
+        st.breakdown = {k: 0 for k in BYTE_COMPONENTS}
+        private_value_bytes = int(private_value_basis_num_bytes(st.cache))
+        st.breakdown["private_value_basis"] = private_value_bytes
+        st.breakdown["master_cache"] = total - private_value_bytes
 
     def _fallback_independent(self, st: MemberState) -> None:
         total = full_cache_num_bytes(st.cache)
         st.group_role, st.merge_hit = "fallback", False
         st.req_bytes = total
-        st.breakdown = {k: 0 for k in FIVE_COMPONENTS}
-        st.breakdown["master_cache"] = total
+        st.breakdown = {k: 0 for k in BYTE_COMPONENTS}
+        private_value_bytes = int(private_value_basis_num_bytes(st.cache))
+        st.breakdown["private_value_basis"] = private_value_bytes
+        st.breakdown["master_cache"] = total - private_value_bytes
 
     def _member_record(self, st: MemberState, cohort_id: str, m: int,
                        eta: float, master: MemberState) -> dict:

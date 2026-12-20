@@ -1,0 +1,11 @@
+datasets
+faiss-cpu
+numpy
+pytest
+python-docx
+rouge
+safetensors
+scipy
+sentence-transformers
+torch
+transformers

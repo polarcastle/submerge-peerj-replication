@@ -2,7 +2,7 @@
 
 三件事：
 (i)   resweep_eta：基于 T11 落盘的合并中间产物（kv_dump：Q_s / C^(1) / C^(i) /
-      逐 token 残差范数 dev），对 (m, η) 网格离线重算 Algorithm 2 编码与字节记账，
+      逐 token 残差范数 dev），对 (m, η) 网格离线重算 Algorithm 1 编码与字节记账，
       不重跑 prefill（E8 存储臂）；
 (ii)  false_merge_stats：E9 误判率统计——混淆矩阵、false_merge_rate /
       fallback_trigger_rate / miss_rate、Wilson 95% CI、对账断言；
@@ -14,12 +14,12 @@
 
 - δC 二次编码：**固定秩截断** r_c = max(1, round(η·r))（E3 冻结口径，
   results/NOTES.md #33；接口保留 eps_c 仅为与手册签名兼容，实际秩规则与
-  merge_member 一致，非能量截断）。SVD 在 FP32 下逐头进行，因子字节 =
-  (|U_rc| + |S_rc| + |Vh_rc|) × 4（FP32 记账，同 merge_member）；
+  merge_member 一致，非能量截断）。SVD 在 FP32 下逐头进行，奇异值折叠进 UΣ，
+  因子字节 = (|UΣ_rc| + |Vh_rc|) × 4，不重复计 S；
 - 尾部系数：C^(i) 超出 C^(1) 长度的部分按 BF16 稠密记账（2 B/元素），
   与 T11 记账约定一致归入 deltaC_factors 分量；
-- Δ 行选：与 merger.py 逐行同构——sink(4) + 最近窗(64) ∪ 高偏差 top-k，
-  n_res = max(round(η·T), |idx_base|, 1)，行字节 = |idx| × d_h × 2 × H；
+- Δ 行选：sink(4) + 最近窗(64) 为保护行，其余按所有头最大偏差和位置序补足；
+  n_res = max(round(η·T), |idx_base|, 1)，行字节另计共享 int32 索引；
   行选基于落盘 dev（η=0.15 基准档在线口径范数）按当前 η 重选。注意 dev 本身
   不随 η 重算：kv_dump 只存范数、不存残差向量与成员原基（K_full = Z^K V_r^T
   离线不可得），这是手册 T12 指定的口径（"Δ 行选基于落盘的逐 token 残差范数
@@ -27,9 +27,9 @@
 - value_latent：成员各自 Z^V 不参与合并，H × T_i × rV × 2 B/层（rV 由参数给，
   默认 rev4 推荐操作点 128）；
 - master 侧分量划分与 CohortHarness._finalize_master 一致：
-  shared_basis_amortized = Q_s 字节；master_cache = C^(1) + 主请求 Z^V +
-  逐请求 Value 基字节；
-- 回退成员：全额独立压缩字节计入 master_cache（与 _fallback_independent 一致）。
+  shared_basis_amortized = Q_s 字节；master_cache = C^(1) + 主请求 Z^V；
+  private_value_basis = 逐请求 Value 基字节；
+- 回退成员：独立压缩字节在 master_cache 与 private_value_basis 间对称分列。
 
 组内嵌套截取：主请求固定为 kv_dump meta 的 master_idx——m 全档复用同一
 Q_s 与 C^(1)（T12 实现要点硬性要求，否则跨 η/m 的字节差异混入基选择噪声）；
@@ -56,8 +56,8 @@ C0_KIB = KV_BYTES_PER_TOKEN / 1024             # 32 KiB/token
 C_B_KIB = 0.5      # 共享基全负载摊销拟合值（Eq. (11) 解析预测用）
 Z95 = 1.96         # Wilson 95% CI 的 z 值
 
-FIVE_COMPONENTS = ("shared_basis_amortized", "master_cache", "deltaC_factors",
-                   "residual_delta", "value_latent")
+BYTE_COMPONENTS = ("shared_basis_amortized", "master_cache", "deltaC_factors",
+                   "residual_delta", "residual_index", "value_latent", "private_value_basis")
 
 
 # ============================================================ 解析预测（Eq. 11） ----
@@ -89,20 +89,18 @@ def select_residual_rows(dev: torch.Tensor, eta: float,
     """
     dev = dev.float()
     H, T = dev.shape
-    idx_base = set(range(min(sink_tokens, T)))
-    idx_base.update(range(max(0, T - recent_window), T))
-    n_res = max(int(round(eta * T)), len(idx_base), 1)
-    top = dev.topk(min(n_res, T), dim=1).indices
-    idx_rows = set(idx_base)
-    for h in range(H):
-        idx_rows.update(top[h].tolist())
-        if len(idx_rows) >= n_res:
-            break
-    return sorted(idx_rows)[:max(n_res, len(idx_base))]
+    mandatory = set(range(min(sink_tokens, T)))
+    mandatory.update(range(max(0, T - recent_window), T))
+    target = max(int(round(eta * T)), len(mandatory), 1)
+    candidates = sorted(set(range(T)) - mandatory)
+    pooled_dev = dev.max(dim=0).values
+    ranked = sorted(candidates, key=lambda i: (-float(pooled_dev[i]), i))
+    return sorted(mandatory | set(ranked[:target - len(mandatory)]))
 
 
 def encode_member_offline(C_i: torch.Tensor, C1: torch.Tensor, dev: torch.Tensor,
-                          eta: float, head_dim: int, rV: int) -> dict:
+                          eta: float, head_dim: int, rV: int,
+                          private_value_basis: bool = True) -> dict:
     """单个成员 × 单层的 δC/Δ 离线重编码与字节记账（与 merge_member 在线口径一致）。
 
     C_i: [H, T_i, r] 成员系数的共享基坐标 Z^K·(V_i^T Q_s)（kv_dump member_XX_C.pt；
@@ -121,21 +119,26 @@ def encode_member_offline(C_i: torch.Tensor, C1: torch.Tensor, dev: torch.Tensor
     for h in range(H):
         U, S, Vh = torch.linalg.svd(delta[h], full_matrices=False)
         rd = min(r_delta, U.shape[1])
-        delta_bytes += (U[:, :rd].numel() + S[:rd].numel() + Vh[:rd].numel()) * 4
+        delta_bytes += (U[:, :rd].numel() + Vh[:rd].numel()) * 4
     tail = C_i[:, T_align:]
     tail_bytes = tail.numel() * 2                    # BF16 稠密（E7/E8 不开量化）
     idx = select_residual_rows(dev, eta)
     res_bytes = len(idx) * head_dim * 2 * H
+    index_bytes = len(idx) * 4
     value_bytes = H * T_i * rV * 2                   # 成员 Z^V 不参与合并
+    private_basis_bytes = H * head_dim * rV * 2 if private_value_basis else 0
     return {
         "deltaC_factors": delta_bytes + tail_bytes,  # T11 口径：tail 归入 deltaC_factors
         "residual_delta": res_bytes,
+        "residual_index": index_bytes,
         "value_latent": value_bytes,
+        "private_value_basis": private_basis_bytes,
         "delta_rank_rc": r_delta,
         "residual_rows": len(idx),
         "residual_row_idx": idx,
         "tail_bytes": tail_bytes,
-        "total_bytes": delta_bytes + tail_bytes + res_bytes + value_bytes,
+        "total_bytes": (delta_bytes + tail_bytes + res_bytes + index_bytes
+                        + value_bytes + private_basis_bytes),
     }
 
 
@@ -212,10 +215,11 @@ def _resweep_group(gdump: dict, m: int, eta_list: list[float], rV: int) -> list[
         T1 = c1[l].shape[1]
         master_cache += int(c1[l].numel()) * 2       # C^(1) = 主请求 Z^K
         master_cache += H * T1 * rV * 2              # 主请求 Z^V
-        master_cache += H * d * rV * 2               # 逐请求 Value 基
-    base = {k: 0 for k in FIVE_COMPONENTS}
+    master_private_value = len(layers) * H * d * rV * 2
+    base = {k: 0 for k in BYTE_COMPONENTS}
     base["shared_basis_amortized"] = basis_bytes
     base["master_cache"] = master_cache
+    base["private_value_basis"] = master_private_value
     total_tokens = int(members[master_idx]["n_tokens"])
     n_merged = n_fallback = 0
     merged_sel = []
@@ -229,8 +233,11 @@ def _resweep_group(gdump: dict, m: int, eta_list: list[float], rV: int) -> list[
             merged_sel.append(mm)
         else:                                        # 回退：全额独立压缩入 master_cache
             n_fallback += 1
-            base["master_cache"] += independent_compressed_bytes(
+            fallback_bytes = independent_compressed_bytes(
                 int(mm["n_tokens"]), n_layers, H, d, rK, rV)
+            fallback_private_value = n_layers * H * d * rV * 2
+            base["master_cache"] += fallback_bytes - fallback_private_value
+            base["private_value_basis"] += fallback_private_value
 
     rows = []
     for eta in eta_list:
@@ -243,7 +250,9 @@ def _resweep_group(gdump: dict, m: int, eta_list: list[float], rV: int) -> list[
                                            mm["resid"][l]["dev"], eta, d, rV)
                 comp["deltaC_factors"] += bd["deltaC_factors"]
                 comp["residual_delta"] += bd["residual_delta"]
+                comp["residual_index"] += bd["residual_index"]
                 comp["value_latent"] += bd["value_latent"]
+                comp["private_value_basis"] += bd["private_value_basis"]
                 rc_list.append(bd["delta_rank_rc"])
                 res_rows_total += bd["residual_rows"]
         total_bytes = sum(comp.values())
@@ -255,7 +264,7 @@ def _resweep_group(gdump: dict, m: int, eta_list: list[float], rV: int) -> list[
             "group_total_bytes": total_bytes,
             "group_total_tokens": total_tokens,
             "ceff_group_kib": total_bytes / max(total_tokens, 1) / 1024,
-            **{f"comp_{k}_bytes": comp[k] for k in FIVE_COMPONENTS},
+            **{f"comp_{k}_bytes": comp[k] for k in BYTE_COMPONENTS},
             "deltaC_rank_rc": (sum(rc_list) / len(rc_list)) if rc_list else None,
             "residual_rows_total": res_rows_total,
         })
@@ -320,7 +329,7 @@ def resweep_eta(kv_dump_dir: str, group_meta: str,
                          if has_indep else ceff_pooled)
             beta_meas = beta_full if has_indep else beta_cohort
             comp_bpt = {k: sum(r[f"comp_{k}_bytes"] for r in rows) / max(tot_t, 1) / 1024
-                        for k in FIVE_COMPONENTS}
+                        for k in BYTE_COMPONENTS}
             rcs = [r["deltaC_rank_rc"] for r in rows if r["deltaC_rank_rc"] is not None]
             ana_b1 = analytic_ceff_kib(m, eta, beta=1.0, c_b_kib=c_b_kib)
             ana_bm = analytic_ceff_kib(m, eta, beta=beta_meas, c_b_kib=c_b_kib)
@@ -334,7 +343,7 @@ def resweep_eta(kv_dump_dir: str, group_meta: str,
                 "ceff_group_std_kib": std,
                 "ceff_cohort_pooled_kib": ceff_pooled,
                 "ceff_full_kib": ceff_full if has_indep else None,
-                **{f"comp_{k}_kib_per_token": comp_bpt[k] for k in FIVE_COMPONENTS},
+                **{f"comp_{k}_kib_per_token": comp_bpt[k] for k in BYTE_COMPONENTS},
                 "deltaC_rank_rc_mean": (sum(rcs) / len(rcs)) if rcs else None,
                 "ceff_analytic_beta1_kib": ana_b1,
                 "ceff_analytic_beta_measured_kib": ana_bm,

@@ -90,7 +90,9 @@ def test_encode_member_offline_matches_merge_member_bytes():
     assert off["total_bytes"] == online_bytes
     assert off["deltaC_factors"] == bd["deltaC_factors"] + bd["tail_bytes"]
     assert off["residual_delta"] == bd["residual_delta"]
+    assert off["residual_index"] == bd["residual_index"]
     assert off["value_latent"] == bd["value_latent"]
+    assert off["private_value_basis"] == bd["private_value_basis"]
     assert off["delta_rank_rc"] == bd["delta_rank_rc"] == max(1, round(0.15 * R))
     assert off["residual_row_idx"] == bd["residual_row_idx"]
     # 落盘 BF16 dev 重选：行数不变（记账只依赖行数；BF16 舍入只可能换行不数）
@@ -110,7 +112,7 @@ def test_resweep_reconciliation_with_harness_dump(tmp_path):
     assert row["ceff_group_kib"] == pytest.approx(
         g.kv_equiv_bytes_per_token() / 1024, abs=1e-9)
     five = g.bytes_breakdown_sum()
-    for k in es.FIVE_COMPONENTS:
+    for k in es.BYTE_COMPONENTS:
         assert row[f"comp_{k}_bytes"] == five[k], k
     # 与落盘基准档行索引对账（行数一致）
     merged = [st for st in g.members if st.group_role == "merged"]
@@ -125,14 +127,14 @@ def test_resweep_reconciliation_with_harness_dump(tmp_path):
 
 
 def test_resweep_fallback_member_matches_online(tmp_path):
-    """含回退成员（粗筛拒）时离线记账仍与在线一致（回退全额入 master_cache）。"""
+    """含回退成员（粗筛拒）时离线/在线一致，私有 Value 基对称分列。"""
     g, dump_dir, gmeta = _build_dump(tmp_path, "cfb", 4, coarse_reject_idx=3)
     out = es.resweep_eta(dump_dir, gmeta, [4], [0.15], rV=R)
     (row,) = out["detail"]
     assert row["n_fallback"] == 1 and row["n_merged"] == 2
     assert row["group_total_bytes"] == g.group_total_bytes
     five = g.bytes_breakdown_sum()
-    for k in es.FIVE_COMPONENTS:
+    for k in es.BYTE_COMPONENTS:
         assert row[f"comp_{k}_bytes"] == five[k], k
     # 回退成员字节 = 逐请求 Value 基口径的独立压缩解析式
     indep = es.independent_compressed_bytes(T, len(LAYERS), H, D, R, R)
@@ -146,7 +148,7 @@ def test_eta_sweep_reuses_same_qs_and_c1(tmp_path):
     out = es.resweep_eta(dump_dir, gmeta, [4], [0.05, 0.15, 0.30], rV=R)
     rows = {r["eta"]: r for r in out["detail"]}
     for k in ("comp_shared_basis_amortized_bytes", "comp_master_cache_bytes",
-              "comp_value_latent_bytes"):
+              "comp_value_latent_bytes", "comp_private_value_basis_bytes"):
         assert len({rows[e][k] for e in rows}) == 1, k
     # δC 固定秩 round(η·r)：0.05→1、0.15→2、0.30→5（r=R=16）
     assert rows[0.05]["deltaC_rank_rc"] == 1
@@ -156,8 +158,8 @@ def test_eta_sweep_reuses_same_qs_and_c1(tmp_path):
             > rows[0.05]["comp_deltaC_factors_bytes"])
 
 
-def test_ceff_monotonic_nondecreasing_in_eta(tmp_path):
-    """η 增大 → c_eff 单调不减（E8 通过判据 3 的解析单调性）。"""
+def test_ceff_measured_and_analytic_monotonicity(tmp_path):
+    """实测允许非单调；解析模型在 η 与 m 上保持既定单调方向。"""
     _g, dump_dir, gmeta = _build_dump(tmp_path, "cmono", 4)
     etas = [0.05, 0.10, 0.15, 0.20]
     out = es.resweep_eta(dump_dir, gmeta, [2, 4], etas, rV=R)
@@ -165,10 +167,12 @@ def test_ceff_monotonic_nondecreasing_in_eta(tmp_path):
         seq = [a["ceff_cohort_pooled_kib"] for a in out["aggregate"] if a["m"] == m]
         assert [a["eta"] for a in out["aggregate"] if a["m"] == m] == etas
         assert all(b >= a - 1e-12 for a, b in zip(seq, seq[1:])), seq
-    # m 增大 → c_eff 单调不增（合并摊薄）
+    # 实测包含逐成员私有基与校正成本，允许随 m 非单调；解析摊薄仍单调不增
     for e in etas:
         seq = [a["ceff_cohort_pooled_kib"] for a in out["aggregate"] if a["eta"] == e]
-        assert seq[0] >= seq[1] - 1e-12
+        assert all(x > 0 for x in seq)
+        analytic = [a["ceff_analytic_beta1_kib"] for a in out["aggregate"] if a["eta"] == e]
+        assert analytic[0] >= analytic[1] - 1e-12
 
 
 def test_nested_truncation_and_full_workload_columns(tmp_path):
@@ -311,3 +315,15 @@ def test_token_f1_edge_cases():
     assert es.token_f1("alpha beta", "gamma delta") == 0.0
     # normalize：大小写/标点/冠词不敏感（LongBench 官方口径）
     assert es.token_f1("The Alpha, beta!", "an alpha beta") == pytest.approx(1.0)
+
+
+def test_select_rows_pools_heads_and_preserves_mandatory_rows():
+    dev = torch.zeros(2, 1000)
+    dev[0, 100] = 10.0
+    dev[1, 500] = 9.0
+    idx = es.select_residual_rows(dev, 0.07)
+    mandatory = set(range(4)) | set(range(1000 - 64, 1000))
+    assert mandatory <= set(idx)
+    assert {100, 500} <= set(idx)
+    assert len(idx) == 70
+    assert idx == es.select_residual_rows(dev, 0.07)

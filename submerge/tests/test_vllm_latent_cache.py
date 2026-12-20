@@ -1,9 +1,6 @@
 from types import SimpleNamespace
-from pathlib import Path
 import json
 import sys
-
-from submerge.constants import MODEL_PATH
 
 import pytest
 import torch
@@ -98,10 +95,24 @@ def test_cache_layout_audit_flattens_worker_groups(tmp_path, monkeypatch):
     assert record["kernel_block_sizes"] == [320, None]
 
 
-def test_model_specific_full_attention_layer_discovery():
-    assert full_attention_layers_from_config("models_local/qwen35-2b") == [3, 7, 11, 15, 19, 23]
-    model_4b = MODEL_PATH if (Path(MODEL_PATH) / "config.json").is_file() else "models_local/qwen35-4b"
-    assert full_attention_layers_from_config(model_4b) == [3, 7, 11, 15, 19, 23, 27, 31]
+def test_model_specific_full_attention_layer_discovery(tmp_path):
+    cases = {
+        "qwen35-2b": (24, [3, 7, 11, 15, 19, 23]),
+        "qwen35-4b": (32, [3, 7, 11, 15, 19, 23, 27, 31]),
+    }
+    for name, (num_layers, expected) in cases.items():
+        layer_types = ["linear_attention"] * num_layers
+        for index in expected:
+            layer_types[index] = "full_attention"
+        model = tmp_path / name
+        model.mkdir()
+        (model / "config.json").write_text(json.dumps({
+            "text_config": {
+                "num_hidden_layers": num_layers,
+                "layer_types": layer_types,
+            }
+        }))
+        assert full_attention_layers_from_config(model) == expected
 
 
 def test_cache_view_records_virtual_storage_and_pointer(tmp_path, monkeypatch):

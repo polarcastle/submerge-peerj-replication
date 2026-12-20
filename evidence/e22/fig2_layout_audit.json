@@ -1,0 +1,51 @@
+{
+  "status": "e22_figure_layout_pass",
+  "out": "evidence/e22/fig2_e22.png",
+  "data": {
+    "layers": [
+      3,
+      7,
+      11
+    ],
+    "reuse": [
+      0.8877523094415665,
+      2.617543717225393,
+      2.786832720041275
+    ],
+    "project": [
+      0.31142835815747577,
+      0.24375304828087488,
+      0.1889147407685717
+    ],
+    "percentages": [
+      5,
+      10,
+      20,
+      50
+    ],
+    "dhd": [
+      0.9196962109870381,
+      0.7975586106379827,
+      0.6397931741343604,
+      0.3493965502000517
+    ],
+    "n_cases": 36,
+    "project_better_cases": 36,
+    "reuse_overall": 2.0973762489027448,
+    "project_overall": 0.24803204906897414,
+    "source_sha256": [
+      "7ed116dad88f7bb118584a6c54671a79498930ebf91241c6efa515b36b902049",
+      "4fa1713eca8323befdb18d1839da4105ce276649d53109b8deae4726833abce1",
+      "4e5bfa6a8735213e527c6cca33a1a4f00773af42baa201839652a64c9414b205"
+    ]
+  },
+  "layout": {
+    "left_legend_bar_max_intersection_px2": 0.0,
+    "left_title_bar_max_intersection_px2": 0.0,
+    "left_title_legend_intersection_px2": 0.0,
+    "right_title_legend_intersection_px2": 0.0,
+    "n_checked_left_bars": 6,
+    "layout_pass": true,
+    "method": "Matplotlib renderer bounding-box intersection checks after canvas draw"
+  }
+}

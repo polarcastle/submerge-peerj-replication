@@ -1,0 +1,154 @@
+{
+  "metadata_created_at": "2026-12-19",
+  "note": "This file distinguishes verified source metadata from unavailable historical download metadata. No third-party dataset files or model weights are redistributed.",
+  "inputs": [
+    {
+      "name": "LongBench",
+      "upstream": "https://github.com/THUDM/LongBench",
+      "download_source": "https://huggingface.co/datasets/zai-org/LongBench",
+      "license": "MIT",
+      "license_source": "https://raw.githubusercontent.com/THUDM/LongBench/main/LICENSE",
+      "license_verified_at": "2026-12-19",
+      "source_commit": null,
+      "original_download_date": null,
+      "metadata_limitation": "The original download commit and date were not recorded in the legacy extraction.",
+      "local_content_checks": [
+        {
+          "file": "gov_report.jsonl",
+          "rows": 200,
+          "bytes": 11620138,
+          "sha256": "d28112beb3a9b41d80aa390837fa1a31c9e3da84a5262009c97585cc49f597c4"
+        },
+        {
+          "file": "qasper.jsonl",
+          "rows": 200,
+          "bytes": 4829368,
+          "sha256": "29aa07d2a63f36f4fb8e8cd200a3428ee3126d750bde6af1c8f9bc41c2366854"
+        }
+      ],
+      "modifications": "JSONL extraction, deterministic sampling, fixed-seed question variants, and protocol-specific prompt truncation; no upstream file is included in this package."
+    },
+    {
+      "name": "RULER",
+      "upstream": "https://github.com/NVIDIA/RULER",
+      "license": "Apache-2.0",
+      "license_source": "https://raw.githubusercontent.com/NVIDIA/RULER/main/LICENSE",
+      "license_verified_at": "2026-12-19",
+      "source_commit": null,
+      "original_download_date": null,
+      "modifications": "Thirteen task templates were reimplemented locally with seed 42; no upstream RULER dataset snapshot is included."
+    },
+    {
+      "name": "WikiText-2",
+      "upstream": "https://huggingface.co/datasets/Salesforce/wikitext",
+      "configuration": "wikitext-2-raw-v1",
+      "cached_dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "cache_log_last_modified": "2026-08-22",
+      "license_metadata": "The dataset-card YAML lists cc-by-sa-3.0 and gfdl, while its licensing text names CC BY-SA 4.0. This discrepancy is retained and the upstream card governs reuse decisions.",
+      "license_source": "https://hf-mirror.com/datasets/Salesforce/wikitext/raw/main/README.md",
+      "license_verified_at": "2026-12-19",
+      "modifications": "Non-overlapping 4096-token windows; no dataset file is included."
+    },
+    {
+      "name": "Qwen3.5-4B",
+      "upstream": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "license": "Apache-2.0",
+      "source_revision": null,
+      "original_download_date": null,
+      "modifications": "The main experiments use a pure-text BF16 model obtained by offline dequantization of official FP8 weights; the local configuration is released as evidence/model_config.json. The read-only conversion audit is evidence/review4_closure/model_conversion_audit.json, with source-index SHA-256 f74a64a9134444c5157d7ef6a796081b830ac6aa35f533643f692714bc66dc8b and converted-model SHA-256 d5f8567001452f9cf403ea6249f2104658154d37109fec5823a30a5f7e4a774c. Eight deterministic tensor samples are exactly equal after blockwise conversion; no separate official BF16 checkpoint comparison is available."
+    },
+    {
+      "name": "Qwen3.5-2B",
+      "upstream": "https://huggingface.co/Qwen/Qwen3.5-2B",
+      "license": "Apache-2.0",
+      "source_revision": null,
+      "original_download_date": null,
+      "config_sha256": "ed1c1723241f23f7f4e23430759cbd7dcfb4103cbdfe052bfe7626b57c2615b4"
+    },
+    {
+      "name": "Qwen2.5-3B-Instruct",
+      "upstream": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct",
+      "license": "qwen-research",
+      "source_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "original_download_date": null,
+      "weight_sha256": [
+        "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+        "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d"
+      ]
+    },
+    {
+      "name": "Qwen2.5-1.5B-Instruct",
+      "upstream": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "license": "Apache-2.0",
+      "source_revision": null,
+      "original_download_date": null,
+      "weight_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    },
+    {
+      "name": "BGE embedding model",
+      "upstream": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+      "source_revision": null,
+      "original_download_date": null,
+      "metadata_limitation": "The historical embedding-model revision and download date were not recorded; the model is used only for candidate retrieval."
+    },
+    {
+      "name": "AI2 Textbook Question Answering (TQA)",
+      "upstream": "https://registry.opendata.aws/allenai-tqa/",
+      "download_source": "https://ai2-public-datasets.s3.amazonaws.com/tqa/tqa_train_val_test.zip",
+      "license": "CC BY-NC 3.0 according to the bundled README",
+      "license_source": "tqa_train_val_test/README.md inside the downloaded archive",
+      "license_conflict": "The AWS registry lists CC BY-SA without a version, while the bundled README states Creative Commons Attribution–NonCommercial 3.0. The discrepancy is preserved; current use follows the stricter non-commercial terms and public redistribution requires license review.",
+      "license_conflict_rechecked_at": "2026-12-20",
+      "bundled_readme_member": "tqa_train_val_test/README.md",
+      "bundled_readme_sha256": "1c7c761d7d382b4e37eef4073eb8b47c42b7686e9b99a4682f7aaffa105e73e6",
+      "license_audit": "evidence/course_qa_optimization/tqa_license_audit.json",
+      "historical_metadata_note": "The initial conversion log applied CC BY-SA 4.0 from the registry; v2 and later manifests disclose the conflict and use the bundled README's stricter non-commercial terms. Historical records are retained.",
+      "license_verified_at": "2026-12-19",
+      "original_download_date": "2026-12-19",
+      "archive_size_bytes": 1756935955,
+      "archive_sha256": "56cc8bc6deb8b841b65cb1e5679948d4610bf12fa175a0342f7a427e812e0da5",
+      "local_content_checks": [
+        {
+          "file": "tqa_train_val_test/test/tqa_v2_test.json",
+          "rows": 210,
+          "bytes": 12616710,
+          "sha256": "a3ea215292fe2f28108343fedbc088845fa11968c5513725129bf8004cdcfcf5"
+        }
+      ],
+      "modifications": "Text-only non-diagram multiple-choice extraction from four longest test lessons, deterministic globalID tie-break, option-letter answers and lexical evidence-span proposals. The pilot is not human reviewed and has no long-context or formal external-validity claim.",
+      "result_directory": "results_rev7/course_qa_v1/external_tqa_v2"
+    },
+    {
+      "name": "AI2 TQA unseen shared-context follow-up",
+      "upstream": "https://registry.opendata.aws/allenai-tqa/",
+      "archive_sha256": "56cc8bc6deb8b841b65cb1e5679948d4610bf12fa175a0342f7a427e812e0da5",
+      "license": "CC BY-NC 3.0 according to the bundled README; registry conflict and redistribution review remain applicable",
+      "license_verified_at": "2026-12-19",
+      "modifications": "Two disjoint batches follow the original longest-text ordering: lesson_offset=4 selects L_0382, L_0730, L_0379 and L_0364; lesson_offset=8 selects L_0712, L_0584, L_0430 and L_0381. Four non-diagram questions per lesson use a shared evidence-preserving document window. These lessons were not used in the earlier pilot; external outputs were not used for calibration.",
+      "human_reviewed": false,
+      "formal_claim_allowed": false,
+      "result_directory": "results_rev7/course_qa_v1/optimization_v1/external_unseen",
+      "second_result_directory": "results_rev7/course_qa_v1/optimization_v2/external_unseen"
+    },
+    {
+      "name": "KIVI reference implementation",
+      "upstream": "https://github.com/jy-yuan/KIVI",
+      "source_revision": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+      "original_download_date": "2026-12-19",
+      "license": "MIT",
+      "license_source": "https://github.com/jy-yuan/KIVI/blob/main/LICENSE",
+      "modifications": "The official code is used only as a CPU tensor-level numerical reference. The local KIVI-style BF16 packed implementation does not claim official Qwen3.5 or CUDA-kernel equivalence.",
+      "result_file": "results_rev7/course_qa_v1/baseline/kivi_reference.json"
+    },
+    {
+      "name": "CourseQA unique-text synthetic pilot",
+      "upstream": "local deterministic generator scripts/rev7_course_qa_synthetic.py",
+      "source_revision": "synthetic-v1",
+      "original_download_date": null,
+      "license": "CC0-1.0",
+      "privacy": "Synthetic unique text with no personal data and no real course traffic.",
+      "metadata_limitation": "Draft smoke data only; no teacher/TA review and no natural-request or formal-quality claim.",
+      "result_directory": "results_rev7/course_qa_v1/dataset_synthetic"
+    }
+  ]
+}

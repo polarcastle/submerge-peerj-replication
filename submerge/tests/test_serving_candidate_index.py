@@ -44,3 +44,22 @@ def test_missing_faiss_dependency_is_explicit_or_backend_is_exercised():
     index.upsert("b", "d", [0.0, 1.0], field="context")
     found = index.search("d", [1.0, 0.0], field="context", top_k=1)
     assert [x.entry_id for x in found] == ["a"]
+
+
+def test_candidate_index_snapshot_round_trip_and_hash_guard(tmp_path):
+    index = CandidateIndex(backend="python", index_version="bge@test")
+    index.upsert("a", "tenant_a", [1.0, 0.0], field="context", generation=1)
+    index.upsert("b", "tenant_a", [0.8, 0.2], field="context", generation=2)
+    result = index.save_snapshot(tmp_path / "snapshot")
+    assert result["n_vectors"] == 2
+    restored = CandidateIndex.load_snapshot(tmp_path / "snapshot", backend="python")
+    found = restored.search("tenant_a", [1.0, 0.0], field="context", top_k=2)
+    assert [row.entry_id for row in found] == ["a", "b"]
+    assert found[1].generation == 2
+    assert restored.num_vectors == 2
+    with pytest.raises(FileExistsError):
+        index.save_snapshot(tmp_path / "snapshot")
+    with (tmp_path / "snapshot/vectors.npy").open("ab") as handle:
+        handle.write(b"mutation")
+    with pytest.raises(ValueError, match="hash mismatch"):
+        CandidateIndex.load_snapshot(tmp_path / "snapshot", backend="python")

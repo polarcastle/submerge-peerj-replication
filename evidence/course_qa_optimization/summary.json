@@ -1,0 +1,235 @@
+{
+  "status": "draft_shared_window_development_improvement_verified_external_improvement_not_established",
+  "date": "2026-12-19",
+  "code_root": "dist/SubMerge_PeerJ_replication",
+  "remote_host": "msi@192.168.1.32",
+  "model": "Qwen3.5-4B BF16 text",
+  "manifest": {
+    "entries": 317,
+    "verification": "../../manifest.sha256"
+  },
+  "verification": {
+    "local_pytest": "404 passed, 2 skipped",
+    "remote_pytest": "405 passed, 1 skipped",
+    "root_offline_gate": "13 PASS, 0 FAIL, 0 WARN, 3 SKIP",
+    "local_json_files_parsed": 480,
+    "local_jsonl_files_parsed": 288,
+    "remote_gpu_after_processes_mib": 2,
+    "notes_sha256": "2c73452a89dc561eb3dc1e0eed9eff85a1cda27a416e9c59576942dfee6a9a54"
+  },
+  "data": {
+    "synthetic": {
+      "path": "dataset_synthetic",
+      "documents": 10,
+      "questions": 40,
+      "actual_lengths": [
+        2048,
+        4096,
+        8192,
+        16384
+      ],
+      "formal_claim_allowed": false
+    },
+    "tqa": {
+      "path": "external_tqa_v2",
+      "lessons": 4,
+      "questions": 16,
+      "actual_length_range_approx": [
+        2382,
+        3284
+      ],
+      "formal_claim_allowed": false,
+      "license": "CC BY-NC 3.0 (bundled README)",
+      "license_conflict": "AWS registry says CC BY-SA; stricter non-commercial terms are used",
+      "license_audit": "tqa_license_audit.json",
+      "bundled_readme_sha256": "1c7c761d7d382b4e37eef4073eb8b47c42b7686e9b99a4682f7aaffa105e73e6"
+    },
+    "shared_document": {
+      "development_dataset": "optimization_v1/dataset_shared_synthetic_v2",
+      "external_v1_dataset": "optimization_v1/dataset_tqa_unseen",
+      "external_v2_dataset": "optimization_v2/dataset_tqa_unseen",
+      "actual_external_v2_length_range_approx": [
+        1936,
+        2130
+      ],
+      "context_and_evidence_audits": "pass",
+      "human_reviewed": false
+    }
+  },
+  "long16k_two_sample_pilot": {
+    "comparison": "development/long16k_v1/comparison.json",
+    "all_arms_qa_f1": 1.0,
+    "independent_svd_bytes": 477102080,
+    "submerge_bytes": 473057896,
+    "submerge_logical_saving_vs_svd": 0.008476559146419982,
+    "merge_reference_bytes": 444748608,
+    "kivi2_bytes": 202178560,
+    "kivi4_bytes": 336265216,
+    "source_clusters": 1,
+    "scope": "actual prefill KV after admission; generated tokens are reported separately"
+  },
+  "tqa_sixteen_sample_pilot": {
+    "comparison": "external_tqa_v2/quality_v1/comparison.json",
+    "fullkv_qa_f1": 1.0,
+    "svd_qa_f1": 0.9625,
+    "submerge_qa_f1": 0.9625,
+    "submerge_minus_svd": 0.0,
+    "submerge_minus_fullkv": -0.0375,
+    "submerge_merge_hits": 0,
+    "merge_reference_logical_saving_vs_svd": 0.07726748574303921,
+    "source_clusters": 4
+  },
+  "vllm_short_2k": {
+    "comparison": "development/vllm_smoke/comparison.json",
+    "completed_per_arm": "2/2",
+    "tpot_p50_ms": {
+      "native": 11.192282622049982,
+      "independent_svd": 32.15958546456753,
+      "cohort": 37.86567203149489
+    },
+    "cohort_over_independent_throughput": 0.8630692538735247,
+    "cohort_vs_independent_exact_token_match": 1.0,
+    "logical_saving": 0.0,
+    "slo_goodput_evaluated": false,
+    "dense_reference_retained": true
+  },
+  "shared_window_development": {
+    "comparison": "optimization_v1/development/quality_primary/comparison.json",
+    "n_questions": 8,
+    "source_clusters": 2,
+    "svd_qa_f1": 1.0,
+    "submerge_qa_f1": 1.0,
+    "submerge_minus_svd": 0.0,
+    "exact_token_match_vs_svd": 1.0,
+    "independent_svd_bytes": 378785792,
+    "submerge_bytes": 359936496,
+    "logical_saving_vs_svd": 0.04976241558711891,
+    "logical_saving_ci95": [
+      0.03998045803620409,
+      0.05491423525988659
+    ],
+    "merged_member_layers": 24,
+    "eligible_member_layers": 32,
+    "formal_claim_allowed": false
+  },
+  "shared_window_vllm": {
+    "comparison": "optimization_v1/development/vllm_shared_window/comparison.json",
+    "completed_per_arm": "2/2",
+    "merged_member_layers": 6,
+    "eligible_member_layers": 8,
+    "independent_bytes_including_warmup": 103419904,
+    "cohort_bytes_including_warmup": 98134504,
+    "logical_saving": 0.051106216459067655,
+    "cohort_vs_independent_exact_token_match": 1.0,
+    "tpot_p50_ms": {
+      "native": 11.18918936220676,
+      "independent_svd": 32.42522028346333,
+      "cohort": 35.647379732277685
+    },
+    "cohort_over_independent_throughput": 0.8930732839526777,
+    "gpu_peak_mib": {
+      "native": 13072,
+      "independent_svd": 13402,
+      "cohort": 13496
+    },
+    "dense_reference_retained": true,
+    "slo_goodput_evaluated": false
+  },
+  "external_optimization_results": {
+    "v1": {
+      "comparison": "optimization_v1/external_unseen/quality_primary/comparison.json",
+      "new_lessons": [
+        "L_0382",
+        "L_0730",
+        "L_0379",
+        "L_0364"
+      ],
+      "n_questions": 16,
+      "logical_saving_vs_svd": 0.0024641556217894767,
+      "logical_saving_ci95": [
+        0.0,
+        0.004885375291588723
+      ],
+      "logical_saving_pass": false,
+      "submerge_minus_svd_qa_f1": 0.0
+    },
+    "v2": {
+      "audit": "optimization_v2/audit_v2.json",
+      "new_lessons": [
+        "L_0712",
+        "L_0584",
+        "L_0430",
+        "L_0381"
+      ],
+      "n_questions": 16,
+      "frozen_thresholds": {
+        "tau_s": 0.9933186359703541,
+        "tau_rho": 0.14043232962565744
+      },
+      "calibration_pairs": {
+        "n": 56,
+        "safe": 40,
+        "unsafe": 16,
+        "formal_400_400_gate": false
+      },
+      "logical_saving_vs_svd": 0.0,
+      "merged_member_layers": 0,
+      "logical_saving_pass": false,
+      "negative_controls_pass": true,
+      "improvement_gate_pass": false,
+      "fullkv_qa_f1": 0.9375,
+      "svd_qa_f1": 0.8541666666666666,
+      "submerge_qa_f1": 0.8541666666666666,
+      "kivi2_qa_f1": 1.0,
+      "kivi4_qa_f1": 0.9375
+    },
+    "conclusion": "No external improvement was established; both batches and the corrected audit failure are preserved."
+  },
+  "paper_revision": {
+    "review": "dist/SubMerge_PeerJ_SCI_review.md",
+    "response": "dist/SubMerge_PeerJ_SCI_response.md",
+    "main_docx": "dist/SubMerge_PeerJ_Computer_Science_revised.docx",
+    "main_pdf": "dist/SubMerge_PeerJ_Computer_Science_revised.pdf",
+    "supplementary_docx": "dist/SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised.docx",
+    "supplementary_pdf": "dist/SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised.pdf",
+    "verification": "dist/SubMerge_PeerJ_replication/evidence/course_qa_optimization/paper_revision_verification.json",
+    "status": "peerj_revision_verification_pass",
+    "main_pages": 31,
+    "supplementary_pages": 6,
+    "math_objects": 317,
+    "targeted_results_written": true,
+    "immutable_release_claimed": false
+  },
+  "preserved_resource_failures": {
+    "long16k_kivi_original_peak_mib": {
+      "kivi2": 14346,
+      "kivi4": 14952
+    },
+    "long16k_kivi_no_cache_peak_mib": {
+      "kivi2": 11662,
+      "kivi4": 11758
+    },
+    "long_context_vllm": [
+      "development/vllm_long16k/cohort/summary.json",
+      "development/vllm_long16k_exact/cohort/summary.json"
+    ],
+    "reason": "no KV cache blocks at gpu_memory_utilization=0.46; zero requests processed",
+    "cohort_dense_release": "not implemented for latent pooling"
+  },
+  "formal_requirements_remaining": [
+    "at least four internal courses with multiple documents and course-isolated splits",
+    "two teacher/TA approvals per question and adjudication records",
+    "representative real-course calibration, validation and frozen test thresholds",
+    "external evidence/license review and longer external contexts",
+    "five interleaved preregistered serving/SLO rounds",
+    "SubMerge dense-release implementation for cohort latent pooling"
+  ],
+  "notes": "results_rev7/NOTES.md sections 157-165",
+  "claim_evidence_matrix": "docs/SubMerge_claim_evidence_matrix.md G31-G37",
+  "packaged_evidence": "dist/SubMerge_PeerJ_replication/evidence/course_qa_optimization/",
+  "packaged_evidence_tests": "dist/SubMerge_PeerJ_replication/submerge/tests/test_course_qa_evidence.py",
+  "paper_numbers_backfilled": false,
+  "production_performance_claim_allowed": false,
+  "formal_external_validity_claim_allowed": false,
+  "physical_memory_saving_claim_allowed": false
+}

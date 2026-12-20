@@ -1,0 +1,42 @@
+{
+  "status": "review4_cpu_offload_memory_only_pass",
+  "experiment_id": "review4_cpu_offload_memory_only_v1",
+  "protocol_sha256": "57f9461077d0c97435a6d3fac168e1051d19bf08e25336137a668f1dd05f123f",
+  "checks": {
+    "n_ok": true,
+    "token_match": true,
+    "native_prefix_hits": true,
+    "fuzzy_resets": true,
+    "merged_layers_unchanged": true,
+    "offload_configuration": true,
+    "offload_confirmed": true,
+    "memory": true
+  },
+  "original_peak_mib": 14354,
+  "offload_peak_mib": 14208,
+  "observed_peak_delta_mib": -146,
+  "memory_warning_threshold_mib": 14336,
+  "original_summary_sha256": "b2cb410bf7f5db968a8ee2fc77fa0a2de0f7b756a5cabb7934b195b63cfe048d",
+  "offload_summary_sha256": "dba1de465c7d257a4718631f76258921c85a4c3f1743db032f80a2e3b6570419",
+  "original_path_token_matches": {
+    "cq_multisource_06_gradient_clipping_q_1_l2048_prefix": true,
+    "cq_multisource_07_vector_quantization_q_0_l2048_prefix_hybrid_eviction": true,
+    "cq_multisource_07_vector_quantization_q_1_l2048_prefix_hybrid_eviction": true
+  },
+  "original_merged_layer_ids": [
+    19,
+    23,
+    27,
+    31
+  ],
+  "offload_merged_layer_ids": [
+    19,
+    23,
+    27,
+    31
+  ],
+  "scope": "single original failed-arm memory check; runtime timing is excluded",
+  "dense_reference_retained": true,
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false
+}

@@ -1,0 +1,73 @@
+{
+  "status": "development_evaluation_in_progress_external_not_started",
+  "date": "2026-12-19",
+  "objective": "Measure whether evidence-preserving shared document contexts improve SubMerge logical-byte savings over matched independent SVD without additional quality loss.",
+  "code_root": "dist/SubMerge_PeerJ_replication",
+  "model": "Qwen3.5-4B BF16 text",
+  "development": {
+    "source": "existing deterministic synthetic_source",
+    "dataset": "dataset_shared_synthetic_v2",
+    "context_policy": "shared_document",
+    "split": "development",
+    "selection": "all four primary same-document group-2 cohorts",
+    "construction_requirements": [
+      "identical context hash within each same-document prefix/lead pair",
+      "different question and prompt text",
+      "all evidence spans for every context question preserved",
+      "shift variants preserve every evidence string or are explicitly tagged terminal_newline"
+    ]
+  },
+  "external_confirmation": {
+    "dataset": "dataset_tqa_unseen",
+    "source": "tqa_source_unseen_v1",
+    "source_archive_sha256": "56cc8bc6deb8b841b65cb1e5679948d4610bf12fa175a0342f7a427e812e0da5",
+    "selection": "lesson_offset=4, n_lessons=4, questions_per_lesson=4 under the original deterministic longest-text order",
+    "selected_lesson_ids": ["L_0382", "L_0730", "L_0379", "L_0364"],
+    "prior_model_outputs_used_for_selection": false,
+    "split": "external",
+    "selection_role": "primary",
+    "n_questions": 16,
+    "human_reviewed": false,
+    "formal_claim_allowed": false
+  },
+  "fixed_policy": {
+    "source": "results_rev7/e11_criterion/frozen_thresholds.json",
+    "sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+    "tau_s": 0.9963068693048425,
+    "tau_rho": 0.23661886074396277,
+    "rK": 96,
+    "rV": 128,
+    "eta": 0.15,
+    "max_fmr": 0.01,
+    "course_specific_threshold_recalibration": false
+  },
+  "fixed_inference": {
+    "dtype": "BF16",
+    "decoding": "greedy; apply_chat_template; enable_thinking=False; natural EOS",
+    "max_new_tokens": 128,
+    "decode_micro_batch": 1,
+    "cuda_allocator_env": {"PYTORCH_NO_CUDA_MEMORY_CACHING": "1"},
+    "whole_card_peak_warning_mib": 14336,
+    "whole_card_peak_redline_mib": 16384
+  },
+  "primary_endpoints_before_external_inference": {
+    "paired_contrast": "SubMerge minus independent SVD on identical prompt token IDs",
+    "logical_saving": "one_minus_sum_submerge_over_sum_independent",
+    "quality_field": "QA-F1 against the source answer",
+    "bootstrap": "source-document cluster bootstrap, 2000 resamples, seed 42",
+    "logical_saving_pass": "cluster-bootstrap 95% CI lower bound > 0",
+    "quality_noninferiority_pass": "SubMerge-minus-SVD QA-F1 cluster-bootstrap 95% CI lower bound > -0.02",
+    "output_agreement_pass": "minimum per-request token-F1 versus independent SVD >= 0.90",
+    "all_primary_requests_complete": true
+  },
+  "controls": {
+    "preserve_question_centered_tqa_result": "external_tqa_v2/quality_v1/comparison.json",
+    "preserve_zero_saving_short_smoke": "development/quality_smoke_v2/comparison.json",
+    "preserve_negative_controls": "development/negative_v2/comparison.json",
+    "new_external_control_pair_ids": ["external_l2048_cross_0000", "external_l2048_L_0364_0000_c6"],
+    "new_external_control_requirements": "all members fallback; cross-document merge_hit=false; cross-tenant policy_reject=true",
+    "preserve_failed_first_shared_dataset": "optimization_v1/dataset_shared_synthetic (shift split an evidence sentence; audit rejected)",
+    "no_test_or_external_threshold_tuning": true
+  },
+  "interpretation": "Draft engineering evidence on public textbook multiple-choice data; logical bytes are not physical GPU savings. Four new lessons do not establish broad course validity or formal non-inferiority."
+}

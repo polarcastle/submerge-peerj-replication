@@ -56,6 +56,25 @@ def test_compare_serving_computes_metrics_storage_and_outputs():
     assert result["slo_goodput_evaluated"] is False
 
 
+def test_storage_comparison_uses_actual_components_and_release_state():
+    arms, records = _arms()
+    names = ("shared_basis_amortized", "master_cache", "deltaC_factors", "residual_delta",
+             "residual_index", "value_latent", "private_value_basis")
+    for name in ("independent_svd", "cohort"):
+        layer = arms[name]["submerge_shadow_records"][0]["layer"]
+        total = layer["compressed_bytes"]
+        layer["bytes_breakdown"] = {field: 0 for field in names}
+        layer["bytes_breakdown"]["value_latent"] = total
+        layer["dense_reference_bytes"] = 200 if name == "independent_svd" else 0
+    arms["cohort"]["reference_storage_not_freed"] = False
+    result = compare_serving(arms, records)
+    storage = result["storage_comparison"]
+    assert storage["bytes_breakdown"]["value_latent"] == 100
+    assert storage["cohort_dense_reference_bytes"] == 0
+    assert storage["dense_reference_retained"] is False
+    assert result["dense_reference_retained"] is False
+
+
 def test_slo_goodput_is_limited_by_latency_and_quality():
     arms, records = _arms()
     protocol = {"pre_registered": True, "test_tuning_allowed": False,

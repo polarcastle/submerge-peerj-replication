@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-19",
+  "source_base_commit": "e0d4eeb73d2291ac281b53a71a60539184a6e6f9",
+  "immutable_release_claimed": false,
+  "figure": {
+    "file": "fig_shared_material.png",
+    "generator": "scripts/rev7_course_qa_figure.py",
+    "sha256": "c9a67740faeae036d1666508e3437b9081641aa89d31024fd73a538f3e96235f"
+  },
+  "paper_revision_audit": "paper_revision_verification.json",
+  "review_environment": "399 passed, 2 skipped, 5 failed; five socket-permission failures are recorded in dist/SubMerge_PeerJ_SCI_review.md and are separate from the current runs",
+  "status": "course_qa_packaged_evidence_verified",
+  "local_pytest": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m pytest submerge/tests/ -q -p no:cacheprovider",
+    "result": "404 passed, 2 skipped",
+    "report": "pytest_local.txt"
+  },
+  "remote_pytest": {
+    "host": "msi@192.168.1.32",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/msi/llm_svd/.venv/bin/python -m pytest submerge/tests/ -q -p no:cacheprovider",
+    "result": "405 passed, 1 skipped",
+    "report": "pytest_remote.txt"
+  },
+  "root_offline_gate": {
+    "result": "13 PASS, 0 FAIL, 0 WARN, 3 SKIP",
+    "report": "offline_gate.json"
+  },
+  "standard_reproduction_scripts_passed": [
+    "reproduce_a1_design_space.py",
+    "reproduce_accounting_examples.py",
+    "reproduce_core_result.py",
+    "reproduce_model_matrix.py",
+    "reproduce_risk_comparison.py",
+    "reproduce_theory_checks.py",
+    "reproduce_threshold_strata.py",
+    "reproduce_threshold_transfer.py"
+  ],
+  "evidence_tests": "submerge/tests/test_course_qa_evidence.py",
+  "authoritative_full_results": "results_rev7/course_qa_v1/ (outside the distribution package)",
+  "notes": "results_rev7/NOTES.md sections 157-163",
+  "remote_gpu_idle_mib": 2,
+  "formal_external_validity_claim_allowed": false,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false
+}

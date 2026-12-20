@@ -1,0 +1,39 @@
+{
+  "status": "frozen_before_sliced_runtime_repeat",
+  "date": "2026-12-20",
+  "experiment_id": "review4_cpu_offload_smoke_v1",
+  "purpose": "Test vLLM model-weight CPU offloading as a memory-headroom intervention. This one-micro-batch pilot is not a five-round runtime result.",
+  "source_protocol": "evidence/review4_closure/sliced_protocol.json",
+  "component_protocol": {
+    "split": "Use only original micro-batch 00, split into its existing prefix and fuzzy single-document components.",
+    "requests_samples_thresholds_ranks_scorer_output_length_changed": false,
+    "native_resets_and_prefix_first_semantics_changed": false,
+    "arm_order": "The existing (round + micro-batch) mod 3 rotation is unchanged.",
+    "arm_processes": 6,
+    "rounds": 1,
+    "micro_indices": [0],
+    "measured_outputs_expected": 9,
+    "smoke_only": true
+  },
+  "unchanged_fixed_inference": {
+    "model": "models_local/qwen35-4b-bf16-text",
+    "rank_K": 96,
+    "rank_V": 128,
+    "eta": 0.15,
+    "max_tokens": 128,
+    "ignore_eos": true,
+    "max_model_len": 4096,
+    "enable_chunked_prefill": false,
+    "server_max_num_seqs": 1,
+    "gpu_memory_utilization": 0.85,
+    "whole_card_peak_warning_mib": 14336,
+    "cpu_offload_gb": 2.0,
+    "cpu_offload_backend": "auto"
+  },
+  "offload_scope": "vLLM model weights only; SubMerge latent tensors and retained dense references remain on their original devices.",
+  "comparison_rule": "Apply the same 2 GiB weight-offload setting to prefix-only, SubMerge-only and hybrid. Compare actual output token IDs with the original paths and inspect whole-card memory peaks.",
+  "original_logical_savings_not_recomputed_from_smoke": true,
+  "dense_reference_retained": true,
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false
+}

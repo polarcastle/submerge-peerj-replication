@@ -1,0 +1,140 @@
+{
+  "status": "course_qa_optimization_audit_failed",
+  "protocol_sha256": "ee643acf8a5afd60dc8fec534c6728973439aa707620fdabc01fcf95a073bf3d",
+  "frozen_thresholds_sha256": "38f60a7f64edfc9863717fb50415ad05b95c0795ffb15eb19698ed7a941e96b2",
+  "dataset_config_hash": "baf2d4457c8b1f9504f10c1ea3bc1b5d2ff1b024d38360ef3ba2baa4c5bb638a",
+  "split": "external",
+  "selection": "primary",
+  "n_samples": 16,
+  "primary": {
+    "n_samples": 16,
+    "n_boot": 2000,
+    "seed": 42,
+    "submerge_minus_svd_qa_f1": {
+      "statistic": "difference",
+      "convention": "b_minus_a",
+      "field_a": "svd_score",
+      "field_b": "submerge_score",
+      "observed": 0.0,
+      "bootstrap_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot": 2000,
+      "n_clusters": 4,
+      "seed": 42
+    },
+    "submerge_minus_fullkv_qa_f1": {
+      "statistic": "difference",
+      "convention": "b_minus_a",
+      "field_a": "fullkv_score",
+      "field_b": "submerge_score",
+      "observed": -0.08333333333333334,
+      "bootstrap_mean": -0.08270833333333334,
+      "ci95": [
+        -0.1875,
+        0.0
+      ],
+      "n_boot": 2000,
+      "n_clusters": 4,
+      "seed": 42
+    },
+    "logical_saving_vs_svd": {
+      "observed": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot": 2000,
+      "seed": 42,
+      "n_clusters": 4,
+      "convention": "one_minus_sum_submerge_over_sum_independent"
+    },
+    "noninferiority_margin": 0.02,
+    "noninferiority_pass": true,
+    "logical_saving_pass": false,
+    "output_agreement_threshold": 0.9,
+    "output_agreement_gate_pass": true,
+    "exact_token_match_vs_svd": 1.0,
+    "exact_token_match_vs_fullkv": 0.875,
+    "mean_scores": {
+      "fullkv": 0.9375,
+      "kivi2": 1.0,
+      "kivi4": 0.9375,
+      "merge_reference": 0.8541666666666666,
+      "submerge": 0.8541666666666666,
+      "svd": 0.8541666666666666
+    }
+  },
+  "calibration": {
+    "n": 56,
+    "n_safe": 40,
+    "n_unsafe": 16,
+    "formal_400_400_gate_satisfied": false,
+    "rc_psm": {
+      "tau_s": 0.9933186359703541,
+      "tau_rho": 0.14043232962565744,
+      "fmr": 0.0,
+      "safe_recall": 0.125,
+      "mean_quality_loss": 0.0,
+      "n_accepted": 5,
+      "byte_gain": 0.0,
+      "feasible": true
+    }
+  },
+  "n_merged_member_layers": 0,
+  "arms": {
+    "fullkv": {
+      "mean_qa_f1": 0.9375,
+      "logical_bytes": 1068236800,
+      "records_sha256": "681383c3c38784422692081f1a24e28caef21fcbd3ed571b0dbe779f7faaa1b0",
+      "gpu_memory_used_mib_max": 9022
+    },
+    "kivi2": {
+      "mean_qa_f1": 1.0,
+      "logical_bytes": 210411520,
+      "records_sha256": "b05df33d91dbd0689472229e8408acea6e5b0eb037a48c421e24f8a560543c4e",
+      "gpu_memory_used_mib_max": 8952
+    },
+    "kivi4": {
+      "mean_qa_f1": 0.9375,
+      "logical_bytes": 342384640,
+      "records_sha256": "913d179f0b3a315829fb1037210906bb7272dc56deb383339332b53c1d7062ba",
+      "gpu_memory_used_mib_max": 8940
+    },
+    "merge_reference": {
+      "mean_qa_f1": 0.8541666666666666,
+      "logical_bytes": 484236064,
+      "records_sha256": "e73483d5b71c2ef663bc1f50b1bf3060b7b6e4037b8c8b6cc67d1c4780953829",
+      "gpu_memory_used_mib_max": 9048
+    },
+    "submerge": {
+      "mean_qa_f1": 0.8541666666666666,
+      "logical_bytes": 526073856,
+      "records_sha256": "b8e03e33ad8988a0dc1d70e081754ef3fcb6650bd6c62d17b9956827760a8164",
+      "gpu_memory_used_mib_max": 9036
+    },
+    "svd_only": {
+      "mean_qa_f1": 0.8541666666666666,
+      "logical_bytes": 526073856,
+      "records_sha256": "86744a4e64670475a5e487e1ffc1d03b0170a478da9cc0fa46b8de2809a5c011",
+      "gpu_memory_used_mib_max": 9046
+    }
+  },
+  "improvement_gate_pass": false,
+  "gates": {
+    "all_six_arms_complete": true,
+    "logical_saving_ci_above_zero": false,
+    "quality_noninferiority": true,
+    "output_agreement": true,
+    "negative_controls": true,
+    "whole_card_memory": true
+  },
+  "n_control_records": 4,
+  "whole_card_peak_mib_max": 9048.0,
+  "formal_claim_allowed": false,
+  "physical_memory_saving_claimed": false,
+  "test_tuning_allowed": false,
+  "scope": "Draft engineering evidence only. No formal external validity, physical-memory saving, production throughput or general course-quality claim."
+}

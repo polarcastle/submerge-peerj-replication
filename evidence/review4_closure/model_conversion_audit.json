@@ -1,0 +1,121 @@
+{
+  "status": "model_conversion_audit_pass",
+  "source": "/home/msi/models/Qwen3.5-4B-FP8",
+  "destination": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+  "source_index_sha256": "f74a64a9134444c5157d7ef6a796081b830ac6aa35f533643f692714bc66dc8b",
+  "converted_model_sha256": "d5f8567001452f9cf403ea6249f2104658154d37109fec5823a30a5f7e4a774c",
+  "source_weight_map_entries": 945,
+  "converted_text_tensors": 426,
+  "quantized_tensors": 207,
+  "deterministic_sample_positions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "sampled_tensor_checks": [
+    {
+      "position": 0,
+      "source_tensor": "model.language_model.layers.0.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 1,
+      "source_tensor": "model.language_model.layers.12.linear_attn.in_proj_qkv.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 2,
+      "source_tensor": "model.language_model.layers.16.linear_attn.in_proj_z.weight",
+      "shape": [
+        4096,
+        2560
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 3,
+      "source_tensor": "model.language_model.layers.2.linear_attn.out_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 4,
+      "source_tensor": "model.language_model.layers.23.self_attn.o_proj.weight",
+      "shape": [
+        2560,
+        4096
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 5,
+      "source_tensor": "model.language_model.layers.27.self_attn.q_proj.weight",
+      "shape": [
+        8192,
+        2560
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 6,
+      "source_tensor": "model.language_model.layers.30.mlp.up_proj.weight",
+      "shape": [
+        9216,
+        2560
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    },
+    {
+      "position": 7,
+      "source_tensor": "model.language_model.layers.7.mlp.down_proj.weight",
+      "shape": [
+        2560,
+        9216
+      ],
+      "dtype": "torch.bfloat16",
+      "torch_equal": true,
+      "max_absolute_difference": 0.0
+    }
+  ],
+  "config": {
+    "num_hidden_layers": 32,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "partial_rotary_factor": 0.25
+  },
+  "conversion_script_sha256": "32759db859c6288d7adbb9e651bc709a363743aaba76463108925c0a0a8835d1",
+  "source_files_modified": false,
+  "official_bf16_checkpoint_comparison": "unavailable in the frozen environment; no FP8/BF16 output-equivalence claim",
+  "cross_model_generalization_claim_allowed": false
+}

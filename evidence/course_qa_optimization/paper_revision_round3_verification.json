@@ -1,0 +1,61 @@
+{
+  "status": "peerj_third_review_revision_verification_pass",
+  "date": "2026-12-19",
+  "review": "SubMerge_PeerJ_SCI_review.md",
+  "response": "SubMerge_PeerJ_SCI_response_round3.md",
+  "main": {
+    "docx": "SubMerge_PeerJ_Computer_Science_revised_r3.docx",
+    "pdf": "SubMerge_PeerJ_Computer_Science_revised_r3.pdf",
+    "pages": 34,
+    "paragraphs": 436,
+    "tables": 6,
+    "math_objects": 316,
+    "abstract_words": 187,
+    "docx_sha256": "5302297c6f06fcc2aee335ae4723fa4be2bbcdfadbaca18f37bf3a1f5b474548",
+    "pdf_sha256": "8b7fe7f0d53df6bbe3424bd499c47a3b1263613af2cfef80463bb812f96a63f6"
+  },
+  "supplementary_information": {
+    "docx": "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r3.docx",
+    "pdf": "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r3.pdf",
+    "pages": 11,
+    "paragraphs": 198,
+    "s10_present": true,
+    "s11_present": true,
+    "docx_sha256": "be56820fc7721b42aeecd6b438e0896693f4b2c194ad67857815c8cff7fefb02",
+    "pdf_sha256": "edb733c96d5460dcdc761454121cb93f14583f1a5e91f104c9d4ea8edf254b5e"
+  },
+  "previous_r2_hashes_unchanged": true,
+  "figure_sha256": "ab1529da39574d4e3c0ed5cda6db68115e5825f8a553604196b042c8ee179cc3",
+  "embedded_figure_matches": true,
+  "local_pytest": "414 passed, 2 skipped",
+  "remote_pytest": "415 passed, 1 skipped",
+  "reviewer_sandbox": "405 passed, 7 skipped (separate third-review environment)",
+  "local_and_remote_reproduction": [
+    "multisource_result_reproduction_pass",
+    "auxiliary_result_reproduction_pass"
+  ],
+  "auxiliary_audit": "course_qa_auxiliary_audit_pass",
+  "negative_controls_pass": true,
+  "matched_kivi_present": true,
+  "kivi4_outperforms_submerge_in_bytes_and_qa_f1_disclosed": true,
+  "population_or_natural_course_claimed": false,
+  "visual_spotcheck": {
+    "main_pages": [
+      1,
+      19,
+      20,
+      21,
+      22,
+      30,
+      33,
+      34
+    ],
+    "supplementary_pages": [
+      8,
+      10,
+      11
+    ],
+    "result": "no clipping or unintended overlap in inspected content; independent Table 3A count columns and S11 are visible"
+  },
+  "immutable_release_claimed": false
+}

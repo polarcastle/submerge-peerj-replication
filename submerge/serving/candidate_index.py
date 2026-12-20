@@ -1,11 +1,14 @@
 """按兼容域隔离的候选向量索引；FAISS 为可选后端。"""
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 import math
 import threading
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Iterable
 
 from .schema import Candidate
@@ -169,6 +172,58 @@ class CandidateIndex:
             output.append(Candidate(record.entry_id, float(score), record.field,
                                     record.vector_id, record.generation))
         return output
+
+    def save_snapshot(self, directory: str | Path) -> dict:
+        import numpy as np
+
+        out = Path(directory)
+        if out.exists() and any(out.iterdir()):
+            raise FileExistsError("refuse to overwrite a candidate-index snapshot")
+        out.mkdir(parents=True, exist_ok=True)
+        with self._lock:
+            rows = []
+            for namespace, fields in sorted(self._records.items()):
+                for field, values in sorted(fields.items()):
+                    for vector_id, record in sorted(values.items()):
+                        rows.append({"namespace": namespace, "entry_id": record.entry_id,
+                                     "field": field, "vector_id": vector_id,
+                                     "generation": record.generation, "vector": list(record.vector)})
+            matrix = np.asarray([row.pop("vector") for row in rows], dtype=np.float64)
+            vector_path = out / "vectors.npy"
+            np.save(vector_path, matrix, allow_pickle=False)
+            manifest = {"version": "candidate_index_snapshot_v1", "index_version": self.index_version,
+                        "backend_at_save": self.backend, "hnsw_m": self.hnsw_m,
+                        "ef_search": self.ef_search, "n_vectors": len(rows), "records": rows,
+                        "vectors_sha256": hashlib.sha256(vector_path.read_bytes()).hexdigest()}
+            (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+        return {"status": "candidate_index_snapshot_saved", "n_vectors": len(rows),
+                "path": str(out)}
+
+    @classmethod
+    def load_snapshot(cls, directory: str | Path, *, backend: str = "auto") -> "CandidateIndex":
+        import numpy as np
+
+        root = Path(directory)
+        manifest = json.loads((root / "manifest.json").read_text())
+        if manifest.get("version") != "candidate_index_snapshot_v1":
+            raise ValueError("unsupported candidate-index snapshot")
+        vector_path = root / "vectors.npy"
+        if hashlib.sha256(vector_path.read_bytes()).hexdigest() != manifest["vectors_sha256"]:
+            raise ValueError("candidate-index vector hash mismatch")
+        matrix = np.load(vector_path, allow_pickle=False)
+        index = cls(backend=backend, index_version=manifest["index_version"],
+                    hnsw_m=manifest["hnsw_m"], ef_search=manifest["ef_search"])
+        for position, row in enumerate(manifest["records"]):
+            namespace = row["namespace"]
+            version, compatibility = namespace.split(":", 1)
+            if version != index.index_version:
+                raise ValueError("snapshot namespace/version mismatch")
+            index.upsert(row["entry_id"], compatibility, matrix[position].tolist(),
+                         field=row["field"], vector_id=row["vector_id"],
+                         generation=row["generation"])
+        if index.num_vectors != manifest["n_vectors"] or len(matrix) != manifest["n_vectors"]:
+            raise ValueError("snapshot vector count mismatch")
+        return index
 
     @property
     def num_vectors(self) -> int:

@@ -37,6 +37,8 @@ def test_registered_cohort_uses_basis_transition_and_accounting_bytes():
     assert member.role == "cohort_member"
     assert master.role == "cohort_master"
     assert member.accounting_bytes == report["member_bytes"]
+    assert sum(report["bytes_breakdown"].values()) == report["member_bytes"]
+    assert report["bytes_breakdown"]["residual_index"] > 0
     assert report["merge_induced_key_relative_error"] < 1e-3
     assert report["merge_induced_value_relative_error"] == 0.0
     merged_k, _ = member.compressor.reconstruct()
@@ -117,3 +119,32 @@ def test_warmup_is_not_a_cohort_candidate_when_member_arrives_first():
     assert warmup.merge_report is None
     assert latest_master.role == "cohort_master"
     assert arriving_member.role == "cohort_member"
+
+
+def test_multi_member_cohort_replays_frozen_rc_psm_masks():
+    master = _registration("master", [1, 2], "master")
+    accepted = RequestRegistration(master.envelope.__class__(
+        request_id="accepted", tenant_id="tenant-a", system_scope_id="system-a",
+        model_key="qwen", tokenizer_hash="tokenizer", chat_template_hash="template",
+        prompt_token_ids=(3, 4), rope_config_hash="rope", dtype="bf16"),
+        "cohort-a", "master", merge_policy="frozen_rc_psm",
+        layer_mask=((3, True),), plan_sha256="plan-hash")
+    rejected = RequestRegistration(master.envelope.__class__(
+        request_id="rejected", tenant_id="tenant-a", system_scope_id="system-a",
+        model_key="qwen", tokenizer_hash="tokenizer", chat_template_hash="template",
+        prompt_token_ids=(5, 6), rope_config_hash="rope", dtype="bf16"),
+        "cohort-a", "master", merge_policy="frozen_rc_psm",
+        layer_mask=((3, False),), plan_sha256="plan-hash")
+    store = RequestStateStore(3, 2, 8, rK=8, rV=8,
+                              registry=PromptRegistry([master, accepted, rejected]))
+    for block, ids in ((17, [1, 2]), (23, [3, 4]), (29, [5, 6])):
+        store.begin_prefill(block, ids, torch.randn(8, 2, 8), torch.randn(8, 2, 8),
+                            torch.arange(8).repeat(3, 1))
+    report = merge_registered_cohort(store, tau=0.90, eta=0.15)
+    assert report["reason"] == "multi_member_cohort"
+    assert len(report["member_reports"]) == 2
+    assert store.get(23).role == "cohort_member"
+    assert store.get(23).merge_report["merge_policy"] == "frozen_rc_psm"
+    assert store.get(23).merge_report["plan_sha256"] == "plan-hash"
+    assert store.get(29).role == "independent_svd"
+    assert store.get(29).merge_report["reason"] == "frozen_rc_psm_reject"

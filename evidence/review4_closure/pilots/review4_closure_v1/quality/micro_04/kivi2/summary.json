@@ -1,0 +1,29 @@
+{
+  "status": "course_qa_quality_arm_complete",
+  "arm": "kivi2",
+  "model": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+  "split": "validation",
+  "selection": "pairs",
+  "n_cohorts": 1,
+  "n_samples": 2,
+  "n_expected": 2,
+  "n_unique_requests": 2,
+  "mean_task_score": 0.07019704433497537,
+  "merge_hit_rate": 0.0,
+  "logical_bytes": 25858048,
+  "workload_sha256": "d2a4442fc828a54e4d502014f492ceb5edb781ed9a053367ce717ebc3f74ce0a",
+  "protocol_sha256": "b4c7e653cbabb91c08e18f7f9e7f48758a7bbe0f55df2de909d251adb124fbcd",
+  "runner_sha256": "bbf45b717c14749c6c29b8942fc0514484f0e44fd75e28e12240557aa7c80667",
+  "cuda_allocator_env": {
+    "PYTORCH_NO_CUDA_MEMORY_CACHING": "1"
+  },
+  "records_sha256": "040e6ee10ccf8deb8e2d118591fd97966be7bf7b49082b38d6b51044777ae3ad",
+  "gpu_memory_used_mib_max": 8924,
+  "gpu_memory_after_cleanup_mib": 350,
+  "formal": false,
+  "test_tuning_allowed": false,
+  "ignore_eos": true,
+  "independent_svd_protocol": "same Cohort, same prompts, greedy 128-token outputs; ignore_eos=True",
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false
+}

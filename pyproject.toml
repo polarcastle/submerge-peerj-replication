@@ -11,4 +11,4 @@ requires-python = ">=3.12"
 submerge = "submerge.eval.vllm_plugin:register"
 
 [tool.setuptools.packages.find]
-include = ["submerge*"]
+include = ["submerge*", "scripts*"]

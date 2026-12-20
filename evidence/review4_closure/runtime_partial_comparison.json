@@ -1,0 +1,234 @@
+{
+  "status": "review4_sliced_runtime_partial_diagnostic",
+  "complete_rounds": [
+    0,
+    1
+  ],
+  "n_complete_rounds": 2,
+  "required_rounds": 5,
+  "full_protocol_complete": false,
+  "preflight": {
+    "status": "review4_sliced_runtime_partial_valid",
+    "n_completed_arm_processes": 77,
+    "full_protocol_complete": false,
+    "n_measurement_outputs": 115,
+    "n_matching_original_paths": 115,
+    "all_original_path_token_match": true,
+    "not_a_final_five_run_result": true
+  },
+  "aggregation": "only complete rounds with all 12 components and all 18 requests per arm; no five-round estimate",
+  "arms": {
+    "prefix_only": {
+      "wall_ms": {
+        "n": 2,
+        "mean": 72776.14979998907,
+        "sample_standard_deviation": 41.88991646560588,
+        "median": 72776.14979998907,
+        "min": 72746.5291559929,
+        "max": 72805.77044398524,
+        "values": [
+          72805.77044398524,
+          72746.5291559929
+        ],
+        "t95_interval": null
+      },
+      "throughput_requests_per_s": {
+        "n": 2,
+        "mean": 0.24733381789642853,
+        "sample_standard_deviation": 0.00014236522541073496,
+        "median": 0.24733381789642853,
+        "min": 0.24723315048013544,
+        "max": 0.2474344853127216,
+        "values": [
+          0.24723315048013544,
+          0.2474344853127216
+        ],
+        "t95_interval": null
+      },
+      "whole_card_peak_mib": {
+        "n": 2,
+        "median": 13966.0,
+        "p95": 13966,
+        "p99": 13966,
+        "min": 13966,
+        "max": 13966
+      },
+      "request_latency": {
+        "ttft_ms": {
+          "n": 36,
+          "median": 313.2933119995869,
+          "p95": 326.0353240038967,
+          "p99": 326.65654001175426,
+          "min": 115.52553399815224,
+          "max": 326.65654001175426
+        },
+        "tpot_ms": {
+          "n": 36,
+          "median": 29.798769212523144,
+          "p95": 30.1514305669345,
+          "p99": 30.166096338639257,
+          "min": 29.62029030717044,
+          "max": 30.166096338639257
+        },
+        "e2e_ms": {
+          "n": 36,
+          "median": 4086.720798004535,
+          "p95": 4108.426470003906,
+          "p99": 4109.492951989523,
+          "min": 3919.992652008659,
+          "max": 4109.492951989523
+        }
+      },
+      "path_output_token_agreement_with_original": {
+        "n": 36,
+        "matched": 36,
+        "rate": 1.0
+      }
+    },
+    "submerge_only": {
+      "wall_ms": {
+        "n": 2,
+        "mean": 151530.80062399385,
+        "sample_standard_deviation": 50.882767594611416,
+        "median": 151530.80062399385,
+        "min": 151494.82107398217,
+        "max": 151566.78017400554,
+        "values": [
+          151494.82107398217,
+          151566.78017400554
+        ],
+        "t95_interval": null
+      },
+      "throughput_requests_per_s": {
+        "n": 2,
+        "mean": 0.11878773781093435,
+        "sample_standard_deviation": 3.9887922661491324e-05,
+        "median": 0.11878773781093435,
+        "min": 0.11875953279033297,
+        "max": 0.11881594283153574,
+        "values": [
+          0.11881594283153574,
+          0.11875953279033297
+        ],
+        "t95_interval": null
+      },
+      "whole_card_peak_mib": {
+        "n": 2,
+        "median": 14296.0,
+        "p95": 14302,
+        "p99": 14302,
+        "min": 14290,
+        "max": 14302
+      },
+      "request_latency": {
+        "ttft_ms": {
+          "n": 36,
+          "median": 642.5756374956109,
+          "p95": 672.3584329884034,
+          "p99": 673.9884889975656,
+          "min": 493.4217559930403,
+          "max": 673.9884889975656
+        },
+        "tpot_ms": {
+          "n": 36,
+          "median": 60.432641704747354,
+          "p95": 65.67383324406586,
+          "p99": 65.792209204785,
+          "min": 58.29914465343111,
+          "max": 65.792209204785
+        },
+        "e2e_ms": {
+          "n": 36,
+          "median": 8339.634438001667,
+          "p95": 8972.473888003151,
+          "p99": 9029.348736003158,
+          "min": 7899.365193996346,
+          "max": 9029.348736003158
+        }
+      },
+      "path_output_token_agreement_with_original": {
+        "n": 36,
+        "matched": 36,
+        "rate": 1.0
+      }
+    },
+    "hybrid": {
+      "wall_ms": {
+        "n": 2,
+        "mean": 128717.45062300033,
+        "sample_standard_deviation": 166.86508054089765,
+        "median": 128717.45062300033,
+        "min": 128599.45919300662,
+        "max": 128835.44205299404,
+        "values": [
+          128835.44205299404,
+          128599.45919300662
+        ],
+        "t95_interval": null
+      },
+      "throughput_requests_per_s": {
+        "n": 2,
+        "mean": 0.1398412960946841,
+        "sample_standard_deviation": 0.0001812856689037881,
+        "median": 0.1398412960946841,
+        "min": 0.1397131077688703,
+        "max": 0.13996948442049792,
+        "values": [
+          0.1397131077688703,
+          0.13996948442049792
+        ],
+        "t95_interval": null
+      },
+      "whole_card_peak_mib": {
+        "n": 2,
+        "median": 14274.0,
+        "p95": 14278,
+        "p99": 14278,
+        "min": 14270,
+        "max": 14278
+      },
+      "request_latency": {
+        "ttft_ms": {
+          "n": 36,
+          "median": 624.8161705007078,
+          "p95": 666.7897509905742,
+          "p99": 699.9142870045034,
+          "min": 114.74978098704014,
+          "max": 699.9142870045034
+        },
+        "tpot_ms": {
+          "n": 36,
+          "median": 60.49049336611711,
+          "p95": 67.46671884251927,
+          "p99": 67.91730996853339,
+          "min": 29.836110858243018,
+          "max": 67.91730996853339
+        },
+        "e2e_ms": {
+          "n": 36,
+          "median": 8309.238948990242,
+          "p95": 9260.740527999587,
+          "p99": 9281.081602006452,
+          "min": 3907.5493319978705,
+          "max": 9281.081602006452
+        }
+      },
+      "path_output_token_agreement_with_original": {
+        "n": 36,
+        "matched": 36,
+        "rate": 1.0
+      }
+    }
+  },
+  "hybrid_over_prefix_mean_throughput": 0.565394968160977,
+  "hybrid_over_prefix_median_tpot": 2.0299661685589196,
+  "failed_arm": "round_02/micro_00_fuzzy/submerge_only",
+  "failed_summary_sha256": "e566fc24b9da1c16f18c8cd785a1a5eb4604640c4febfe1d2671c89adf037d51",
+  "failed_arm_peak_mib": 14354,
+  "memory_warning_threshold_mib": 14336,
+  "full_memory_warning_gate_pass": false,
+  "dense_reference_retained": true,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false,
+  "scope": "descriptive partial-repeat evidence after a memory warning; not a completed five-round or SLO result"
+}

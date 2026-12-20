@@ -1,0 +1,154 @@
+{
+  "status": "accounting_examples_pass",
+  "scope": "Deterministic synthetic tensors; format, logical-byte and reconstruction checks only; no natural-traffic or task-quality claim",
+  "layers_per_request": 2,
+  "kv_heads": 2,
+  "head_dim": 64,
+  "rK": 16,
+  "rV": 16,
+  "groups": [
+    {
+      "group_id": "synthetic-0",
+      "members": 1,
+      "tokens": 95,
+      "independent_bytes": 40704,
+      "merged_bytes": 40704,
+      "torch_container_bytes": 45242,
+      "saving_fraction": 0.0,
+      "components": {
+        "shared_basis_amortized": 8192,
+        "master_cache": 24320,
+        "deltaC_factors": 0,
+        "residual_delta": 0,
+        "residual_index": 0,
+        "value_latent": 0,
+        "private_value_basis": 8192
+      },
+      "key_relative_error_mean_vs_independent": 0.0,
+      "key_relative_error_max_vs_independent": 0.0,
+      "value_relative_error_max_vs_independent": 0.0,
+      "serialization_decode_exact": true
+    },
+    {
+      "group_id": "synthetic-1",
+      "members": 2,
+      "tokens": 340,
+      "independent_bytes": 119808,
+      "merged_bytes": 132224,
+      "torch_container_bytes": 139902,
+      "saving_fraction": -0.10363247863247871,
+      "components": {
+        "shared_basis_amortized": 8192,
+        "master_cache": 40704,
+        "deltaC_factors": 8416,
+        "residual_delta": 34816,
+        "residual_index": 544,
+        "value_latent": 23168,
+        "private_value_basis": 16384
+      },
+      "key_relative_error_mean_vs_independent": 1.05859375,
+      "key_relative_error_max_vs_independent": 1.0703125,
+      "value_relative_error_max_vs_independent": 0.0,
+      "serialization_decode_exact": true
+    },
+    {
+      "group_id": "synthetic-2",
+      "members": 2,
+      "tokens": 1108,
+      "independent_bytes": 316416,
+      "merged_bytes": 300808,
+      "torch_container_bytes": 308606,
+      "saving_fraction": 0.04932746763754048,
+      "components": {
+        "shared_basis_amortized": 8192,
+        "master_cache": 139008,
+        "deltaC_factors": 20704,
+        "residual_delta": 43520,
+        "residual_index": 680,
+        "value_latent": 72320,
+        "private_value_basis": 16384
+      },
+      "key_relative_error_mean_vs_independent": 1.22265625,
+      "key_relative_error_max_vs_independent": 1.2265625,
+      "value_relative_error_max_vs_independent": 0.0,
+      "serialization_decode_exact": true
+    },
+    {
+      "group_id": "synthetic-3",
+      "members": 4,
+      "tokens": 1336,
+      "independent_bytes": 407552,
+      "merged_bytes": 407936,
+      "torch_container_bytes": 423198,
+      "saving_fraction": -0.0009422110552763652,
+      "components": {
+        "shared_basis_amortized": 8192,
+        "master_cache": 73472,
+        "deltaC_factors": 53152,
+        "residual_delta": 104448,
+        "residual_index": 1632,
+        "value_latent": 134272,
+        "private_value_basis": 32768
+      },
+      "key_relative_error_mean_vs_independent": 1.1861979166666667,
+      "key_relative_error_max_vs_independent": 1.1953125,
+      "value_relative_error_max_vs_independent": 0.0,
+      "serialization_decode_exact": true
+    },
+    {
+      "group_id": "synthetic-4",
+      "members": 4,
+      "tokens": 4408,
+      "independent_bytes": 1193984,
+      "merged_bytes": 1128664,
+      "torch_container_bytes": 1143134,
+      "saving_fraction": 0.05470760077186965,
+      "components": {
+        "shared_basis_amortized": 8192,
+        "master_cache": 270080,
+        "deltaC_factors": 126880,
+        "residual_delta": 257536,
+        "residual_index": 4024,
+        "value_latent": 429184,
+        "private_value_basis": 32768
+      },
+      "key_relative_error_mean_vs_independent": 1.2083333333333333,
+      "key_relative_error_max_vs_independent": 1.2265625,
+      "value_relative_error_max_vs_independent": 0.0,
+      "serialization_decode_exact": true
+    },
+    {
+      "group_id": "synthetic-5",
+      "members": 1,
+      "tokens": 287,
+      "independent_bytes": 89856,
+      "merged_bytes": 89856,
+      "torch_container_bytes": 94394,
+      "saving_fraction": 0.0,
+      "components": {
+        "shared_basis_amortized": 8192,
+        "master_cache": 73472,
+        "deltaC_factors": 0,
+        "residual_delta": 0,
+        "residual_index": 0,
+        "value_latent": 0,
+        "private_value_basis": 8192
+      },
+      "key_relative_error_mean_vs_independent": 0.0,
+      "key_relative_error_max_vs_independent": 0.0,
+      "value_relative_error_max_vs_independent": 0.0,
+      "serialization_decode_exact": true
+    }
+  ],
+  "merged_group_saving_fraction_mean": -0.00013490531958623708,
+  "merged_group_saving_fraction_descriptive_bootstrap95": [
+    -0.06539249206497391,
+    0.05201753420470506
+  ],
+  "reference_4b_private_value_basis": {
+    "bytes_per_merged_member": 2097152,
+    "KiB_per_token_at_4096": 0.5,
+    "KiB_per_token_at_8192": 0.25,
+    "note": "Arithmetic reference only; it is not subtracted from historical workload results"
+  }
+}

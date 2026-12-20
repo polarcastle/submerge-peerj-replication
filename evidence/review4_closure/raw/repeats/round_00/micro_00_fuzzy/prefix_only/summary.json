@@ -1,0 +1,238 @@
+{
+  "status": "production_server_smoke_pass",
+  "model": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+  "n_requests": 2,
+  "concurrency": 2,
+  "max_tokens": 128,
+  "prompt_mode": "course_qa",
+  "max_model_len": 4096,
+  "gpu_memory_utilization": 0.85,
+  "kv_cache_memory_bytes": null,
+  "ignore_eos": true,
+  "enable_prefix_caching": false,
+  "enable_chunked_prefill": false,
+  "disable_thinking": true,
+  "default_chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "repetitions": 1,
+  "warmup_requests": 1,
+  "arrival_rate_requests_per_s": null,
+  "arrival_seed": null,
+  "offered_load_fraction": null,
+  "client_max_inflight": 2,
+  "dataset": "results_rev7/hardmerge",
+  "split": "development",
+  "max_input_tokens": 16384,
+  "quality_selection": "primary",
+  "scenario": "same_student_burst",
+  "submerge_cache_hook_validated": false,
+  "submerge_mode": "active",
+  "submerge_multi_independent": true,
+  "submerge_cohort_enabled": true,
+  "submerge_prefix_first": true,
+  "submerge_prefix_audit_only": true,
+  "cold_cohort": false,
+  "native_cache_eviction": true,
+  "submerge_prune_finished": true,
+  "submerge_allow_all_independent": false,
+  "hybrid_workload": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v6/review4_sliced_v1/prepared_sliced/micro_00_fuzzy/workload.jsonl",
+  "latent_pool_enabled": false,
+  "dense_reference_released": false,
+  "cache_view_audit_enabled": false,
+  "prompt_registry": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v6/review4_sliced_v1/prepared_sliced/micro_00_fuzzy/registry_prefix_audit.json",
+  "production_performance_claim_allowed": false,
+  "goodput_evaluated": false,
+  "vllm": "0.35.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "capability": [
+    12,
+    0
+  ],
+  "workload_sha256": "61868122afe68d49fe1798924ebfd9a7ba0097ebe4c99aaf77793d42ce5ca0fd",
+  "actual_prompt_tokens": [
+    2020,
+    2020,
+    2024
+  ],
+  "command": [
+    "/home/msi/llm_svd/.venv-vllm/bin/python",
+    "-c",
+    "import runpy; from submerge.eval.vllm_submerge_model import register_submerge_model; register_submerge_model(); runpy.run_module('vllm.entrypoints.openai.api_server', run_name='__main__')",
+    "--model",
+    "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8320",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--enforce-eager",
+    "--max-num-seqs",
+    "1",
+    "--no-enable-prefix-caching",
+    "--hf-overrides",
+    "{\"architectures\": [\"SubmergeQwen3_5ForCausalLM\"]}",
+    "--disable-chunked-prefill",
+    "--default-chat-template-kwargs={\"enable_thinking\": false}"
+  ],
+  "gpu_memory_before_mib": 4,
+  "server_pid": 490945,
+  "warmup_wall_ms": 4148.161054996308,
+  "warmup_failed": 0,
+  "rounds": [
+    {
+      "wall_ms": 8218.16219300672,
+      "n_ok": 2,
+      "n_failed": 0,
+      "completion_rate": 1.0,
+      "oom_count": 0,
+      "completion_tokens": 256,
+      "throughput_requests_per_s": 0.24336341301488412,
+      "throughput_completion_tokens_per_s": 31.150516865905168,
+      "ttft_ms": {
+        "p50": 313.31036100164056,
+        "p95": 313.366161994054,
+        "p99": 313.366161994054
+      },
+      "tpot_ms": {
+        "p50": 29.881314874084037,
+        "p95": 29.882804007891853,
+        "p99": 29.882804007891853
+      },
+      "e2e_ms": {
+        "p50": 4108.2931510027265,
+        "p95": 4108.426470003906,
+        "p99": 4108.426470003906
+      },
+      "queue_delay_ms": {
+        "p50": 0.0,
+        "p95": 0.0,
+        "p99": 0.0
+      },
+      "repetition": 0,
+      "arrival_mode": "serial_native_cache_eviction",
+      "native_prefix_reset_count": 2,
+      "native_prefix_resets": [
+        {
+          "event": "native_prefix_reset",
+          "sequence": 86089733356869,
+          "target_sha256": "ebcb3d31189679c86278667ee4f88f8035e556be39d66c0ae448e34094d77d33",
+          "success": true
+        },
+        {
+          "event": "native_prefix_reset",
+          "sequence": 86093842379216,
+          "target_sha256": "53826535e9cb682a143031c6ffd42506bf92b453a88bcbf323f05ef93e73ddb7",
+          "success": true
+        }
+      ]
+    }
+  ],
+  "wall_ms": 8218.16219300672,
+  "n_ok": 2,
+  "n_failed": 0,
+  "completion_rate": 1.0,
+  "oom_count": 0,
+  "completion_tokens": 256,
+  "throughput_requests_per_s": 0.24336341301488412,
+  "throughput_completion_tokens_per_s": 31.150516865905168,
+  "ttft_ms": {
+    "p50": 313.31036100164056,
+    "p95": 313.366161994054,
+    "p99": 313.366161994054
+  },
+  "tpot_ms": {
+    "p50": 29.881314874084037,
+    "p95": 29.882804007891853,
+    "p99": 29.882804007891853
+  },
+  "e2e_ms": {
+    "p50": 4108.2931510027265,
+    "p95": 4108.426470003906,
+    "p99": 4108.426470003906
+  },
+  "queue_delay_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+  },
+  "submerge_compressed_attention_recorded": true,
+  "submerge_shadow_records": [],
+  "submerge_multi_audit": {
+    "n_request_states": 0,
+    "n_full_attention_layers": 8,
+    "batch_size_min": null,
+    "native_batch_calls_per_layer": 0,
+    "native_batch_calls_allowed_range": [
+      0,
+      0
+    ],
+    "max_dense_path_relative_error": null,
+    "max_rope_key_relative_error": null,
+    "max_native_value_relative_error": null,
+    "dense_native_tolerance": null,
+    "rope_and_value_tolerance": null,
+    "native_consistency_evaluated": false,
+    "expected_states": 0,
+    "allow_retired_snapshots": true,
+    "expected_prefill_count": 0,
+    "expected_warmup_states": 0,
+    "max_batch_size_required": 1,
+    "active_merge_enabled": true,
+    "cohort_merge_evaluated": true,
+    "merge_required": false,
+    "merged_layer_ids": [],
+    "n_merged_layers": 0,
+    "partial_layer_merge": false,
+    "reference_storage_not_freed": true,
+    "physical_memory_saving_claimed": false,
+    "task_quality_evaluated": false
+  },
+  "submerge_logical_bytes_ratio": null,
+  "reference_storage_not_freed": true,
+  "active_merge_enabled": false,
+  "physical_memory_saving_claimed": false,
+  "native_consistency_evaluated": false,
+  "hybrid_prefix_first": true,
+  "native_prefix": {
+    "n_native_events": 3,
+    "n_prefill_events": 3,
+    "n_cache_hit_events": 0,
+    "reused_prefix_tokens": 0,
+    "full_attention_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "native_prefix_path_validated": true
+  },
+  "native_prefix_reset_count": 2,
+  "hybrid_execution_validated": true,
+  "prefix_audit_only": true,
+  "measurement_scope": "hybrid_prefix_first_state_level_prototype",
+  "notes": [
+    "loopback HTTP streaming with real vLLM server and concurrent requests",
+    "warmup requests are excluded from all timing and throughput aggregates",
+    "open-loop TTFT/e2e include executor queueing; queue_delay_ms isolates client wait",
+    "repeated request-level observations do not by themselves provide a production SLO guarantee",
+    "registered partial-cohort prototype; full task quality is not evaluated",
+    "dense reference storage is retained in shadow/active modes; logical compression bytes are not physical memory savings",
+    "prefix caching effects, when enabled, are a separate baseline and not a SubMerge gain",
+    "gpu memory values are whole-card nvidia-smi samples, not only the vLLM process",
+    "goodput requires separately frozen quality and latency constraints and is not reported here"
+  ],
+  "gpu_memory_after_mib": 13808,
+  "gpu_memory_used_mib_max": 13966,
+  "server_stopped": true
+}

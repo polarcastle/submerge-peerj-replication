@@ -1,0 +1,67 @@
+{
+  "status": "figure_visual_review_pass",
+  "main_docx_sha256": "0fe46a642a1ea589633d1b0ede4fc33f8dc226acacac93df4c266ebe7383ab98",
+  "main_pdf_sha256": "82ca7c2012ede2b9749c455a9b8b4eb4f78eac177d8315532674ac02d26aefeb",
+  "pdf_pages": 27,
+  "method": "All seven source PNGs were inspected at native resolution. The corresponding rendered PDF pages were inspected at 150–180 dpi after replacement; Fig. 2 additionally has renderer bounding-box checks.",
+  "figures": [
+    {
+      "figure": "Fig. 1",
+      "pdf_page": 3,
+      "media": "word/media/image1.png",
+      "status": "clear",
+      "observation": "No evident title, node-label, arrow or caption overlap or clipping."
+    },
+    {
+      "figure": "Fig. 2",
+      "pdf_page": 4,
+      "media": "word/media/image2.png",
+      "source": "evidence/e22/fig2_e22.png",
+      "source_sha256": "9dae3d88454e0361529de2b7bc9b59b34f025a749858069a754fe5d0fa6588af",
+      "status": "fixed_and_clear",
+      "original_issue": "The left legend overlapped the tall layer-7 bar, with insufficient visual separation around the title/legend region.",
+      "resolution": "Re-rendered from the three preserved E22 request-pair records with increased y-axis headroom, title padding and an opaque separated legend. Corrected the caption to describe three-pair means and the overall 0.248 projection reference.",
+      "layout_audit": "evidence/e22/fig2_layout_audit.json"
+    },
+    {
+      "figure": "Fig. 3",
+      "pdf_page": 8,
+      "media": "word/media/image3.png",
+      "status": "clear",
+      "observation": "No evident title, geometry-label, flowchart-label or storage-box overlap or clipping."
+    },
+    {
+      "figure": "Fig. 4",
+      "pdf_page": 13,
+      "media": "word/media/image4.png",
+      "status": "clear",
+      "observation": "Titles, spectra, axes and the right-panel legend remain separated without evident clipping."
+    },
+    {
+      "figure": "Fig. 5",
+      "pdf_page": 17,
+      "media": "word/media/image5.png",
+      "source": "evidence/course_qa_optimization/fig_shared_material_r3.png",
+      "source_sha256": "529f45cd1a57af275da4dde70fc4ef881ccc7078f092e9e4407cb0ee2055db29",
+      "status": "improved_and_clear",
+      "original_issue": "The two long x-axis annotations in the left panel were crowded.",
+      "resolution": "Shortened the D4/D5 labels and added tick padding. Values, markers, intervals and captions are unchanged."
+    },
+    {
+      "figure": "Fig. 6",
+      "pdf_page": 19,
+      "media": "word/media/image6.png",
+      "status": "clear",
+      "observation": "Curves, markers, annotations and lower-right legend show no evident overlap or clipping."
+    },
+    {
+      "figure": "Fig. 7",
+      "pdf_page": 20,
+      "media": "word/media/image9.png",
+      "status": "clear",
+      "observation": "Titles, CDF curves, calibration curves, legends and annotations show no evident overlap or clipping."
+    }
+  ],
+  "experimental_values_changed": false,
+  "runtime_protocol_status_changed": false
+}

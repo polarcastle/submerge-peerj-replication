@@ -1,0 +1,54 @@
+{
+  "status": "peerj_second_review_revision_verification_pass",
+  "date": "2026-12-19",
+  "review": "SubMerge_PeerJ_SCI_review.md",
+  "response": "SubMerge_PeerJ_SCI_response_round2.md",
+  "main": {
+    "docx": "SubMerge_PeerJ_Computer_Science_revised_r2.docx",
+    "pdf": "SubMerge_PeerJ_Computer_Science_revised_r2.pdf",
+    "pages": 33,
+    "paragraphs": 421,
+    "tables": 5,
+    "math_objects": 316,
+    "abstract_words": 193,
+    "docx_sha256": "4657169887cbc28e6f76d6d33dea31811ed43bacd70fcfb36d281d3ef79d2267",
+    "pdf_sha256": "a758576d323a1b85f20aa349d864c2249a6e488a042bd9e054cdd49d5f749cb3"
+  },
+  "supplementary_information": {
+    "docx": "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r2.docx",
+    "pdf": "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r2.pdf",
+    "pages": 9,
+    "paragraphs": 191,
+    "s9_present": true,
+    "s10_present": true,
+    "docx_sha256": "709ec6a6a2a834c5cde332f60531223a13a9ad2251b5140ea1087151cc21d952",
+    "pdf_sha256": "7d983caa11972f4940e9cde7815b20246288b6f6fd8cb1287e60541436bad497"
+  },
+  "originals_preserved": true,
+  "previous_revised_hashes_unchanged": true,
+  "intentional_math_change": "317 to 316: removed only the stray c_eff object from the Table 5 runtime-residual header",
+  "figure_sha256": "426a553b3cecb0200cf5f7b7cefc5973c2b569a93d4c3dc6689938282558f025",
+  "embedded_figure_matches": true,
+  "local_pytest": "410 passed, 2 skipped",
+  "remote_pytest": "411 passed, 1 skipped",
+  "local_and_remote_reproduction": "multisource_result_reproduction_pass",
+  "targeted_multisource_evidence_present": true,
+  "external_failures_retained": true,
+  "visual_spotcheck": {
+    "main_pages": [
+      1,
+      19,
+      20,
+      21,
+      27,
+      32,
+      33
+    ],
+    "supplementary_pages": [
+      8,
+      9
+    ],
+    "result": "no clipping or unintended overlap in inspected final content; Table 3 long-integer and decimal wrapping corrected"
+  },
+  "immutable_release_claimed": false
+}

@@ -126,7 +126,7 @@ class CriterionRunner:
             "post_truncation_identical": identical,
             "thresholds_calibrated": False,
         }
-        if identical and pair["pair_type"] != "H9":
+        if identical and pair.get("evaluation_scope") != "isolation_only":
             rec.update({"status": "invalid_identical_after_truncation",
                         "decision": "invalid_construction", "error": "identical non-H9 inputs"})
             return rec

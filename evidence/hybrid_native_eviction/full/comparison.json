@@ -1,0 +1,261 @@
+{
+  "status": "hybrid_native_eviction_micro_comparison_complete",
+  "aggregation": "six disjoint two-document serial micro-batches; all 12 documents included",
+  "micro_batches": [
+    {
+      "name": "micro_00",
+      "documents": [
+        "multisource_00_cache_hierarchy",
+        "multisource_01_attention_mechanisms"
+      ],
+      "plan_sha256": "98ecbc46c4a0feefce56924aeeb47cad2a4405c72004e166f17e8e922696cbb6",
+      "merged_member_layers": 4,
+      "hybrid_saving_vs_prefix_only": 0.34467331673157575,
+      "whole_card_peak_mib": {
+        "prefix_only": 13960,
+        "submerge_only": 14258,
+        "hybrid": 14238
+      }
+    },
+    {
+      "name": "micro_01",
+      "documents": [
+        "multisource_02_floating_point_rounding",
+        "multisource_03_index_structures"
+      ],
+      "plan_sha256": "a5a46a9faecec88688418fbf48bcd8f08303b9bdc91595d6e1ecbf8afe3379cc",
+      "merged_member_layers": 3,
+      "hybrid_saving_vs_prefix_only": 0.3406509207422109,
+      "whole_card_peak_mib": {
+        "prefix_only": 13960,
+        "submerge_only": 14242,
+        "hybrid": 14246
+      }
+    },
+    {
+      "name": "micro_02",
+      "documents": [
+        "multisource_04_data_normalization",
+        "multisource_05_thread_scheduling"
+      ],
+      "plan_sha256": "2ac649726c84c55922eadcfc87610a496a5c357b4ad5c01c01601b96fc608da5",
+      "merged_member_layers": 3,
+      "hybrid_saving_vs_prefix_only": 0.3406509207422109,
+      "whole_card_peak_mib": {
+        "prefix_only": 13960,
+        "submerge_only": 14208,
+        "hybrid": 14246
+      }
+    },
+    {
+      "name": "micro_03",
+      "documents": [
+        "multisource_06_gradient_clipping",
+        "multisource_07_vector_quantization"
+      ],
+      "plan_sha256": "9af32b89282286618a56ca39c7833863a0258b7c148673483f7a75ec32b1b9c3",
+      "merged_member_layers": 4,
+      "hybrid_saving_vs_prefix_only": 0.34467331673157575,
+      "whole_card_peak_mib": {
+        "prefix_only": 13934,
+        "submerge_only": 14224,
+        "hybrid": 14220
+      }
+    },
+    {
+      "name": "micro_04",
+      "documents": [
+        "multisource_08_version_control",
+        "multisource_09_experiment_preregistration"
+      ],
+      "plan_sha256": "69b9545ba3be551d9fbb947d73e810fab4fad95e47a431bf23ebbccc0a72a2bb",
+      "merged_member_layers": 4,
+      "hybrid_saving_vs_prefix_only": 0.34467331673157575,
+      "whole_card_peak_mib": {
+        "prefix_only": 13960,
+        "submerge_only": 14258,
+        "hybrid": 14256
+      }
+    },
+    {
+      "name": "micro_05",
+      "documents": [
+        "multisource_10_tokenization",
+        "multisource_11_checkpoint_recovery"
+      ],
+      "plan_sha256": "c1e6c99e0d62e16bc0f2eea245c7a1d46c6ad5555052ccbe8d9a9448e574a7fd",
+      "merged_member_layers": 5,
+      "hybrid_saving_vs_prefix_only": 0.3486957127209407,
+      "whole_card_peak_mib": {
+        "prefix_only": 13944,
+        "submerge_only": 14232,
+        "hybrid": 14270
+      }
+    }
+  ],
+  "n_measurement_requests": 18,
+  "n_prefix_requests": 6,
+  "n_fuzzy_requests": 12,
+  "output_path_gates": {
+    "native_prefix_hybrid_matches_native_prefix": true,
+    "fuzzy_hybrid_matches_submerge_only": true
+  },
+  "path_output_gate_pass": true,
+  "native_prefix": {
+    "n_native_events": 12,
+    "n_prefill_events": 6,
+    "n_cache_hit_events": 6,
+    "reused_prefix_tokens": 11520,
+    "full_attention_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "native_prefix_path_validated": true
+  },
+  "native_prefix_ledger": {
+    "cohorts": 6,
+    "full_final_tokens": 25788,
+    "common_prefix_tokens_by_cohort": {
+      "prefix_validation_l2048_multisource_00_cache_hierarchy_0000_c1": 2005,
+      "prefix_validation_l2048_multisource_02_floating_point_rounding_0000_c1": 2005,
+      "prefix_validation_l2048_multisource_04_data_normalization_0000_c1": 2005,
+      "prefix_validation_l2048_multisource_06_gradient_clipping_0000_c1": 2005,
+      "prefix_validation_l2048_multisource_08_version_control_0000_c1": 2005,
+      "prefix_validation_l2048_multisource_10_tokenization_0000_c1": 2005
+    },
+    "observed_reused_prefix_tokens": 11520,
+    "dense_equivalent_before_prefix_reuse_bytes": 845021184,
+    "logical_bytes_after_observed_prefix_reuse": 467533824,
+    "method": "sum of actual native-prefix logical ledgers across disjoint micro-batches"
+  },
+  "native_prefix_baseline": {
+    "n_native_events": 24,
+    "n_prefill_events": 18,
+    "n_cache_hit_events": 6,
+    "reused_prefix_tokens": 11520,
+    "full_attention_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "native_prefix_path_validated": true
+  },
+  "native_prefix_baseline_ledger": {
+    "all_final_tokens": 51576,
+    "observed_reused_prefix_tokens": 11520,
+    "logical_bytes_after_observed_prefix_reuse": 1312555008
+  },
+  "fuzzy_logical_bytes": {
+    "dense_equivalent": 845021184,
+    "submerge": 393498432,
+    "independent_svd_counterfactual": 413736960,
+    "merged_member_layers": 23,
+    "cohorts_with_merged_member": 6,
+    "saving_vs_dense_equivalent": 0.534333056436133,
+    "cohort_saving_vs_independent_svd": 0.048916412978913026,
+    "independent_svd_formula": "(T+head_dim)*(rK+rV)*4*2 bytes; BF16, 4 KV heads, head_dim=256"
+  },
+  "mixed_logical_bytes": {
+    "prefix_only": 1312555008,
+    "hybrid": 861032256,
+    "submerge_only": 807235392,
+    "native_prefix_plus_independent_fuzzy_svd": 881270784,
+    "hybrid_saving_vs_prefix_only": 0.344002917400015,
+    "hybrid_saving_vs_independent_fuzzy_svd": 0.02296516390585346
+  },
+  "quality_reference_answer_scorer": {
+    "prefix_only": {
+      "n": 12,
+      "qa_f1": 0.10028894283017221
+    },
+    "submerge_only": {
+      "n": 12,
+      "qa_f1": 0.04669620750214174
+    },
+    "hybrid": {
+      "n": 12,
+      "qa_f1": 0.04669620750214174
+    }
+  },
+  "runtime": {
+    "prefix_only": {
+      "wall_ms": 73244.29957798566,
+      "throughput_requests_per_s": 0.2457529132466452,
+      "throughput_completion_tokens_per_s": 31.456372895570585,
+      "ttft_ms_p50": 313.72493199887685,
+      "tpot_ms_p50": 30.044445622021215,
+      "tpot_ms_p95": 30.12981167712568,
+      "whole_card_peak_mib": 13960
+    },
+    "submerge_only": {
+      "wall_ms": 148888.43824800279,
+      "throughput_requests_per_s": 0.12089588830274035,
+      "throughput_completion_tokens_per_s": 15.474673702750765,
+      "ttft_ms_p50": 502.17566899664234,
+      "tpot_ms_p50": 58.593676771668854,
+      "tpot_ms_p95": 65.48573241734559,
+      "whole_card_peak_mib": 14258
+    },
+    "hybrid": {
+      "wall_ms": 128807.21406001248,
+      "throughput_requests_per_s": 0.13974372577931568,
+      "throughput_completion_tokens_per_s": 17.887196899752407,
+      "ttft_ms_p50": 624.8463679949054,
+      "tpot_ms_p50": 60.456618007916894,
+      "tpot_ms_p95": 67.4658766614253,
+      "whole_card_peak_mib": 14270
+    }
+  },
+  "ratios": {
+    "hybrid_over_prefix_only": {
+      "throughput_requests": 0.5686350730624486,
+      "ttft_p50": 1.9917013417255036,
+      "tpot_p50": 2.0122394258326715
+    },
+    "hybrid_over_submerge_only": {
+      "throughput_requests": 1.155901393679971,
+      "ttft_p50": 1.2442784598532257,
+      "tpot_p50": 1.0317942368339106
+    }
+  },
+  "memory_warning_threshold_mib": 14336,
+  "memory_warning_gate_pass": true,
+  "hybrid_multi_audit": {
+    "n_request_states": 12,
+    "n_full_attention_layers": 8,
+    "merged_layer_ids": [
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "n_merged_layers": 5,
+    "per_micro_audit": true,
+    "active_merge_enabled": true,
+    "cohort_merge_evaluated": true,
+    "merge_required": true,
+    "reference_storage_not_freed": true,
+    "physical_memory_saving_claimed": false
+  },
+  "dense_reference_retained_on_fuzzy": true,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false,
+  "logical_ledger_scope": "actual per-micro SubMerge states and observed native prefix reuse; no allocator saving is claimed",
+  "native_prefix_reset_count": {
+    "prefix_only": 12,
+    "submerge_only": 12,
+    "hybrid": 12
+  }
+}

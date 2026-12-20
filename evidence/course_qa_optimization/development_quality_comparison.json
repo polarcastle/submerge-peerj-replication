@@ -1,0 +1,397 @@
+{
+  "status": "course_qa_quality_comparison_complete",
+  "split": "development",
+  "selection": "primary",
+  "n_samples": 8,
+  "primary": {
+    "n_samples": 8,
+    "n_boot": 2000,
+    "seed": 42,
+    "submerge_minus_svd_qa_f1": {
+      "statistic": "difference",
+      "convention": "b_minus_a",
+      "field_a": "svd_score",
+      "field_b": "submerge_score",
+      "observed": 0.0,
+      "bootstrap_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n_boot": 2000,
+      "n_clusters": 2,
+      "seed": 42
+    },
+    "submerge_minus_fullkv_qa_f1": {
+      "statistic": "difference",
+      "convention": "b_minus_a",
+      "field_a": "fullkv_score",
+      "field_b": "submerge_score",
+      "observed": 0.04106280193236715,
+      "bootstrap_mean": 0.04102294685990338,
+      "ci95": [
+        0.02777777777777779,
+        0.05434782608695651
+      ],
+      "n_boot": 2000,
+      "n_clusters": 2,
+      "seed": 42
+    },
+    "logical_saving_vs_svd": {
+      "observed": 0.04976241558711891,
+      "ci95": [
+        0.03998045803620409,
+        0.05491423525988659
+      ],
+      "n_boot": 2000,
+      "seed": 42,
+      "n_clusters": 2,
+      "convention": "one_minus_sum_submerge_over_sum_independent"
+    },
+    "noninferiority_margin": 0.02,
+    "noninferiority_pass": true,
+    "logical_saving_pass": true,
+    "output_agreement_threshold": 0.9,
+    "output_agreement_gate_pass": true,
+    "exact_token_match_vs_svd": 1.0,
+    "exact_token_match_vs_fullkv": 0.75,
+    "mean_scores": {
+      "fullkv": 0.9589371980676329,
+      "merge_reference": 1.0,
+      "submerge": 1.0,
+      "svd": 1.0
+    }
+  },
+  "stratified_exploratory": {
+    "course_id": {
+      "synthetic_development": {
+        "n": 8,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.04106280193236715,
+        "logical_saving_vs_svd": 0.04976241558711891,
+        "min_token_f1_vs_svd": 1.0
+      }
+    },
+    "question_type": {
+      "calculation": {
+        "n": 2,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.0,
+        "logical_saving_vs_svd": 0.11325692146749711,
+        "min_token_f1_vs_svd": 1.0
+      },
+      "concept": {
+        "n": 2,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.0,
+        "logical_saving_vs_svd": 0.08577767505730716,
+        "min_token_f1_vs_svd": 1.0
+      },
+      "fact": {
+        "n": 2,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.0,
+        "logical_saving_vs_svd": 0.0,
+        "min_token_f1_vs_svd": 1.0
+      },
+      "open": {
+        "n": 2,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.1642512077294686,
+        "logical_saving_vs_svd": 0.0,
+        "min_token_f1_vs_svd": 1.0
+      }
+    },
+    "difficulty": {
+      "basic": {
+        "n": 6,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.0,
+        "logical_saving_vs_svd": 0.06635825904122628,
+        "min_token_f1_vs_svd": 1.0
+      },
+      "medium": {
+        "n": 2,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.1642512077294686,
+        "logical_saving_vs_svd": 0.0,
+        "min_token_f1_vs_svd": 1.0
+      }
+    },
+    "length_target": {
+      "2048": {
+        "n": 4,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.05434782608695651,
+        "logical_saving_vs_svd": 0.03998045803620409,
+        "min_token_f1_vs_svd": 1.0
+      },
+      "4096": {
+        "n": 4,
+        "submerge_minus_svd_qa_f1": 0.0,
+        "submerge_minus_fullkv_qa_f1": 0.02777777777777779,
+        "logical_saving_vs_svd": 0.05491423525988659,
+        "min_token_f1_vs_svd": 1.0
+      }
+    }
+  },
+  "arms": {
+    "fullkv": {
+      "n": 8,
+      "mean_qa_f1": 0.9589371980676329,
+      "mean_exact_match": 0.75,
+      "logical_bytes": 798687232,
+      "records_sha256": "e2e245550267c64b5a9992cfafaf8a39a4076119c3fb8aa67654be50d2ce4643"
+    },
+    "svd_only": {
+      "n": 8,
+      "mean_qa_f1": 1.0,
+      "mean_exact_match": 1.0,
+      "logical_bytes": 378785792,
+      "records_sha256": "48374a996f83c840d8d3c61df0931a615533614f7d3fab9a9da5cdb0ca227d09"
+    },
+    "submerge": {
+      "n": 8,
+      "mean_qa_f1": 1.0,
+      "mean_exact_match": 1.0,
+      "logical_bytes": 359936496,
+      "records_sha256": "64f79ae67cc7ecd3125f650a2ca09b01d02840c5b09c3dffe6433a6d6f215920"
+    },
+    "merge_reference": {
+      "n": 8,
+      "mean_qa_f1": 1.0,
+      "mean_exact_match": 1.0,
+      "logical_bytes": 350182560,
+      "records_sha256": "e3a39b597f16cd45000a1363e16cf05108d73fbd9aa533936066272f7a089162"
+    }
+  },
+  "formal": false,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false,
+  "records": [
+    {
+      "pair_id": "cq_synthetic_development_doc_0_q_0_l2048_prefix",
+      "sample_id": "cq_synthetic_development_doc_0_q_0_l2048_prefix",
+      "question_id": "synthetic_development_doc_0_q_0",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "fact",
+      "difficulty": "basic",
+      "length_target": 2048,
+      "source_group_ids": [
+        "bb41ab1f6363e69a59dc190b4616c10ca82f8a62249bfc3a03ae189528a35215"
+      ],
+      "fullkv_score": 1.0,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 32643072.0,
+      "submerge_bytes": 32643072.0,
+      "fullkv_bytes": 66224128.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": true,
+      "svd_exact_vs_fullkv": true,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 1.0,
+      "svd_token_f1_vs_fullkv": 1.0,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 32643072.0,
+      "merge_reference_token_f1_vs_fullkv": 1.0
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_0_q_1_l2048_prefix",
+      "sample_id": "cq_synthetic_development_doc_0_q_1_l2048_prefix",
+      "question_id": "synthetic_development_doc_0_q_1",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "calculation",
+      "difficulty": "basic",
+      "length_target": 2048,
+      "source_group_ids": [
+        "bb41ab1f6363e69a59dc190b4616c10ca82f8a62249bfc3a03ae189528a35215"
+      ],
+      "fullkv_score": 1.0,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 32671744.0,
+      "submerge_bytes": 28755112.0,
+      "fullkv_bytes": 66289664.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": true,
+      "svd_exact_vs_fullkv": true,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 1.0,
+      "svd_token_f1_vs_fullkv": 1.0,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 27449568.0,
+      "merge_reference_token_f1_vs_fullkv": 1.0
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_0_q_2_l2048_prefix",
+      "sample_id": "cq_synthetic_development_doc_0_q_2_l2048_prefix",
+      "question_id": "synthetic_development_doc_0_q_2",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "concept",
+      "difficulty": "basic",
+      "length_target": 2048,
+      "source_group_ids": [
+        "bb41ab1f6363e69a59dc190b4616c10ca82f8a62249bfc3a03ae189528a35215"
+      ],
+      "fullkv_score": 1.0,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 32671744.0,
+      "submerge_bytes": 31364024.0,
+      "fullkv_bytes": 66289664.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": true,
+      "svd_exact_vs_fullkv": true,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 1.0,
+      "svd_token_f1_vs_fullkv": 1.0,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 32671744.0,
+      "merge_reference_token_f1_vs_fullkv": 1.0
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_0_q_3_l2048_prefix",
+      "sample_id": "cq_synthetic_development_doc_0_q_3_l2048_prefix",
+      "question_id": "synthetic_development_doc_0_q_3",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "open",
+      "difficulty": "medium",
+      "length_target": 2048,
+      "source_group_ids": [
+        "bb41ab1f6363e69a59dc190b4616c10ca82f8a62249bfc3a03ae189528a35215"
+      ],
+      "fullkv_score": 0.782608695652174,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 32686080.0,
+      "submerge_bytes": 32686080.0,
+      "fullkv_bytes": 66322432.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": false,
+      "svd_exact_vs_fullkv": false,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 0.782608695652174,
+      "svd_token_f1_vs_fullkv": 0.782608695652174,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 27471616.0,
+      "merge_reference_token_f1_vs_fullkv": 0.782608695652174
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_1_q_0_l4096_prefix",
+      "sample_id": "cq_synthetic_development_doc_1_q_0_l4096_prefix",
+      "question_id": "synthetic_development_doc_1_q_0",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "fact",
+      "difficulty": "basic",
+      "length_target": 4096,
+      "source_group_ids": [
+        "14d39d5f5e6683bed4d4d5a97dfb812df137e5251f8f62a30128e9005354545c"
+      ],
+      "fullkv_score": 1.0,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 62003200.0,
+      "submerge_bytes": 62003200.0,
+      "fullkv_bytes": 133332992.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": true,
+      "svd_exact_vs_fullkv": true,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 1.0,
+      "svd_token_f1_vs_fullkv": 1.0,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 62003200.0,
+      "merge_reference_token_f1_vs_fullkv": 1.0
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_1_q_1_l4096_prefix",
+      "sample_id": "cq_synthetic_development_doc_1_q_1_l4096_prefix",
+      "question_id": "synthetic_development_doc_1_q_1",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "calculation",
+      "difficulty": "basic",
+      "length_target": 4096,
+      "source_group_ids": [
+        "14d39d5f5e6683bed4d4d5a97dfb812df137e5251f8f62a30128e9005354545c"
+      ],
+      "fullkv_score": 1.0,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 62031872.0,
+      "submerge_bytes": 55222664.0,
+      "fullkv_bytes": 133398528.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": true,
+      "svd_exact_vs_fullkv": true,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 1.0,
+      "svd_token_f1_vs_fullkv": 1.0,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 52952928.0,
+      "merge_reference_token_f1_vs_fullkv": 1.0
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_1_q_2_l4096_prefix",
+      "sample_id": "cq_synthetic_development_doc_1_q_2_l4096_prefix",
+      "question_id": "synthetic_development_doc_1_q_2",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "concept",
+      "difficulty": "basic",
+      "length_target": 4096,
+      "source_group_ids": [
+        "14d39d5f5e6683bed4d4d5a97dfb812df137e5251f8f62a30128e9005354545c"
+      ],
+      "fullkv_score": 1.0,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 62031872.0,
+      "submerge_bytes": 55216136.0,
+      "fullkv_bytes": 133398528.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": true,
+      "svd_exact_vs_fullkv": true,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 1.0,
+      "svd_token_f1_vs_fullkv": 1.0,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 52944224.0,
+      "merge_reference_token_f1_vs_fullkv": 1.0
+    },
+    {
+      "pair_id": "cq_synthetic_development_doc_1_q_3_l4096_prefix",
+      "sample_id": "cq_synthetic_development_doc_1_q_3_l4096_prefix",
+      "question_id": "synthetic_development_doc_1_q_3",
+      "course_id": "synthetic_development",
+      "split": "development",
+      "question_type": "open",
+      "difficulty": "medium",
+      "length_target": 4096,
+      "source_group_ids": [
+        "14d39d5f5e6683bed4d4d5a97dfb812df137e5251f8f62a30128e9005354545c"
+      ],
+      "fullkv_score": 0.8888888888888888,
+      "svd_score": 1.0,
+      "submerge_score": 1.0,
+      "independent_bytes": 62046208.0,
+      "submerge_bytes": 62046208.0,
+      "fullkv_bytes": 133431296.0,
+      "submerge_exact_vs_svd": true,
+      "submerge_exact_vs_fullkv": false,
+      "svd_exact_vs_fullkv": false,
+      "submerge_token_f1_vs_svd": 1.0,
+      "submerge_token_f1_vs_fullkv": 0.8888888888888888,
+      "svd_token_f1_vs_fullkv": 0.8888888888888888,
+      "merge_reference_score": 1.0,
+      "merge_reference_bytes": 62046208.0,
+      "merge_reference_token_f1_vs_fullkv": 0.8888888888888888
+    }
+  ]
+}

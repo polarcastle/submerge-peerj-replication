@@ -1,0 +1,63 @@
+{
+  "status": "frozen_before_cpu_offload_memory_check",
+  "date": "2026-12-20",
+  "experiment_id": "review4_cpu_offload_memory_only_v1",
+  "purpose": "Recheck only the original two-document hybrid arm that reached 14354 MiB. No repeated runtime or serving-performance evaluation is included.",
+  "source": {
+    "prepared_micro": "results_rev7/course_qa_v1/optimization_v6/review4_closure_v1/prepared/micro_03",
+    "original_arm": "results_rev7/course_qa_v1/optimization_v6/review4_closure_v1/repeats/round_03/micro_03/hybrid",
+    "original_summary_sha256": "b2cb410bf7f5db968a8ee2fc77fa0a2de0f7b756a5cabb7934b195b63cfe048d",
+    "original_peak_mib": 14354,
+    "original_n_ok": 3
+  },
+  "fixed_workload": {
+    "arm": "hybrid",
+    "n_measurement": 3,
+    "n_warmup": 1,
+    "concurrency": 2,
+    "max_tokens": 128,
+    "ignore_eos": true,
+    "disable_thinking": true,
+    "max_model_len": 4096,
+    "max_input_tokens": 16384,
+    "native_cache_eviction": true,
+    "enable_prefix_caching": true,
+    "enable_chunked_prefill": false,
+    "server_max_num_seqs": 1,
+    "rank_K": 96,
+    "rank_V": 128,
+    "eta": 0.15,
+    "requests_samples_thresholds_ranks_scorer_output_length_changed": false
+  },
+  "intervention": {
+    "cpu_offload_gb": 2.0,
+    "cpu_offload_backend": "auto",
+    "scope": "vLLM model weights only"
+  },
+  "acceptance": {
+    "whole_card_peak_warning_mib": 14336,
+    "required_n_ok": 3,
+    "required_original_path_token_matches": 3,
+    "required_native_prefix_hits": 1,
+    "required_successful_fuzzy_resets": 2,
+    "actual_cpu_offload_confirmation_required": true
+  },
+  "existing_sliced_failure_check": {
+    "experiment_id": "review4_cpu_offload_smoke_v1",
+    "component": "micro_00_fuzzy/submerge_only",
+    "original_peak_mib": 14354,
+    "offload_peak_mib": 14258,
+    "token_matches": "2/2 in that component; 9/9 across the smoke"
+  },
+  "stopped_full_repeat": {
+    "experiment_id": "review4_cpu_offload_full_v1",
+    "completed_arm_processes_at_stop": 30,
+    "required_arm_processes": 180,
+    "reason": "User-directed scope reduction because approximately 3.25 additional hours were required. Timing repetitions are abandoned; completed processes are memory diagnostics only.",
+    "max_peak_mib_at_stop": 14280,
+    "over_warning_processes_at_stop": 0
+  },
+  "dense_reference_retained": true,
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false
+}

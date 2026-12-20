@@ -1,0 +1,14 @@
+{
+  "version": "hybrid_eviction_c1_v1",
+  "seed": 42,
+  "split": "validation",
+  "context_policy": "native_eviction_C1",
+  "formal": false,
+  "generation": "greedy",
+  "enable_thinking": false,
+  "max_new_tokens": 128,
+  "test_tuning_allowed": false,
+  "config_hash": "f8c5cb7edfff9534e51b2ae8aeadf5fdfe6509fa13a9389708b0c83af5a26ddd",
+  "status": "draft_cold_cohort",
+  "physical_memory_saving_claim_allowed": false
+}

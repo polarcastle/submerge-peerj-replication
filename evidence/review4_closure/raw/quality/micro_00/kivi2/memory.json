@@ -1,0 +1,5 @@
+{
+  "gpu_memory_used_mib_max": 8922,
+  "scope": "whole-card nvidia-smi samples every 0.5s",
+  "after_cleanup_mib": 350
+}

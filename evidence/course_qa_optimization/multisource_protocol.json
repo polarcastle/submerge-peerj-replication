@@ -1,0 +1,67 @@
+{
+  "status": "frozen_before_multisource_features_and_generation",
+  "date": "2026-12-19",
+  "objective": "Address the two-source and post-hoc-selection limitations with an exhaustive, pre-specified 12-source synthetic shared-document follow-up; do not claim natural-course effectiveness.",
+  "code_root": "dist/SubMerge_PeerJ_replication",
+  "driver": "scripts/rev7_course_qa_multisource.py",
+  "model": "Qwen3.5-4B BF16 text",
+  "run_root": "results_rev7/course_qa_v1/optimization_v3/multisource",
+  "design": {
+    "split": "validation",
+    "source_documents": 12,
+    "questions_per_document": 4,
+    "questions": 48,
+    "source_topics_fixed_before_model_io": ["cache_hierarchy", "attention_mechanisms", "floating_point_rounding", "index_structures", "data_normalization", "thread_scheduling", "gradient_clipping", "vector_quantization", "version_control", "experiment_preregistration", "tokenization", "checkpoint_recovery"],
+    "context_policy": "shared_document",
+    "length_target": 2048,
+    "primary_pairs": "all 24 C1_same_document prefix/prefix pairs at 2048; each question occurs in exactly one pair; no within-eligible-set exclusions",
+    "group4_sensitivity": "all 12 same-document group-4 cohorts at 2048; the same 48 requests, analyzed separately and never pooled with the pair design",
+    "candidate_and_exclusion_manifest": "multisource/selection_manifest.json, frozen after tokenized data construction and before feature extraction or model generation",
+    "data_status": "new deterministic synthetic documents, no human review, no real course traffic, no formal or natural-population validity claim"
+  },
+  "fixed_policy": {
+    "source": "results_rev7/e11_criterion/frozen_thresholds.json",
+    "sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+    "tau_s": 0.9963068693048425,
+    "tau_rho": 0.23661886074396277,
+    "rK": 96,
+    "rV": 128,
+    "eta": 0.15,
+    "threshold_or_rank_tuning_on_new_sources": false
+  },
+  "fixed_inference": {
+    "dtype": "BF16",
+    "decoding": "greedy; apply_chat_template; enable_thinking=False; natural EOS",
+    "max_new_tokens": 128,
+    "decode_micro_batch": 1,
+    "cuda_allocator_env": {"PYTORCH_NO_CUDA_MEMORY_CACHING": "1"},
+    "serial_processes": true,
+    "whole_card_peak_warning_mib": 14336,
+    "whole_card_peak_redline_mib": 16384
+  },
+  "primary_arms": ["fullkv", "svd_only", "submerge", "merge_reference"],
+  "group4_arms": ["fullkv", "svd_only", "submerge"],
+  "primary_endpoints": {
+    "paired_contrast": "SubMerge minus independent SVD on identical prompt token IDs",
+    "logical_saving": "one_minus_sum_submerge_over_sum_independent",
+    "quality_field": "reference-answer QA-F1, reported separately from exact output agreement and human answer correctness",
+    "bootstrap": "source-document cluster bootstrap, 2000 resamples, seed 42",
+    "cluster_count": 12,
+    "logical_saving_pass": "cluster-bootstrap 95% CI lower bound > 0",
+    "quality_noninferiority_pass": "SubMerge-minus-SVD QA-F1 cluster-bootstrap 95% CI lower bound > -0.02",
+    "output_agreement_pass": "minimum per-request token-F1 versus independent SVD >= 0.90",
+    "inference_scope": "within-generator document-cluster resampling only; no natural-course population or formal non-inferiority inference"
+  },
+  "cost_reporting": {
+    "available": "existing per-request prefill, reconstruction and TPOT fields; aggregate feature-extraction timing",
+    "not_available": "complete GPU decomposition for embedding/ANN, eigendecomposition, basis comparison, residual selection, RoPE, memory copies and model loading",
+    "runtime_claim_allowed": false,
+    "physical_memory_saving_claim_allowed": false
+  },
+  "historical_results": {
+    "two_document_D1": "retained as exploratory; its interval is removed from abstract and highlights and cannot support population inference",
+    "single_pair_D2": "retained only as vLLM state/integration validation with complete request, warmup and timing accounting",
+    "external_negative_results": "preserved; this synthetic follow-up is not a replacement external validation"
+  },
+  "analysis_rule": "Run the frozen analysis regardless of saving, quality or cohort-size outcome. Preserve failures and do not replace documents, questions, thresholds, rank or scorer to seek a favorable result."
+}

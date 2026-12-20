@@ -15,13 +15,14 @@ import types
 import torch
 from transformers.cache_utils import CacheLayerMixin, DynamicCache
 
+from ..baselines.kivi import KIVICompressor
 from ..compress.svd_compressor import SVDCompressor
 
 
 # ---------------------------------------------------------------- 层对象 ----
 
 class CompressedKVLayer(CacheLayerMixin):
-    """SVD 压缩层：缓存潜表示，reconstruct 时在线重构 pre-RoPE K/V。"""
+    """压缩层：缓存 SVD 潜表示或 KIVI 量化态，并重构 pre-RoPE K/V。"""
 
     is_sliding = False
 
@@ -118,17 +119,22 @@ class EvictionKVLayer(CacheLayerMixin):
 # ---------------------------------------------------------------- 整体 Cache ----
 
 class SubMergeCache(DynamicCache):
-    """只把 8 个全注意力层替换为压缩/驱逐层；GDN 层保持原生。"""
+    """替换全注意力层为 SVD、KIVI 或驱逐层；其余层保持原生。"""
 
     def __init__(self, text_config, full_attn_layers: list[int], mode: str,
                  rank_table: dict[int, dict[str, int]] | None = None,
                  value_basis: dict[int, torch.Tensor] | None = None,
                  sink: int = 4, window: int = 1024,
                  reestimate_every: int = 0,
-                 quant_bits: int | None = None):  # T13：None/4/8，量化缓存潜表示
+                 quant_bits: int | None = None,
+                 kivi_bits: int = 2, kivi_group_size: int = 32,
+                 kivi_residual_length: int = 32):
         super().__init__(config=text_config)
         self.mode = mode
         self.quant_bits = quant_bits
+        self.kivi_bits = kivi_bits if mode == "kivi" else None
+        self.kivi_group_size = kivi_group_size if mode == "kivi" else None
+        self.kivi_residual_length = kivi_residual_length if mode == "kivi" else None
         self.full_attn_layers = list(full_attn_layers)
         for i in self.full_attn_layers:
             if mode == "svd":
@@ -142,6 +148,12 @@ class SubMergeCache(DynamicCache):
                     reestimate_every=reestimate_every,
                     quant_bits=quant_bits,
                 )
+                self.layers[i] = CompressedKVLayer(comp)
+            elif mode == "kivi":
+                comp = KIVICompressor(
+                    layer_idx=i, num_kv_heads=text_config.num_key_value_heads,
+                    head_dim=text_config.head_dim, bits=kivi_bits,
+                    group_size=kivi_group_size, residual_length=kivi_residual_length)
                 self.layers[i] = CompressedKVLayer(comp)
             elif mode == "streaming":
                 self.layers[i] = EvictionKVLayer(sink=sink, window=window)

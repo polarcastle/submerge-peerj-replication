@@ -1,0 +1,48 @@
+{
+  "status": "course_qa_quality_protocol_frozen",
+  "model": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+  "dataset": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v6/review4_closure_v1/prepared/micro_05/dataset",
+  "dataset_protocol_sha256": "1d3bc3fbd7fe66b064193b29c1b696743b85777eca0ce251f40b4ed0a22f1e9f",
+  "split": "validation",
+  "arm": "kivi4",
+  "selection": "pairs",
+  "selection_cohort_ids": [
+    "validation_l2048_multisource_11_checkpoint_recovery_0000_c1_hybrid"
+  ],
+  "expected_request_ids": [
+    "cq_multisource_11_checkpoint_recovery_q_0_l2048_prefix_hybrid_eviction",
+    "cq_multisource_11_checkpoint_recovery_q_1_l2048_prefix_hybrid_eviction"
+  ],
+  "expected_observation_keys": [
+    [
+      "validation_l2048_multisource_11_checkpoint_recovery_0000_c1_hybrid",
+      "cq_multisource_11_checkpoint_recovery_q_0_l2048_prefix_hybrid_eviction"
+    ],
+    [
+      "validation_l2048_multisource_11_checkpoint_recovery_0000_c1_hybrid",
+      "cq_multisource_11_checkpoint_recovery_q_1_l2048_prefix_hybrid_eviction"
+    ]
+  ],
+  "workload_sha256": "b4e9ede3a487d2e16cc7e9af1042c35d43f8d71960b6c991125fca517200ee8f",
+  "rK": 96,
+  "rV": 128,
+  "eta": 0.15,
+  "kivi_group_size": 32,
+  "kivi_residual_length": 32,
+  "max_new_tokens": 128,
+  "decode_micro_batch": 1,
+  "ignore_eos": true,
+  "decoding": "greedy; apply_chat_template; enable_thinking=False; ignore EOS",
+  "output_agreement_threshold": 0.9,
+  "formal": false,
+  "test_tuning_allowed": false,
+  "labels_used_by_policy": false,
+  "reference_label_generation_arm": false,
+  "logical_bytes_scope": "actual prefill KV immediately after admission; generated tokens are reported separately",
+  "physical_memory_saving_claim_allowed": false,
+  "plan_sha256": null,
+  "runner_sha256": "bbf45b717c14749c6c29b8942fc0514484f0e44fd75e28e12240557aa7c80667",
+  "cuda_allocator_env": {
+    "PYTORCH_NO_CUDA_MEMORY_CACHING": "1"
+  }
+}

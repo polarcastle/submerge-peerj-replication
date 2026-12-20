@@ -76,9 +76,14 @@ def test_parse_request_batch_slices_tokens_and_tracks_full_prefill():
         query_start_loc=torch.tensor([0, 3, 5]),
         seq_lens=torch.tensor([3, 2]),
         block_table=torch.tensor([[17, 0], [23, 0]]))
-    rows = parse_request_batch(metadata, 5)
+    rows = parse_request_batch(metadata, 5, request_ids=["first", "second"])
     assert [(row.start, row.end, row.block_id, row.is_prefill) for row in rows] == [
         (0, 3, 17, True), (3, 5, 23, True)]
+    assert [row.request_key for row in rows] == ["first", "second"]
+    with pytest.raises(ValueError, match="uniquely match"):
+        parse_request_batch(metadata, 5, request_ids=["first", "first"])
+    with pytest.raises(ValueError, match="uniquely match"):
+        parse_request_batch(metadata, 5, request_ids=["first"])
     metadata.query_start_loc = torch.tensor([0, 1, 2])
     metadata.seq_lens = torch.tensor([4, 6])
     rows = parse_request_batch(metadata, 2)
@@ -117,3 +122,32 @@ def test_block_tracker_marks_unregistered_prompt_as_independent_only():
     assert identity.content_hash is None
     assert identity.compatibility_key is None
     assert tracker.manifest()[0]["active"] is True
+
+
+def test_cached_prefix_and_prefix_only_policy_require_explicit_hybrid_mode():
+    metadata = SimpleNamespace(query_start_loc=[0, 2], seq_lens=[8], block_table=[[7]])
+    with pytest.raises(NotImplementedError, match="cached prefixes"):
+        parse_request_batch(metadata, 2)
+    row = parse_request_batch(metadata, 2, allow_cached_prefix=True)[0]
+    assert row.cached_prefix is True
+    assert row.sequence_tokens - row.query_tokens == 6
+
+    prefix = _registration("prefix", [2])
+    prefix = RequestRegistration(prefix.envelope, "prefix-cohort", "prefix",
+                                 merge_policy="prefix_only")
+    master = _registration("master", [1])
+    registry = PromptRegistry([prefix, master])
+    decision = registry.evaluate_pair([2], [1])
+    assert decision["allow_merge"] is False
+    assert decision["reason"] == "prefix_only_path"
+    assert decision["fallback"] == "native_prefix"
+
+
+def test_prefix_shared_blocks_get_distinct_logical_state_ids_only_in_hybrid_mode():
+    metadata = SimpleNamespace(query_start_loc=[0, 2, 4], seq_lens=[2, 2],
+                               block_table=[[7, 11], [7, 12]])
+    with pytest.raises(ValueError, match="shared by concurrent"):
+        parse_request_batch(metadata, 4)
+    rows = parse_request_batch(metadata, 4, allow_cached_prefix=True)
+    assert [row.block_id for row in rows] == [11, 12]
+    assert [row.block_ids for row in rows] == [(7, 11), (7, 12)]

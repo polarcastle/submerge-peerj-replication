@@ -1,0 +1,53 @@
+{
+  "status": "frozen_before_auxiliary_features_and_generation",
+  "supersedes": "protocol.json initial auxiliary directory stopped on a driver KeyError before feature extraction or generation",
+  "date": "2026-12-19",
+  "review": "dist/SubMerge_PeerJ_SCI_review.md (third round)",
+  "objective": "Measure review-prompted C2/C3, C6/C8 controls and matched KIVI-2/KIVI-4 baselines without changing the existing D4/D5 records or expanding the claim beyond the synthetic generator.",
+  "code_root": "dist/SubMerge_PeerJ_replication",
+  "dataset": "results_rev7/course_qa_v1/optimization_v3/multisource/dataset",
+  "run_root": "results_rev7/course_qa_v1/optimization_v4/auxiliary_v2",
+  "selection": {
+    "driver": "scripts/rev7_course_qa_auxiliary.py freeze",
+    "manifest": "auxiliary/selection.json",
+    "C2_same_document_lead": "all 24 validation pairs at target 2048",
+    "C3_same_document_shift": "all 24 validation pairs at target 2048",
+    "C6_cross_tenant": "all 24 validation pairs at target 2048, SubMerge policy/fallback control",
+    "C8_unrelated_document": "all 6 validation pairs at target 2048, SubMerge fallback control",
+    "matched_kivi": "KIVI-2 and KIVI-4 on all existing 24 D4 pairs and all 12 D5 group-4 cohorts; identical requests and generation protocol",
+    "no_within_type_exclusions": true,
+    "review_prompted_not_independent_confirmation": true
+  },
+  "fixed_policy": {
+    "frozen_thresholds_sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+    "tau_s": 0.9963068693048425,
+    "tau_rho": 0.23661886074396277,
+    "rK": 96,
+    "rV": 128,
+    "eta": 0.15,
+    "kivi_group_size": 32,
+    "kivi_residual_length": 32,
+    "threshold_rank_or_scorer_changes": false
+  },
+  "fixed_inference": {
+    "model": "Qwen3.5-4B BF16 text",
+    "decoding": "greedy; apply_chat_template; enable_thinking=False; natural EOS",
+    "max_new_tokens": 128,
+    "decode_micro_batch": 1,
+    "cuda_allocator_env": {"PYTORCH_NO_CUDA_MEMORY_CACHING": "1"},
+    "serial_processes": true,
+    "whole_card_peak_warning_mib": 14336,
+    "whole_card_peak_redline_mib": 16384
+  },
+  "analysis": {
+    "C2_C3": "FullKV, independent SVD and frozen-plan SubMerge; report logical bytes, source-cluster percentile bootstrap, QA-F1 and exact outputs separately",
+    "D4_D5": "retain original comparison.json; write new comparison_with_kivi.json after adding matched KIVI-2/KIVI-4",
+    "controls": "all actual C6 non-master members must policy-reject and avoid merge; every C8 record must avoid merge; failures remain visible",
+    "interval_term": "95% percentile bootstrap interval within the deterministic generator, not a population confidence interval",
+    "quality_scope": "fixed synthetic reference-answer scorer and token identity, not human answer correctness or formal non-inferiority",
+    "runtime_scope": "single-run state-level prototype diagnostics only"
+  },
+  "preservation": "Do not overwrite D4/D5 outputs, prior comparisons, source records, failed runs or review responses. Do not remove external negative results or the existing stronger KIVI control.",
+  "natural_course_external_validity_claim_allowed": false,
+  "physical_memory_or_production_performance_claim_allowed": false
+}

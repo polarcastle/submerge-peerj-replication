@@ -1,0 +1,28 @@
+{
+  "status": "frozen_before_microbatch_serving",
+  "date": "2026-12-20",
+  "parent_protocol": "protocol_native_eviction_v4.json",
+  "reason": "The full_serial1 SubMerge-only peak was 14344 MiB, 8 MiB above the warning threshold. Reduce cohort/process scope to six disjoint two-document micro-batches without changing samples, thresholds, ranks, scorer or generation length.",
+  "micro_batches": "Six consecutive disjoint pairs from the sorted frozen 12-document list; each contains one prefix warm/hit pair and one fuzzy C1 pair. No outcome-based exclusions.",
+  "fixed_inference": {
+    "rank_K": 96,
+    "rank_V": 128,
+    "eta": 0.15,
+    "frozen_thresholds_sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+    "max_tokens": 128,
+    "ignore_eos": true,
+    "decoding": "greedy; apply_chat_template; enable_thinking=False",
+    "max_model_len": 4096,
+    "enable_chunked_prefill": false,
+    "client_concurrency": 2,
+    "server_max_num_seqs": 1,
+    "gpu_memory_utilization": 0.85,
+    "whole_card_peak_warning_mib": 14336,
+    "whole_card_peak_redline_mib": 16384
+  },
+  "aggregation": "Sum logical ledgers over all six micro-batches; compute request latency percentiles and throughput from all raw records, not from averages of per-batch summaries. Report the maximum whole-card peak.",
+  "state_lifecycle": "Retain a completed planned fuzzy master until its member finishes, then retire both. Actual native-prefix reset before every fuzzy request; dense references remain and physical-memory savings are not claimed.",
+  "vector_index": "The unified BGE/FAISS index uses the identical 12-document prompt identities from full_serial1. Packager verifies actual prompt SHA-256 equality with all micro-batches. Candidate retrieval remains coarse and subject to frozen RC-PSM certification.",
+  "formal_or_natural_course_claim_allowed": false,
+  "physical_memory_or_production_performance_claim_allowed": false
+}

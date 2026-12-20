@@ -1,0 +1,122 @@
+sending incremental file list
+results_rev7/course_qa_v1/
+results_rev7/course_qa_v1/optimization_v4/
+results_rev7/course_qa_v1/optimization_v4/protocol.json
+
+sent 3,333 bytes  received 48 bytes  2,254.00 bytes/sec
+total size is 3,099  speedup is 0.92
+{
+  "status": "review_prompted_auxiliary_selection_frozen_before_auxiliary_model_io",
+  "role": "review-prompted auxiliary analysis within the existing generator; not independent confirmation",
+  "dataset_protocol_sha256": "766ac89f24bf93b605b9b5b4072b6d067fe698852b8a0c07ee3195d929147fd4",
+  "base_selection_sha256": "86b102a2313a0773bd8cd23e239f36b9f28026215e9a7bea653f5753844daf6f",
+  "candidate_counts": {
+    "C2_same_document_lead": 96,
+    "C3_same_document_shift": 96,
+    "C6_cross_tenant": 96,
+    "C8_unrelated_document": 24
+  },
+  "included_counts": {
+    "C2_same_document_lead": 24,
+    "C3_same_document_shift": 24,
+    "C6_cross_tenant": 24,
+    "C8_unrelated_document": 6
+  },
+  "controls_pair_ids": [
+    "validation_l2048_multisource_00_cache_hierarchy_0000_c6",
+    "validation_l2048_multisource_00_cache_hierarchy_0001_c6",
+    "validation_l2048_multisource_01_attention_mechanisms_0000_c6",
+    "validation_l2048_multisource_01_attention_mechanisms_0001_c6",
+    "validation_l2048_multisource_02_floating_point_rounding_0000_c6",
+    "validation_l2048_multisource_02_floating_point_rounding_0001_c6",
+    "validation_l2048_multisource_03_index_structures_0000_c6",
+    "validation_l2048_multisource_03_index_structures_0001_c6",
+    "validation_l2048_multisource_04_data_normalization_0000_c6",
+    "validation_l2048_multisource_04_data_normalization_0001_c6",
+    "validation_l2048_multisource_05_thread_scheduling_0000_c6",
+    "validation_l2048_multisource_05_thread_scheduling_0001_c6",
+    "validation_l2048_multisource_06_gradient_clipping_0000_c6",
+    "validation_l2048_multisource_06_gradient_clipping_0001_c6",
+    "validation_l2048_multisource_07_vector_quantization_0000_c6",
+    "validation_l2048_multisource_07_vector_quantization_0001_c6",
+    "validation_l2048_multisource_08_version_control_0000_c6",
+    "validation_l2048_multisource_08_version_control_0001_c6",
+    "validation_l2048_multisource_09_experiment_preregistration_0000_c6",
+    "validation_l2048_multisource_09_experiment_preregistration_0001_c6",
+    "validation_l2048_multisource_10_tokenization_0000_c6",
+    "validation_l2048_multisource_10_tokenization_0001_c6",
+    "validation_l2048_multisource_11_checkpoint_recovery_0000_c6",
+    "validation_l2048_multisource_11_checkpoint_recovery_0001_c6",
+    "validation_l2048_cross_0000",
+    "validation_l2048_cross_0001",
+    "validation_l2048_cross_0002",
+    "validation_l2048_cross_0003",
+    "validation_l2048_cross_0004",
+    "validation_l2048_cross_0005"
+  ],
+  "D4_pair_ids": [
+    "validation_l2048_multisource_00_cache_hierarchy_0000_c1",
+    "validation_l2048_multisource_00_cache_hierarchy_0001_c1",
+    "validation_l2048_multisource_01_attention_mechanisms_0000_c1",
+    "validation_l2048_multisource_01_attention_mechanisms_0001_c1",
+    "validation_l2048_multisource_02_floating_point_rounding_0000_c1",
+    "validation_l2048_multisource_02_floating_point_rounding_0001_c1",
+    "validation_l2048_multisource_03_index_structures_0000_c1",
+    "validation_l2048_multisource_03_index_structures_0001_c1",
+    "validation_l2048_multisource_04_data_normalization_0000_c1",
+    "validation_l2048_multisource_04_data_normalization_0001_c1",
+    "validation_l2048_multisource_05_thread_scheduling_0000_c1",
+    "validation_l2048_multisource_05_thread_scheduling_0001_c1",
+    "validation_l2048_multisource_06_gradient_clipping_0000_c1",
+    "validation_l2048_multisource_06_gradient_clipping_0001_c1",
+    "validation_l2048_multisource_07_vector_quantization_0000_c1",
+    "validation_l2048_multisource_07_vector_quantization_0001_c1",
+    "validation_l2048_multisource_08_version_control_0000_c1",
+    "validation_l2048_multisource_08_version_control_0001_c1",
+    "validation_l2048_multisource_09_experiment_preregistration_0000_c1",
+    "validation_l2048_multisource_09_experiment_preregistration_0001_c1",
+    "validation_l2048_multisource_10_tokenization_0000_c1",
+    "validation_l2048_multisource_10_tokenization_0001_c1",
+    "validation_l2048_multisource_11_checkpoint_recovery_0000_c1",
+    "validation_l2048_multisource_11_checkpoint_recovery_0001_c1"
+  ],
+  "D5_group4_ids": [
+    "course_validation_l2048_m4_multisource_00_cache_hierarchy_0000",
+    "course_validation_l2048_m4_multisource_01_attention_mechanisms_0000",
+    "course_validation_l2048_m4_multisource_02_floating_point_rounding_0000",
+    "course_validation_l2048_m4_multisource_03_index_structures_0000",
+    "course_validation_l2048_m4_multisource_04_data_normalization_0000",
+    "course_validation_l2048_m4_multisource_05_thread_scheduling_0000",
+    "course_validation_l2048_m4_multisource_06_gradient_clipping_0000",
+    "course_validation_l2048_m4_multisource_07_vector_quantization_0000",
+    "course_validation_l2048_m4_multisource_08_version_control_0000",
+    "course_validation_l2048_m4_multisource_09_experiment_preregistration_0000",
+    "course_validation_l2048_m4_multisource_10_tokenization_0000",
+    "course_validation_l2048_m4_multisource_11_checkpoint_recovery_0000"
+  ],
+  "kivi": {
+    "bits": [
+      2,
+      4
+    ],
+    "group_size": 32,
+    "residual_length": 32,
+    "same_prompts_lengths_and_decoding_as_D4_D5": true
+  },
+  "fixed_inference": {
+    "dtype": "BF16",
+    "max_new_tokens": 128,
+    "decoding": "greedy; apply_chat_template; enable_thinking=False; natural EOS"
+  },
+  "frozen_thresholds_sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+  "rK": 96,
+  "rV": 128,
+  "eta": 0.15,
+  "n_boot": 2000,
+  "seed": 42,
+  "test_tuning_allowed": false,
+  "natural_course_or_independent_source_claim_allowed": false
+}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+KeyError: 'C2_same_document_lead'

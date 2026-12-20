@@ -1,0 +1,20 @@
+{
+  "status": "course_qa_dataset_audit_pass",
+  "formal": false,
+  "formal_claim_allowed": false,
+  "config_hash": "baf2d4457c8b1f9504f10c1ea3bc1b5d2ff1b024d38360ef3ba2baa4c5bb638a",
+  "protocol_sha256": "766ac89f24bf93b605b9b5b4072b6d067fe698852b8a0c07ee3195d929147fd4",
+  "n_courses": 12,
+  "n_documents": 12,
+  "n_questions": 48,
+  "n_requests": 480,
+  "n_pairs": 408,
+  "n_cohorts": 348,
+  "n_primary_requests": 48,
+  "primary_by_split": {
+    "validation": 48
+  },
+  "n_evidence_checks": 1920,
+  "tokenizer_model": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+  "test_tuning_allowed": false
+}

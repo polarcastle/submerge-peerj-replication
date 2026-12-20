@@ -1,0 +1,25 @@
+{
+  "status": "curated_package_verification_pass",
+  "root": "/home/lxy/llm_svd/dist/SubMerge_PeerJ_replication",
+  "checks": [
+    {
+      "name": "required_files",
+      "status": "PASS",
+      "detail": "74 required files present"
+    },
+    {
+      "name": "manifest_sha256",
+      "status": "PASS",
+      "detail": "2476 manifest entries match SHA-256"
+    },
+    {
+      "name": "structured_records",
+      "status": "PASS",
+      "detail": "parsed 1552 JSON and 554 JSONL files (642368 rows)"
+    }
+  ],
+  "n_pass": 3,
+  "n_fail": 0,
+  "failed": [],
+  "scope": "curated package integrity only; not the full research-workspace gate, model inference or publication release verification"
+}

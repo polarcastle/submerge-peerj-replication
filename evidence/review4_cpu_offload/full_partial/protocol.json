@@ -1,0 +1,57 @@
+{
+  "status": "frozen_before_sliced_runtime_repeat",
+  "date": "2026-12-20",
+  "experiment_id": "review4_cpu_offload_full_v1",
+  "purpose": "Repeat the complete sliced runtime protocol with explicit vLLM model-weight CPU offloading after the original GPU-only schedules exceeded the warning line.",
+  "source_protocol": "evidence/review4_closure/sliced_protocol.json",
+  "prerequisite_smoke": {
+    "experiment_id": "review4_cpu_offload_smoke_v1",
+    "protocol_sha256": "79a95249531378d1954245a0e8f6e51c118359a93fbe61a13789829c3e492366",
+    "audit_sha256": "b6bf64932f6af8b0e47a23a9bb598cea454bd676e179ed1ea17202d5eec47b61",
+    "status": "review4_cpu_offload_smoke_pass",
+    "arm_processes": 6,
+    "measurement_outputs": 9,
+    "original_path_token_matches": 9,
+    "max_peak_mib": 14258,
+    "actual_offloaded_parameters_gib_per_process": 2.04
+  },
+  "component_protocol": {
+    "split": "Reuse all twelve previously prepared single-document components without changing any request, document, threshold, rank, scorer or output length.",
+    "native_resets_and_prefix_first_semantics_changed": false,
+    "state_scope": "Only the current single-document fuzzy cohort contributes compressed fuzzy state in a fuzzy-component process.",
+    "samples_thresholds_ranks_scorer_output_length_changed": false
+  },
+  "repeat_protocol": {
+    "rounds": 5,
+    "components_per_round": 12,
+    "arms": ["prefix_only", "submerge_only", "hybrid"],
+    "order": "For each component of round r and original micro-batch m, rotate the three arms by (r+m) mod 3; prefix then fuzzy component.",
+    "arm_processes": 180,
+    "measured_requests_per_arm_per_round": 18,
+    "measured_outputs_expected": 270,
+    "aggregation": "Sum the 12 component measurement wall times per arm and round. Startup and warmup are excluded. Compute request-level TTFT/TPOT from all raw request records.",
+    "statistics": "Mean, sample standard deviation, median, range and descriptive t-based 95% intervals over five rounds; per-request median/p95/p99; per-run whole-card peaks. No SLO or stable-capacity claim.",
+    "smoke_results_included": false
+  },
+  "unchanged_fixed_inference": {
+    "model": "models_local/qwen35-4b-bf16-text",
+    "rank_K": 96,
+    "rank_V": 128,
+    "eta": 0.15,
+    "max_tokens": 128,
+    "ignore_eos": true,
+    "max_model_len": 4096,
+    "enable_chunked_prefill": false,
+    "server_max_num_seqs": 1,
+    "gpu_memory_utilization": 0.85,
+    "whole_card_peak_warning_mib": 14336,
+    "cpu_offload_gb": 2.0,
+    "cpu_offload_backend": "auto"
+  },
+  "offload_scope": "vLLM model weights only; SubMerge latent tensors and retained dense references remain on their original devices.",
+  "comparison_rule": "Apply the same 2 GiB weight-offload setting to prefix-only, SubMerge-only and hybrid. Report this configuration separately from all GPU-only runtime measurements.",
+  "original_logical_savings_not_recomputed_from_repeats": true,
+  "dense_reference_retained": true,
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false
+}

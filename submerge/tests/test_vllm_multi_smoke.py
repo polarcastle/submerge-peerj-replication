@@ -258,3 +258,15 @@ def test_multi_audit_allows_two_separate_prefill_calls_without_duplicate_steps()
     records[0]["layer"]["native_batch_calls"] = 6
     with pytest.raises(ValueError, match="native batch count"):
         audit_multi_records(records, registry, 4)
+
+
+def test_multi_audit_retired_snapshots_are_explicit_and_still_bounded():
+    registry = _registry()
+    records = _records(registry)
+    records[0]["layer"]["prefill_count"] = 1
+    with pytest.raises(ValueError, match="prefill count"):
+        audit_multi_records(records, registry, 2, validate_native=False)
+    result = audit_multi_records(records, registry, 2, validate_native=False,
+                                 allow_retired_snapshots=True)
+    assert result["allow_retired_snapshots"] is True
+    assert result["n_request_states"] == 2

@@ -1,0 +1,52 @@
+{
+  "status": "frozen_before_sliced_runtime_repeat",
+  "date": "2026-12-20",
+  "experiment_id": "review4_sliced_runtime_v1",
+  "pre_run_correction": "An initial unused arithmetic draft listed 360 processes; before any sliced inference, it was corrected to 180 = 5 rounds * 12 components * 3 arms. The draft is retained separately.",
+  "trigger": {
+    "source_run": "results_rev7/course_qa_v1/optimization_v6/review4_closure_v1",
+    "completed_arm_processes": 65,
+    "failed_arm": "round_03/micro_03/submerge_only",
+    "whole_card_peak_mib": 14354,
+    "warning_threshold_mib": 14336,
+    "reason": "A completed request arm exceeded the warning line by 18 MiB. Reduce process/cohort scope without changing requests, thresholds, ranks or output length. The partial original run is not a final five-round result."
+  },
+  "source_evidence_index_sha256": "e6fb367ff04c4c0062284ab3055a0540762b24bf61444fc239cacfe74f852bc3",
+  "component_protocol": {
+    "split": "Each original two-document micro-batch becomes a prefix component and a fuzzy component, with no document added or removed.",
+    "prefix_component": "One original prefix warmup and one measured prefix request, using client concurrency 1 for the single measurement. Prefix-only/hybrid use instrumented native-prefix audit and actual caching; SubMerge-only keeps native prefix disabled and uses its compressed prefix path.",
+    "fuzzy_component": "The two original fuzzy measurement requests plus the original prefix warmup only when required by prefix-first initialization. The warmup is excluded from measurement. Prefix-only uses the no-cache native audit; SubMerge-only uses zero warmup; hybrid keeps prefix-first enabled, with actual fuzzy resets and zero fuzzy prefix hits.",
+    "state_scope": "Only the current single-document fuzzy cohort contributes compressed fuzzy state in a fuzzy-component process. Original full-hybrid integration evidence remains a separate required control.",
+    "native_resets": "Two acknowledged fuzzy resets per fuzzy component; zero in the prefix component. No unexpected prefix hit is accepted.",
+    "samples_thresholds_ranks_scorer_output_length_changed": false
+  },
+  "repeat_protocol": {
+    "rounds": 5,
+    "components_per_round": 12,
+    "arms": ["prefix_only", "submerge_only", "hybrid"],
+    "order": "For each component of round r and original micro-batch m, rotate the three arms by (r+m) mod 3; prefix then fuzzy component.",
+    "arm_processes": 180,
+    "measured_requests_per_arm_per_round": 18,
+    "aggregation": "Sum the 12 component measurement wall times per arm and round. Startup and warmup are excluded. Compute request-level TTFT/TPOT from all raw request records.",
+    "statistics": "Mean, sample standard deviation, median, range and descriptive t-based 95% intervals over five rounds; per-request median/p95/p99; per-run whole-card peaks. No SLO or stable-capacity claim.",
+    "smoke_pilot": "A separately named one-round/one-micro-batch run is a smoke pilot and cannot enter final aggregates."
+  },
+  "unchanged_fixed_inference": {
+    "model": "models_local/qwen35-4b-bf16-text",
+    "rank_K": 96,
+    "rank_V": 128,
+    "eta": 0.15,
+    "max_tokens": 128,
+    "ignore_eos": true,
+    "max_model_len": 4096,
+    "enable_chunked_prefill": false,
+    "server_max_num_seqs": 1,
+    "gpu_memory_utilization": 0.85,
+    "whole_card_peak_warning_mib": 14336
+  },
+  "original_quality_and_logical_results_unchanged": true,
+  "original_logical_savings_not_recomputed_from_repeats": true,
+  "dense_reference_retained": true,
+  "physical_memory_saving_claim_allowed": false,
+  "production_performance_claim_allowed": false
+}

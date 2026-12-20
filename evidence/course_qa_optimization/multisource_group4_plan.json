@@ -1,0 +1,33 @@
+{
+  "status": "course_qa_replay_plan_frozen",
+  "split": "validation",
+  "selection": "cohorts",
+  "dataset_config_hash": "baf2d4457c8b1f9504f10c1ea3bc1b5d2ff1b024d38360ef3ba2baa4c5bb638a",
+  "feature_config_hash": "8f0a76ee06a86c9b4cfd2c53ae0a0745c9bc27b9fa26e4ce9fa0da407badf812",
+  "frozen_thresholds_sha256": "5398a6940a77594e189ce1c0131505dfd06a7ce2fa59bbe3ddf4b405472b5e49",
+  "calibration_pair_ids_sha256": "0e2a549c2e3dff0e198bf9a834b029cdaf69df7ac22edd0d55d3fb7f7fe43521",
+  "rc_psm": {
+    "tau_s": 0.9963068693048425,
+    "tau_rho": 0.23661886074396277
+  },
+  "rank": 96,
+  "cohort_ids": [
+    "course_validation_l2048_m4_multisource_00_cache_hierarchy_0000",
+    "course_validation_l2048_m4_multisource_01_attention_mechanisms_0000",
+    "course_validation_l2048_m4_multisource_02_floating_point_rounding_0000",
+    "course_validation_l2048_m4_multisource_03_index_structures_0000",
+    "course_validation_l2048_m4_multisource_04_data_normalization_0000",
+    "course_validation_l2048_m4_multisource_05_thread_scheduling_0000",
+    "course_validation_l2048_m4_multisource_06_gradient_clipping_0000",
+    "course_validation_l2048_m4_multisource_07_vector_quantization_0000",
+    "course_validation_l2048_m4_multisource_08_version_control_0000",
+    "course_validation_l2048_m4_multisource_09_experiment_preregistration_0000",
+    "course_validation_l2048_m4_multisource_10_tokenization_0000",
+    "course_validation_l2048_m4_multisource_11_checkpoint_recovery_0000"
+  ],
+  "n_cohorts": 12,
+  "plans_sha256": "7336b78294acc1a3e7b6568d3f539c1e68a0c3bea376f2ff22d528b128a7639f",
+  "labels_used": false,
+  "test_tuning_allowed": false,
+  "smoke_selection": true
+}

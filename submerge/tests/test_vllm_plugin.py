@@ -17,4 +17,4 @@ def test_vllm_plugin_entry_point_is_declared():
     manifest = tomllib.loads((root / "pyproject.toml").read_text())
     assert manifest["project"]["entry-points"]["vllm.general_plugins"]["submerge"] == \
         "submerge.eval.vllm_plugin:register"
-    assert manifest["tool"]["setuptools"]["packages"]["find"]["include"] == ["submerge*"]
+    assert manifest["tool"]["setuptools"]["packages"]["find"]["include"] == ["submerge*", "scripts*"]

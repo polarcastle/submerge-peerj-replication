@@ -1,0 +1,1734 @@
+{
+  "source": "evidence/threshold_transfer/samples_20docs.jsonl",
+  "n_documents": 20,
+  "n_pairs": 900,
+  "input_tokens": 512,
+  "calibration_separation": "tau=0.997 was inherited from earlier synthetic-workload calibration; the 20-document set is a replay evaluation set",
+  "window_selection": "the observed 0.70-0.90 full-recall/zero-cross window is descriptive and post hoc for this set",
+  "thresholds": {
+    "0.900": {
+      "overall": {
+        "n_pairs": 900,
+        "TP": 60,
+        "FN": 0,
+        "FP": 0,
+        "TN": 840,
+        "recall": 1.0,
+        "recall_wilson95": [
+          0.93982814785791,
+          0.9999999999999998
+        ],
+        "precision": 1.0,
+        "precision_wilson95": [
+          0.93982814785791,
+          0.9999999999999998
+        ],
+        "false_merge_rate": 0.0,
+        "false_merge_rate_wilson95": [
+          0.0,
+          0.004552346629262249
+        ]
+      },
+      "by_task": {
+        "gov_report": {
+          "n_pairs": 342,
+          "TP": 36,
+          "FN": 0,
+          "FP": 0,
+          "TN": 306,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.9035813714055363,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.9035813714055363,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            8.673617379884035e-19,
+            0.012398143345036292
+          ]
+        },
+        "qasper": {
+          "n_pairs": 558,
+          "TP": 24,
+          "FN": 0,
+          "FP": 0,
+          "TN": 534,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.8620237953250198,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.8620237953250198,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0071423627868278435
+          ]
+        }
+      },
+      "by_candidate_variant": {
+        "lead": {
+          "n_pairs": 319,
+          "TP": 40,
+          "FN": 0,
+          "FP": 0,
+          "TN": 279,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.9123783988027135,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.9123783988027135,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.013581668107324387
+          ]
+        },
+        "prefix": {
+          "n_pairs": 281,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 281,
+          "recall": null,
+          "recall_wilson95": null,
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.01348630510670253
+          ]
+        },
+        "prefix2": {
+          "n_pairs": 300,
+          "TP": 20,
+          "FN": 0,
+          "FP": 0,
+          "TN": 280,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.8388748419471806,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.8388748419471806,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ]
+        }
+      },
+      "by_document": {
+        "gov0": {
+          "n_pairs": 3,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": null,
+          "false_merge_rate_wilson95": null
+        },
+        "gov1": {
+          "n_pairs": 12,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 9,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.2991450484195441
+          ]
+        },
+        "gov10": {
+          "n_pairs": 21,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 18,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.17587922364665765
+          ]
+        },
+        "gov11": {
+          "n_pairs": 30,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 27,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.12455502974186705
+          ]
+        },
+        "gov2": {
+          "n_pairs": 21,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 18,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.17587922364665765
+          ]
+        },
+        "gov3": {
+          "n_pairs": 30,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 27,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.12455502974186705
+          ]
+        },
+        "gov4": {
+          "n_pairs": 39,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 36,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        },
+        "gov5": {
+          "n_pairs": 48,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 45,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.07865159873288836
+          ]
+        },
+        "gov6": {
+          "n_pairs": 57,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 54,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0664135880908964
+          ]
+        },
+        "gov7": {
+          "n_pairs": 66,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 63,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            3.469446951953614e-18,
+            0.05747119958885172
+          ]
+        },
+        "gov8": {
+          "n_pairs": 3,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": null,
+          "false_merge_rate_wilson95": null
+        },
+        "gov9": {
+          "n_pairs": 12,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 9,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.2991450484195441
+          ]
+        },
+        "qas0": {
+          "n_pairs": 75,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 72,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.05065117259645781
+          ]
+        },
+        "qas1": {
+          "n_pairs": 84,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 81,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.045278085432415204
+          ]
+        },
+        "qas2": {
+          "n_pairs": 93,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 90,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.04093562556432678
+          ]
+        },
+        "qas3": {
+          "n_pairs": 96,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 93,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.03966750261173514
+          ]
+        },
+        "qas4": {
+          "n_pairs": 39,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 36,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        },
+        "qas5": {
+          "n_pairs": 48,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 45,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.07865159873288836
+          ]
+        },
+        "qas6": {
+          "n_pairs": 57,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 54,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0664135880908964
+          ]
+        },
+        "qas7": {
+          "n_pairs": 66,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 63,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            3.469446951953614e-18,
+            0.05747119958885172
+          ]
+        }
+      },
+      "by_input_length": {
+        "512": {
+          "n_pairs": 900,
+          "TP": 60,
+          "FN": 0,
+          "FP": 0,
+          "TN": 840,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.93982814785791,
+            0.9999999999999998
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.004552346629262249
+          ]
+        }
+      }
+    },
+    "0.997": {
+      "overall": {
+        "n_pairs": 900,
+        "TP": 5,
+        "FN": 55,
+        "FP": 0,
+        "TN": 840,
+        "recall": 0.08333333333333333,
+        "recall_wilson95": [
+          0.03612045660173077,
+          0.1806894201833441
+        ],
+        "precision": 1.0,
+        "precision_wilson95": [
+          0.5655175352168251,
+          1.0
+        ],
+        "false_merge_rate": 0.0,
+        "false_merge_rate_wilson95": [
+          0.0,
+          0.004552346629262249
+        ]
+      },
+      "by_task": {
+        "gov_report": {
+          "n_pairs": 342,
+          "TP": 3,
+          "FN": 33,
+          "FP": 0,
+          "TN": 306,
+          "recall": 0.08333333333333333,
+          "recall_wilson95": [
+            0.02874861133599338,
+            0.2182669124927263
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            8.673617379884035e-19,
+            0.012398143345036292
+          ]
+        },
+        "qasper": {
+          "n_pairs": 558,
+          "TP": 2,
+          "FN": 22,
+          "FP": 0,
+          "TN": 534,
+          "recall": 0.08333333333333333,
+          "recall_wilson95": [
+            0.023158815297043306,
+            0.25848802193210685
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.34238022750665303,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0071423627868278435
+          ]
+        }
+      },
+      "by_candidate_variant": {
+        "lead": {
+          "n_pairs": 319,
+          "TP": 0,
+          "FN": 40,
+          "FP": 0,
+          "TN": 279,
+          "recall": 0.0,
+          "recall_wilson95": [
+            0.0,
+            0.08762160119728664
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.013581668107324387
+          ]
+        },
+        "prefix": {
+          "n_pairs": 281,
+          "TP": 0,
+          "FN": 0,
+          "FP": 0,
+          "TN": 281,
+          "recall": null,
+          "recall_wilson95": null,
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.01348630510670253
+          ]
+        },
+        "prefix2": {
+          "n_pairs": 300,
+          "TP": 5,
+          "FN": 15,
+          "FP": 0,
+          "TN": 280,
+          "recall": 0.25,
+          "recall_wilson95": [
+            0.11186170140766569,
+            0.468700877618744
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            8.673617379884035e-19,
+            0.013533818620629409
+          ]
+        }
+      },
+      "by_document": {
+        "gov0": {
+          "n_pairs": 3,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": null,
+          "false_merge_rate_wilson95": null
+        },
+        "gov1": {
+          "n_pairs": 12,
+          "TP": 1,
+          "FN": 2,
+          "FP": 0,
+          "TN": 9,
+          "recall": 0.3333333333333333,
+          "recall_wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.2991450484195441
+          ]
+        },
+        "gov10": {
+          "n_pairs": 21,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 18,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.17587922364665765
+          ]
+        },
+        "gov11": {
+          "n_pairs": 30,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 27,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.12455502974186705
+          ]
+        },
+        "gov2": {
+          "n_pairs": 21,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 18,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.17587922364665765
+          ]
+        },
+        "gov3": {
+          "n_pairs": 30,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 27,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.12455502974186705
+          ]
+        },
+        "gov4": {
+          "n_pairs": 39,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 36,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        },
+        "gov5": {
+          "n_pairs": 48,
+          "TP": 1,
+          "FN": 2,
+          "FP": 0,
+          "TN": 45,
+          "recall": 0.3333333333333333,
+          "recall_wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.07865159873288836
+          ]
+        },
+        "gov6": {
+          "n_pairs": 57,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 54,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0664135880908964
+          ]
+        },
+        "gov7": {
+          "n_pairs": 66,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 63,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            3.469446951953614e-18,
+            0.05747119958885172
+          ]
+        },
+        "gov8": {
+          "n_pairs": 3,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 0,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": null,
+          "false_merge_rate_wilson95": null
+        },
+        "gov9": {
+          "n_pairs": 12,
+          "TP": 1,
+          "FN": 2,
+          "FP": 0,
+          "TN": 9,
+          "recall": 0.3333333333333333,
+          "recall_wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.2991450484195441
+          ]
+        },
+        "qas0": {
+          "n_pairs": 75,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 72,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.05065117259645781
+          ]
+        },
+        "qas1": {
+          "n_pairs": 84,
+          "TP": 1,
+          "FN": 2,
+          "FP": 0,
+          "TN": 81,
+          "recall": 0.3333333333333333,
+          "recall_wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.045278085432415204
+          ]
+        },
+        "qas2": {
+          "n_pairs": 93,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 90,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.04093562556432678
+          ]
+        },
+        "qas3": {
+          "n_pairs": 96,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 93,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.03966750261173514
+          ]
+        },
+        "qas4": {
+          "n_pairs": 39,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 36,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        },
+        "qas5": {
+          "n_pairs": 48,
+          "TP": 1,
+          "FN": 2,
+          "FP": 0,
+          "TN": 45,
+          "recall": 0.3333333333333333,
+          "recall_wilson95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.20654931437723745,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.07865159873288836
+          ]
+        },
+        "qas6": {
+          "n_pairs": 57,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 54,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0664135880908964
+          ]
+        },
+        "qas7": {
+          "n_pairs": 66,
+          "TP": 0,
+          "FN": 3,
+          "FP": 0,
+          "TN": 63,
+          "recall": 0.0,
+          "recall_wilson95": [
+            5.551115123125783e-17,
+            0.5614970317550454
+          ],
+          "precision": null,
+          "precision_wilson95": null,
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            3.469446951953614e-18,
+            0.05747119958885172
+          ]
+        }
+      },
+      "by_input_length": {
+        "512": {
+          "n_pairs": 900,
+          "TP": 5,
+          "FN": 55,
+          "FP": 0,
+          "TN": 840,
+          "recall": 0.08333333333333333,
+          "recall_wilson95": [
+            0.03612045660173077,
+            0.1806894201833441
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.5655175352168251,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.004552346629262249
+          ]
+        }
+      }
+    }
+  },
+  "document_holdout": {
+    "protocol": "Leave one source document out. Training excludes every pair touching that document at either endpoint. Testing uses each pair exactly once by incoming-request document. The minimum feasible threshold is selected with training FMR <= 0.01.",
+    "n_folds": 20,
+    "overall": {
+      "n_pairs": 900,
+      "TP": 60,
+      "FN": 0,
+      "FP": 10,
+      "TN": 830,
+      "recall": 1.0,
+      "recall_wilson95": [
+        0.93982814785791,
+        0.9999999999999998
+      ],
+      "precision": 0.8571428571428571,
+      "precision_wilson95": [
+        0.7566158011633325,
+        0.920510582829334
+      ],
+      "false_merge_rate": 0.011904761904761904,
+      "false_merge_rate_wilson95": [
+        0.006479086186484375,
+        0.02177439504684306
+      ]
+    },
+    "folds": [
+      {
+        "held_out_document": "gov0",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 804,
+        "n_testing_pairs": 3,
+        "testing": {
+          "n_pairs": 3,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": null,
+          "false_merge_rate_wilson95": null
+        }
+      },
+      {
+        "held_out_document": "gov1",
+        "tau": 0.6703256546623177,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 12,
+        "testing": {
+          "n_pairs": 12,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 9,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.2991450484195441
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov10",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 21,
+        "testing": {
+          "n_pairs": 21,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 18,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.17587922364665765
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov11",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 30,
+        "testing": {
+          "n_pairs": 30,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 27,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.12455502974186705
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov2",
+        "tau": 0.6697042770683765,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 21,
+        "testing": {
+          "n_pairs": 21,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 18,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.17587922364665765
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov3",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 30,
+        "testing": {
+          "n_pairs": 30,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 27,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.12455502974186705
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov4",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 39,
+        "testing": {
+          "n_pairs": 39,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 36,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov5",
+        "tau": 0.6704821259611182,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 48,
+        "testing": {
+          "n_pairs": 48,
+          "TP": 3,
+          "FN": 0,
+          "FP": 1,
+          "TN": 44,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 0.75,
+          "precision_wilson95": [
+            0.30064184258240184,
+            0.9544127391902995
+          ],
+          "false_merge_rate": 0.022222222222222223,
+          "false_merge_rate_wilson95": [
+            0.003933598882833428,
+            0.1156668176841488
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov6",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 57,
+        "testing": {
+          "n_pairs": 57,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 54,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0664135880908964
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov7",
+        "tau": 0.6697042770683765,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 66,
+        "testing": {
+          "n_pairs": 66,
+          "TP": 3,
+          "FN": 0,
+          "FP": 9,
+          "TN": 54,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 0.25,
+          "precision_wilson95": [
+            0.08894166839405471,
+            0.5323053349335657
+          ],
+          "false_merge_rate": 0.14285714285714285,
+          "false_merge_rate_wilson95": [
+            0.07701948334720692,
+            0.24974565921625858
+          ]
+        }
+      },
+      {
+        "held_out_document": "gov8",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 3,
+        "testing": {
+          "n_pairs": 3,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 0,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": null,
+          "false_merge_rate_wilson95": null
+        }
+      },
+      {
+        "held_out_document": "gov9",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 12,
+        "testing": {
+          "n_pairs": 12,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 9,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.2991450484195441
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas0",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 75,
+        "testing": {
+          "n_pairs": 75,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 72,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.05065117259645781
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas1",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 84,
+        "testing": {
+          "n_pairs": 84,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 81,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.045278085432415204
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas2",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 798,
+        "n_testing_pairs": 93,
+        "testing": {
+          "n_pairs": 93,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 90,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.04093562556432678
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas3",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 804,
+        "n_testing_pairs": 96,
+        "testing": {
+          "n_pairs": 96,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 93,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.03966750261173514
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas4",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 39,
+        "testing": {
+          "n_pairs": 39,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 36,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.09641862859446367
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas5",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 48,
+        "testing": {
+          "n_pairs": 48,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 45,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.07865159873288836
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas6",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 57,
+        "testing": {
+          "n_pairs": 57,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 54,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            0.0,
+            0.0664135880908964
+          ]
+        }
+      },
+      {
+        "held_out_document": "qas7",
+        "tau": 0.6714766431185935,
+        "n_training_pairs": 834,
+        "n_testing_pairs": 66,
+        "testing": {
+          "n_pairs": 66,
+          "TP": 3,
+          "FN": 0,
+          "FP": 0,
+          "TN": 63,
+          "recall": 1.0,
+          "recall_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "precision": 1.0,
+          "precision_wilson95": [
+            0.4385029682449546,
+            1.0
+          ],
+          "false_merge_rate": 0.0,
+          "false_merge_rate_wilson95": [
+            3.469446951953614e-18,
+            0.05747119958885172
+          ]
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "All candidates use 512-token inputs; no cross-length stratified estimate is available.",
+    "Candidate variants are constructed from LongBench documents and are not natural traffic.",
+    "Intervals treat candidate pairs as observations and do not remove dependence within documents.",
+    "The candidate records do not provide a counterfactual all-independent byte baseline; no actual storage saving is inferred at either threshold."
+  ]
+}

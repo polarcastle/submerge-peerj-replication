@@ -1,0 +1,38 @@
+{
+  "status": "frozen_from_calibration",
+  "scope": "course_qa_calibration_only_rc_psm",
+  "max_fmr": 0.01,
+  "configs": {
+    "rc_psm": {
+      "tau_s": 0.9933186359703541,
+      "tau_rho": 0.14043232962565744,
+      "fmr": 0.0,
+      "safe_recall": 0.125,
+      "mean_quality_loss": 0.0,
+      "n_accepted": 5,
+      "byte_gain": 0.0,
+      "feasible": true
+    }
+  },
+  "calibration_pair_ids_sha256": "cc0b23ec7f429f57e3c6a8de772498ed26d95ff4ee096915723306c3e2a1f1cc",
+  "n_calibration": 56,
+  "n_safe": 40,
+  "n_unsafe": 16,
+  "pair_type_counts": {
+    "C8_unrelated_document": 4,
+    "C1_same_document": 16,
+    "C2_same_document_lead": 16,
+    "C3_same_document_shift": 16,
+    "C5_conflicting_fact": 4
+  },
+  "formal_400_400_gate_satisfied": false,
+  "test_tuning_allowed": false,
+  "external_outputs_used": false,
+  "source_records_sha256": {
+    "fullkv": "11c5273cb7b42e4fdc9b89f74d2bc67c28981446706ff93aee1873d88033ec32",
+    "svd_only": "f99f13170b6521082c8e7ff597f59611e241f629951d3d171af357b3e4b9d16b",
+    "merge_reference": "b25e77caa134c8f890c483e02710348010422062c38fdd4d75b35f68c528a1c8"
+  },
+  "calibration_predictions_sha256": "40d09dc9c61c38bcc358a1ffa62e3762e05591eeb7d4ae32de88e77f3a513a0f",
+  "calibration_labels_sha256": "599640ba9792f54b8cf8aa43c85a275513c2f174abdfa65231ae28ffa859a79f"
+}

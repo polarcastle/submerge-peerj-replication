@@ -1,0 +1,203 @@
+{
+  "designs": {
+    "D4_C1_prefix_prefix": {
+      "n_requests": 48,
+      "n_source_clusters": 12,
+      "submerge_saving_vs_svd": {
+        "observed": 0.030748706589739605,
+        "ci95": [
+          0.026981201713942027,
+          0.03532847682065143
+        ],
+        "n_boot": 2000,
+        "seed": 42,
+        "n_clusters": 12,
+        "convention": "one_minus_sum_submerge_over_sum_independent"
+      },
+      "submerge_minus_svd_qa_f1": 0.0,
+      "exact_token_match_vs_svd": 1.0,
+      "arms": {
+        "fullkv": {
+          "logical_bytes": 3181510656,
+          "qa_f1": 0.8237781954887219,
+          "records_sha256": "decf0ca3cabb0f1cf3bc115068f1bb2eaee13e21c14b48bbd09fa1f483faf083"
+        },
+        "svd_only": {
+          "logical_bytes": 1568071680,
+          "qa_f1": 0.8194444444444445,
+          "records_sha256": "17b5655ecf4846bc09b9665078dd94437678064369bd4e245ef8c311367544a3"
+        },
+        "submerge": {
+          "logical_bytes": 1519855504,
+          "qa_f1": 0.8194444444444445,
+          "records_sha256": "ac3f1e0763efde1f0f5d545bf07e4bfff2d6dfbf4f72adf184cd2e5819c51e0f"
+        },
+        "merge_reference": {
+          "logical_bytes": 1442949888,
+          "qa_f1": 0.8194444444444445,
+          "records_sha256": "ac22f6d1910e8bdf6a6dd64f3421b3065efca93946a5b22c7355dfb52c38bc58"
+        },
+        "kivi2": {
+          "logical_bytes": 621293568,
+          "qa_f1": 0.8178432191590086,
+          "records_sha256": "87f0ef8655f7035b6575afe19127f59137860e748064c2deb6413fc80480b1a7"
+        },
+        "kivi4": {
+          "logical_bytes": 1015173120,
+          "qa_f1": 0.8456035923141186,
+          "records_sha256": "37b8a530c7b79ff071fb2c06f489085589db44208f61dd042a802cc4c581995e"
+        }
+      },
+      "cohorts": {
+        "n_cohorts": 24,
+        "n_nonmaster_members": 24,
+        "merged_member_layers": 74,
+        "eligible_member_layers": 192,
+        "fallback_members": 0
+      }
+    },
+    "D5_same_request_group4": {
+      "n_requests": 48,
+      "n_source_clusters": 12,
+      "submerge_saving_vs_svd": {
+        "observed": 0.05562247511542329,
+        "ci95": [
+          0.04980974594222631,
+          0.061016677056497826
+        ],
+        "n_boot": 2000,
+        "seed": 42,
+        "n_clusters": 12,
+        "convention": "one_minus_sum_submerge_over_sum_independent"
+      },
+      "submerge_minus_svd_qa_f1": 0.0,
+      "exact_token_match_vs_svd": 1.0,
+      "arms": {
+        "fullkv": {
+          "logical_bytes": 3181510656,
+          "qa_f1": 0.8237781954887219,
+          "records_sha256": "969acdf8efce860e09588ff602a93537b668ecbeb7069815579e39fffcbfdd12"
+        },
+        "svd_only": {
+          "logical_bytes": 1568071680,
+          "qa_f1": 0.8194444444444445,
+          "records_sha256": "cd7f4701a822b054ea4ba092ed1fc435fb3ad922e5e6753bcc444d8cb4157d72"
+        },
+        "submerge": {
+          "logical_bytes": 1480851652,
+          "qa_f1": 0.8194444444444445,
+          "records_sha256": "7d905d65a5133ad9f0b023bb99fa6c07e98f716345e134dd7f5d7bee6e33d263"
+        },
+        "kivi2": {
+          "logical_bytes": 621293568,
+          "qa_f1": 0.8178432191590086,
+          "records_sha256": "6067e6a4ee7c06179e8e41ba972aa14728119f3d1cbcd19e30661c8917ed9264"
+        },
+        "kivi4": {
+          "logical_bytes": 1015173120,
+          "qa_f1": 0.8456035923141186,
+          "records_sha256": "17de6f3b5d47f68dcfaa509ef6ef7ab46c2178bd00e31dbc8a363788c0e98448"
+        }
+      },
+      "cohorts": {
+        "n_cohorts": 12,
+        "n_nonmaster_members": 36,
+        "merged_member_layers": 134,
+        "eligible_member_layers": 288,
+        "fallback_members": 0
+      }
+    },
+    "C2_same_document_lead": {
+      "n_requests": 48,
+      "n_source_clusters": 12,
+      "submerge_saving_vs_svd": {
+        "observed": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_boot": 2000,
+        "seed": 42,
+        "n_clusters": 12,
+        "convention": "one_minus_sum_submerge_over_sum_independent"
+      },
+      "submerge_minus_svd_qa_f1": 0.0,
+      "exact_token_match_vs_svd": 1.0,
+      "arms": {
+        "fullkv": {
+          "logical_bytes": 3200385024,
+          "qa_f1": 0.85390559732665,
+          "records_sha256": "3e6a38a14e8e49461ccc7c4e9af6b000fdbe2745d73060ccc428d23c637c8532"
+        },
+        "svd_only": {
+          "logical_bytes": 1576329216,
+          "qa_f1": 0.8569340016708438,
+          "records_sha256": "02bb97711367ee67f6d47cf74743da9fc104eff7fd792c69eab334ddcf685997"
+        },
+        "submerge": {
+          "logical_bytes": 1576329216,
+          "qa_f1": 0.8569340016708438,
+          "records_sha256": "3bdce2b6c7a1af001eeaf6e24e9f82cf33afa4894910a7565f05779a50927ce5"
+        }
+      },
+      "cohorts": {
+        "n_cohorts": 24,
+        "n_nonmaster_members": 24,
+        "merged_member_layers": 0,
+        "eligible_member_layers": 192,
+        "fallback_members": 24
+      }
+    },
+    "C3_same_document_shift": {
+      "n_requests": 48,
+      "n_source_clusters": 12,
+      "submerge_saving_vs_svd": {
+        "observed": 0.030751055972135122,
+        "ci95": [
+          0.028249155038626794,
+          0.0340798757362929
+        ],
+        "n_boot": 2000,
+        "seed": 42,
+        "n_clusters": 12,
+        "convention": "one_minus_sum_submerge_over_sum_independent"
+      },
+      "submerge_minus_svd_qa_f1": 0.0,
+      "exact_token_match_vs_svd": 1.0,
+      "arms": {
+        "fullkv": {
+          "logical_bytes": 3181510656,
+          "qa_f1": 0.8260756056808688,
+          "records_sha256": "390ca65840d696d88053060388de7425c5911cb51b0126eff3262de18ec92070"
+        },
+        "svd_only": {
+          "logical_bytes": 1568071680,
+          "qa_f1": 0.7966269841269842,
+          "records_sha256": "126fc9a3daae7a1264a341e6592a66cd5a125048b8f292ab85aee25e7543ec1b"
+        },
+        "submerge": {
+          "logical_bytes": 1519851820,
+          "qa_f1": 0.7966269841269842,
+          "records_sha256": "0a9c301c55874973a570094e5ac3f0be1dadcc09f85d94178c46044074aae4dc"
+        }
+      },
+      "cohorts": {
+        "n_cohorts": 24,
+        "n_nonmaster_members": 24,
+        "merged_member_layers": 74,
+        "eligible_member_layers": 192,
+        "fallback_members": 0
+      }
+    }
+  },
+  "negative_controls": {
+    "n_records": 60,
+    "n_cross_tenant_members": 24,
+    "n_unrelated_document_records": 12,
+    "all_cross_tenant_members_policy_rejected": true,
+    "all_unrelated_document_records_fallback": true,
+    "pass": true
+  },
+  "status": "auxiliary_result_reproduction_pass",
+  "scope": "review-prompted analyses within one deterministic synthetic generator; no population, human-quality or serving-benefit inference"
+}

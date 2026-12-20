@@ -1,0 +1,39 @@
+{
+  "status": "kivi_reference_comparison_complete",
+  "official_repository": "https://github.com/jy-yuan/KIVI",
+  "official_commit": "876b4d2d08e3b1d5f70d0969c299d8c7c42ddfb6",
+  "official_license": "MIT",
+  "rows": [
+    {
+      "tensor": "key_per_channel",
+      "shape": [
+        1,
+        8,
+        16
+      ],
+      "bits": 2,
+      "max_abs_difference": 0.012852668762207031,
+      "mean_abs_difference": 0.002319871447980404,
+      "finite": true,
+      "local_packed_bytes": 96,
+      "local_parameter_dtype": "torch.bfloat16",
+      "difference_source": "local scale/zero and reconstructed output follow the BF16 storage protocol"
+    },
+    {
+      "tensor": "value_per_token",
+      "shape": [
+        1,
+        8,
+        16
+      ],
+      "bits": 2,
+      "max_abs_difference": 0.015461921691894531,
+      "mean_abs_difference": 0.0024587565567344427,
+      "finite": true,
+      "local_packed_bytes": 160,
+      "local_parameter_dtype": "torch.bfloat16",
+      "difference_source": "local scale/zero and reconstructed output follow the BF16 storage protocol"
+    }
+  ],
+  "scope": "CPU tensor-level numerical comparison; not official Qwen3.5 compatibility, kernel equivalence or performance evidence"
+}
