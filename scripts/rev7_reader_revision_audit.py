@@ -4,11 +4,12 @@ import argparse
 import hashlib
 import json
 import re
-import subprocess
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
+
+from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -249,8 +250,7 @@ def review_root(root: Path = ROOT) -> Path:
 
 
 def pdf_pages(path: Path) -> int:
-    info = subprocess.run(["pdfinfo", str(path)], check=True, capture_output=True, text=True).stdout
-    return next(int(line.split(":", 1)[1]) for line in info.splitlines() if line.startswith("Pages:"))
+    return len(PdfReader(str(path)).pages)
 
 
 def figure_revision_metrics(main_path: Path, pdf_path: Path) -> tuple[dict, dict]:
