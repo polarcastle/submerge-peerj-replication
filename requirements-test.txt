@@ -1,5 +1,6 @@
 datasets
 faiss-cpu
+matplotlib
 numpy
 pytest
 python-docx
