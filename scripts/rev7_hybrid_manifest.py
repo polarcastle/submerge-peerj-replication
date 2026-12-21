@@ -12,7 +12,9 @@ def write_manifest(root: Path, name: str) -> tuple[Path, int]:
             continue
         relative = path.relative_to(root)
         if (relative.as_posix() == name
-                or any(part in {".git", "__pycache__", ".pytest_cache"} for part in relative.parts)
+                or any(part in {".git", "__pycache__", ".pytest_cache", "build"}
+                       or part.startswith(".venv") or part.endswith(".egg-info")
+                       for part in relative.parts)
                 or relative.name.startswith("~$")
                 or relative.name.endswith(":Zone.Identifier")):
             continue

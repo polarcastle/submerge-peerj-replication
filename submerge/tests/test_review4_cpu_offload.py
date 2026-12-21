@@ -191,8 +191,14 @@ def test_reader_revision_reference_tokens_and_whitespace(tmp_path):
 
     for name in ("paper.docx", "~$paper.docx", "paper.docx:Zone.Identifier"):
         (tmp_path / name).write_bytes(b"test")
+    for directory in ("demo.egg-info", "build", ".venv"):
+        (tmp_path / directory).mkdir()
+        (tmp_path / directory / "generated.txt").write_text("generated")
     _, count = manifest_module.write_manifest(tmp_path, "manifest.sha256")
     assert count == 1
-    assert "paper.docx" in (tmp_path / "manifest.sha256").read_text()
-    assert "~$" not in (tmp_path / "manifest.sha256").read_text()
-    assert "Zone.Identifier" not in (tmp_path / "manifest.sha256").read_text()
+    manifest_text = (tmp_path / "manifest.sha256").read_text()
+    assert "paper.docx" in manifest_text
+    assert "~$" not in manifest_text
+    assert "Zone.Identifier" not in manifest_text
+    assert "egg-info" not in manifest_text
+    assert "generated.txt" not in manifest_text
