@@ -4,6 +4,8 @@ import pytest
 
 from scripts import rev7_review4_cpu_offload_audit as module
 from scripts import rev7_reader_revision_audit as reader_module
+from scripts import rev7_peerj_reference_format_audit as reference_module
+from scripts import rev7_hybrid_manifest as manifest_module
 
 
 def _run(tmp_path, peak=14258, confirm_offload=True):
@@ -145,16 +147,52 @@ def test_partial_audit_separates_completed_checks_from_full_completion(monkeypat
 def test_reader_revision_current_manuscript_constraints():
     dist = reader_module.review_root()
     result = reader_module.audit(
-        dist / "SubMerge_PeerJ_Computer_Science_revised_r6.docx",
-        dist / "SubMerge_PeerJ_Computer_Science_revised_r6.pdf",
+        dist / "SubMerge_PeerJ_Computer_Science.docx",
+        dist / "SubMerge_PeerJ_Computer_Science.pdf",
     )
     assert result["status"] == "reader_revision_format_pass"
+    assert result["checks"]["algorithm1_native_subscripts"] is True
+    assert result["checks"]["algorithm1_native_superscripts"] is True
+    assert result["checks"]["algorithm1_no_literal_subscript_markup"] is True
     assert result["main_body_with_tables_words"] <= 10000
     assert result["uncited_references"] == []
 
+    reference_dist = reference_module.review_root()
+    assert reference_dist == dist
+    assert reference_module.DOCX_NAME == "SubMerge_PeerJ_Computer_Science.docx"
+    assert not list(dist.glob("SubMerge_PeerJ_Computer_Science_正式发表参考文献*.docx"))
+    reference_result = reference_module.audit(
+        reference_dist / reference_module.DOCX_NAME,
+        reference_dist / reference_module.PDF_NAME,
+    )
+    assert reference_result["status"] == "peerj_reference_format_pass"
+    assert reference_result["n_references"] == 50
+    assert reference_result["n_dois"] == 23
+    assert reference_result["pdf_pages"] <= 28
 
-def test_reader_revision_reference_tokens_and_whitespace():
+
+def test_reader_revision_reference_tokens_and_whitespace(tmp_path):
     assert reader_module.reference_token("Dao T, Fu DY, Ermon S (2022) FlashAttention") == "Dao et al. 2022"
     assert reader_module.reference_token("Björck Å, Golub GH (1973) Angles") == "Björck and Golub 1973"
     references = ["Yan X, Li Z, Zhang T, et al (2025) ReCalKV"]
     assert reader_module.uncited_references(references, "Yan et al.\u00a02025") == []
+
+    expected = reference_module.expected_references()
+    tokens = reference_module.citation_tokens(expected)
+    assert "Regmi and Pun 2024" in tokens
+    assert "Johnson, Douze & Jégou 2021" in tokens
+    assert "Lesens, Rakhshan & Rabusseau 2026" in tokens
+    assert "Liu A et al. 2024" in tokens and "Liu Z et al. 2024" in tokens
+    invalid = list(expected)
+    invalid[0] = invalid[0].replace("Ainslie J,", "Ainslie J et al.,")
+    invalid_checks = reference_module.reference_list_checks(invalid)
+    assert invalid_checks["full_author_lists"] is False
+    assert invalid_checks["verified_reference_text_exact"] is False
+
+    for name in ("paper.docx", "~$paper.docx", "paper.docx:Zone.Identifier"):
+        (tmp_path / name).write_bytes(b"test")
+    _, count = manifest_module.write_manifest(tmp_path, "manifest.sha256")
+    assert count == 1
+    assert "paper.docx" in (tmp_path / "manifest.sha256").read_text()
+    assert "~$" not in (tmp_path / "manifest.sha256").read_text()
+    assert "Zone.Identifier" not in (tmp_path / "manifest.sha256").read_text()

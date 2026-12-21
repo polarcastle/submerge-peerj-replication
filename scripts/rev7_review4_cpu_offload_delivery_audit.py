@@ -59,14 +59,14 @@ def mandatory_closure(text: str) -> dict:
 def main() -> None:
     dist = review_root(ROOT)
     evidence = ROOT / "evidence/review4_cpu_offload"
-    main_path = dist / "SubMerge_PeerJ_Computer_Science_revised_r6.docx"
-    supplement_path = dist / "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r6.docx"
+    main_path = dist / "SubMerge_PeerJ_Computer_Science.docx"
+    supplement_path = dist / "SubMerge_PeerJ_Computer_Science_Supplementary_Information.docx"
     response_path = dist / "SubMerge_PeerJ_SCI_response_round6.md"
     main = document_info(main_path)
     supplement = document_info(supplement_path)
     check_similarity_range(main_path)
-    if main["math_objects"] != 315 or supplement["math_objects"] != 0:
-        raise ValueError("mathematical object counts changed; expected 315/0 after the Fig. 3 correction")
+    if main["math_objects"] != 314 or supplement["math_objects"] != 0:
+        raise ValueError("mathematical object counts changed; expected 314/0 after editorial cleanup")
     for expected in ("14,208 MiB", "14,258 MiB", "14,280 MiB", "45/45", "2.04 GiB"):
         if expected not in main["text"]:
             raise ValueError(f"main memory-only result is missing: {expected}")

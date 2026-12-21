@@ -1,9 +1,9 @@
 {
   "status": "figure_visual_review_pass",
-  "main_docx_sha256": "0fe46a642a1ea589633d1b0ede4fc33f8dc226acacac93df4c266ebe7383ab98",
-  "main_pdf_sha256": "82ca7c2012ede2b9749c455a9b8b4eb4f78eac177d8315532674ac02d26aefeb",
-  "pdf_pages": 27,
-  "method": "All seven source PNGs were inspected at native resolution. The corresponding rendered PDF pages were inspected at 150–180 dpi after replacement; Fig. 2 additionally has renderer bounding-box checks.",
+  "main_docx_sha256": "ab2b883114dce159936851eba115d4e3794536500bb1ef7ed9311e15d2e8bcde",
+  "main_pdf_sha256": "c9ed2a77ca66e07ff29e5291dc26ffaca50693c991e6bd5b1625d398eb2af4fe",
+  "pdf_pages": 28,
+  "method": "All seven embedded source PNGs and all 28 rendered PDF pages were inspected after editorial cleanup; reference normalization retained identical embedded images, and the Algorithm 1 native-subscript follow-up was checked on rendered page 9.",
   "figures": [
     {
       "figure": "Fig. 1",
@@ -52,7 +52,7 @@
       "pdf_page": 19,
       "media": "word/media/image6.png",
       "status": "clear",
-      "observation": "Curves, markers, annotations and lower-right legend show no evident overlap or clipping."
+      "observation": "Curves, markers, annotations and lower-right legend show no evident overlap, clipping, or duplicate manuscript-number title."
     },
     {
       "figure": "Fig. 7",

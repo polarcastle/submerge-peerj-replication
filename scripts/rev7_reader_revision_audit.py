@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter
@@ -12,6 +13,10 @@ from pathlib import Path
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.rev7_peerj_reference_format_audit import citation_tokens as peerj_citation_tokens
+
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
 M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
 NS = {"w": W, "m": M}
@@ -36,7 +41,7 @@ def paragraph_style(paragraph: ET.Element) -> str:
 def reference_token(reference: str) -> str:
     match = re.search(r"\((\d{4})([a-z]?)\)", reference)
     if not match:
-        raise ValueError(f"reference lacks a year: {reference}")
+        return peerj_citation_tokens([reference])[0]
     year = "".join(match.groups())
     author = reference.split()[0]
     authors = reference.split(" (", 1)[0]
@@ -57,12 +62,11 @@ def reference_token(reference: str) -> str:
 
 def uncited_references(references: list[str], main_text: str) -> list[str]:
     normalized = re.sub(r"\s+", " ", main_text)
-    missing = []
-    for reference in references:
-        token = reference_token(reference)
-        if token not in normalized:
-            missing.append(token)
-    return missing
+    if references and all(re.match(r"^.+?\. \d{4}\. ", reference) for reference in references):
+        tokens = peerj_citation_tokens(references)
+    else:
+        tokens = [reference_token(reference) for reference in references]
+    return [token for token in tokens if token not in normalized]
 
 
 def typography_metrics(root: ET.Element, styles_root: ET.Element) -> tuple[dict, dict]:
@@ -78,14 +82,37 @@ def typography_metrics(root: ET.Element, styles_root: ET.Element) -> tuple[dict,
 
     paragraphs = root.findall(".//w:body/w:p", NS)
     sources = [paragraph for paragraph in paragraphs if paragraph_style(paragraph) == "SourceCode"]
-    source_text = [node_text(paragraph) for paragraph in sources]
+
+    def source_lines(paragraph: ET.Element) -> list[str]:
+        lines = [""]
+        for run in paragraph.findall("w:r", NS):
+            for item in run:
+                if item.tag == f"{{{W}}}t":
+                    lines[-1] += item.text or ""
+                elif item.tag == f"{{{W}}}br":
+                    lines.append("")
+        return lines
+
+    lines = [source_lines(paragraph) for paragraph in sources]
+    source_text = ["\n".join(block) for block in lines]
+    subscript_values = [[
+        node.text or "" for run in paragraph.findall("w:r", NS)
+        if (align := run.find("w:rPr/w:vertAlign", NS)) is not None
+        and align.get(f"{{{W}}}val") == "subscript"
+        for node in run.findall("w:t", NS)
+    ] for paragraph in sources]
+    superscript_values = [[
+        node.text or "" for run in paragraph.findall("w:r", NS)
+        if (align := run.find("w:rPr/w:vertAlign", NS)) is not None
+        and align.get(f"{{{W}}}val") == "superscript"
+        for node in run.findall("w:t", NS)
+    ] for paragraph in sources]
     algorithm_titles = []
     for paragraph in paragraphs:
         text = node_text(paragraph)
         if text.startswith(("Algorithm 1 (", "Algorithm 2 (")):
             first = paragraph.find(".//w:t", NS)
             algorithm_titles.append(first.text or "" if paragraph_style(paragraph) == "SourceCode" else text)
-    lines = [[item.text or "" for item in paragraph.findall(".//w:t", NS)] for paragraph in sources]
     math_runs = root.findall(".//m:oMath//m:r", NS)
     math_fonts = []
     for run in math_runs:
@@ -103,6 +130,7 @@ def typography_metrics(root: ET.Element, styles_root: ET.Element) -> tuple[dict,
         "Algorithm 2 (SubMerge online serving pipeline).",
     ]
     all_text = "\n".join(node_text(paragraph) for paragraph in paragraphs)
+    normalized_all_text = re.sub(r"\s+", " ", all_text)
     checks = {
         "algorithm_order_and_titles": algorithm_titles == expected_titles,
         "algorithm_reference_mapping": "Encoding of member corrections and residuals (Algorithm 1)" in all_text
@@ -111,7 +139,15 @@ def typography_metrics(root: ET.Element, styles_root: ET.Element) -> tuple[dict,
             and "using Algorithm 1" in all_text,
         "two_algorithm_blocks": len(sources) == 2,
         "algorithm_explicit_20_lines": [len(block) for block in lines] == [20, 20],
-        "algorithm_lines_ascii": all(line.isascii() for block in lines for line in block),
+        "algorithm_text_supported": all(
+            line.replace("\u0302", "").isascii() for block in lines for line in block),
+        "algorithm1_native_subscripts": len(subscript_values[0]) >= 30
+            and {"i", "1", "s", "align", "C", "delta", "c", "ind", "C,rec", "h", "h,t", "2"}
+            <= set(subscript_values[0]),
+        "algorithm1_native_superscripts": len(superscript_values[0]) >= 15
+            and {"i", "1", "K", "T", "V"} <= set(superscript_values[0]),
+        "algorithm1_no_literal_subscript_markup": all(
+            "_" not in line and "^" not in line for line in lines[0]),
         "algorithm_lines_max_88_chars": all(len(line) <= 88 for block in lines for line in block),
         "algorithm_verbatim_style": all(
             run.find("w:rPr/w:rStyle", NS) is not None
@@ -130,20 +166,37 @@ def typography_metrics(root: ET.Element, styles_root: ET.Element) -> tuple[dict,
         "headings_calibri_16_13_pt": font_size("Heading1") == ("Calibri", 32)
             and font_size("Heading2") == ("Calibri", 26),
         "algorithm_base_defined": "base = protected sink and recent row set" in source_text[0]
-            and "target = max(round(eta T_i), |base|, 1)" in source_text[0],
+            and "target = max(round(eta Ti), |base|, 1)" in source_text[0],
         "algorithm_native_prefix_branch": "if an exact native prefix is resident then use native KV; continue" in source_text[1],
-        "math_objects_315": len(root.findall(".//m:oMath", NS)) == 315,
+        "math_objects_314": len(root.findall(".//m:oMath", NS)) == 314,
         "math_objects_nonempty": all(
             "".join(item.text or "" for item in math.findall(".//m:t", NS)).strip()
             for math in root.findall(".//m:oMath", NS)
         ),
         "math_explicit_font_cambria": all(font == "Cambria Math" for font in math_fonts if font != "inherit"),
         "fig3_stray_times_removed": fig3 is not None and stray_fig3 == 0,
+        "display_equations_numbered_1_to_11": [
+            node_text(paragraph)
+            for paragraph in paragraphs
+            if paragraph.find(".//m:oMathPara", NS) is not None
+        ] and all(
+            node_text(paragraph).endswith(f"({index})")
+            for index, paragraph in enumerate(
+                (paragraph for paragraph in paragraphs
+                 if paragraph.find(".//m:oMathPara", NS) is not None),
+                start=1,
+            )
+        ),
+        "main_table_sequence_through_7": all(
+            marker in normalized_all_text for marker in ("Table 5.", "Table 6. Direct FullKV", "Table 7. Partial runtime")
+        ) and "Table 8." not in normalized_all_text,
     }
     return {
         "algorithm_titles": algorithm_titles,
         "algorithm_line_counts": [len(block) for block in lines],
         "algorithm_max_line_lengths": [max(map(len, block), default=0) for block in lines],
+        "algorithm_subscript_counts": [len(values) for values in subscript_values],
+        "algorithm_superscript_counts": [len(values) for values in superscript_values],
         "algorithm_font": "Consolas 9.5 pt",
         "body_font": "Times New Roman 11 pt",
         "heading_fonts": "Calibri 16/13 pt",
@@ -214,8 +267,8 @@ def document_metrics(path: Path) -> dict:
         "algorithm_details_retained": "Algorithm 2 (SubMerge online serving pipeline)" in main_text
             and "Algorithm 1 (member-side encoding of corrections and residuals)" in main_text,
         "comparison_and_ablation_retained": all(
-            marker in headings or marker in main_text
-            for marker in ("4.4. Ablation and Sensitivity Results", "Table 7. Direct FullKV comparison")
+            marker in headings or marker in re.sub(r"\s+", " ", main_text)
+            for marker in ("4.4. Ablation and Sensitivity Results", "Table 6. Direct FullKV comparison")
         ),
         "historical_diagnostics_demoted": "Earlier D1–D3 records are development and integration diagnostics" in main_text
             and "Supplementary Information S9" in main_text,
@@ -242,7 +295,7 @@ def document_metrics(path: Path) -> dict:
 
 def review_root(root: Path = ROOT) -> Path:
     for candidate in (root.parent, root):
-        main = candidate / "SubMerge_PeerJ_Computer_Science_revised_r6.docx"
+        main = candidate / "SubMerge_PeerJ_Computer_Science.docx"
         pdf = main.with_suffix(".pdf")
         if main.is_file() and pdf.is_file():
             return candidate
@@ -305,8 +358,8 @@ def audit(main_path: Path, pdf_path: Path) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--main", default=str(review_root() / "SubMerge_PeerJ_Computer_Science_revised_r6.docx"))
-    parser.add_argument("--pdf", default=str(review_root() / "SubMerge_PeerJ_Computer_Science_revised_r6.pdf"))
+    parser.add_argument("--main", default=str(review_root() / "SubMerge_PeerJ_Computer_Science.docx"))
+    parser.add_argument("--pdf", default=str(review_root() / "SubMerge_PeerJ_Computer_Science.pdf"))
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
     result = audit(Path(args.main), Path(args.pdf))
