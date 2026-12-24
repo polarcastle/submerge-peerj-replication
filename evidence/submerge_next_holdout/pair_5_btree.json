@@ -1,0 +1,38 @@
+{
+  "spec_id": "submerge_next_holdout_5_btree_v1",
+  "status": "frozen_before_inference",
+  "scope": "controlled_synthetic_document_independent_holdout",
+  "document": "Course note: A B-tree keeps sorted keys and balanced search paths in a database index. Internal nodes guide searches to leaf nodes, and each node can contain many keys to reduce tree height. A B-tree insertion may split a full node and propagate a separator upward. Balanced paths support logarithmic lookup and ordered range scans.\n",
+  "repetitions": 20,
+  "requests": [
+    {
+      "request_id": "holdout_5_btree_beginner",
+      "student_context": "Student profile: beginner; give a short answer.",
+      "question": "Why do large node fanouts reduce the height of a B-tree?"
+    },
+    {
+      "request_id": "holdout_5_btree_advanced",
+      "student_context": "Student profile: senior learner preparing for a detailed course examination; provide a precise technical explanation.",
+      "question": "Explain node splitting during insertion and why balanced leaves support both point queries and range scans."
+    }
+  ],
+  "construction": "Different-length profiles precede and shift the shared document; questions differ.",
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 8,
+    "ignore_eos": true,
+    "enable_thinking": false
+  },
+  "output_agreement_threshold": 0.9,
+  "rank_policy": "frozen_by_quality_tier_calibration_before_holdout_inference",
+  "allowed_claims": [
+    "controlled_real_model_quality",
+    "reconstruction",
+    "actual_PD_payload"
+  ],
+  "forbidden_claims": [
+    "natural_classroom",
+    "teacher_reviewed_dataset",
+    "production_performance"
+  ]
+}

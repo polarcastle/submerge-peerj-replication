@@ -1,0 +1,34 @@
+{
+  "status": "risk_comparison_reproduction_pass",
+  "n_pairs": 1233,
+  "n_safe": 298,
+  "n_unsafe": 935,
+  "n_clusters": 90,
+  "safety_rule": "merge_induced_loss <= quality_budget AND total_loss_vs_fullkv <= total_quality_budget",
+  "formal_gate_satisfied": false,
+  "safe_recall_difference": {
+    "mean_difference": 0.00938561454709728,
+    "ci95": [
+      -0.010103586889301176,
+      0.02838421214924451
+    ],
+    "n_valid": 1000
+  },
+  "fmr_difference": {
+    "mean_difference": -0.0022461358931649593,
+    "ci95": [
+      -0.01179441515137732,
+      0.008512464615103642
+    ],
+    "n_valid": 1000
+  },
+  "mcnemar": {
+    "n_01_a_correct_only": 8,
+    "n_10_b_correct_only": 13,
+    "n_discordant": 21,
+    "p_value_exact": 0.38331031799316406,
+    "correct_difference_b_minus_a": 0.0040551500405515,
+    "discordant_odds_b_over_a": 1.625
+  },
+  "scope": "Frozen exploratory test comparison; the 400-safe/400-unsafe gate failed and no RC-PSM advantage is claimed"
+}

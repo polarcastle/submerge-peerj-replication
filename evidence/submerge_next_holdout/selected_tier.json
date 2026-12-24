@@ -1,0 +1,11 @@
+{
+  "status": "frozen_before_holdout_inference",
+  "rank_k": 160,
+  "rank_v": 224,
+  "selection_basis": "lowest_calibration_reconstruction_error_after_no_tier_passed_all_calibration_outputs",
+  "quality_pass_assumed": false,
+  "calibration_results": [
+    "quality_tier_A_result.json",
+    "quality_tier_D160_result.json"
+  ]
+}

@@ -1,10 +1,26 @@
 """Controlled cohort certification and basis-transition merging for vLLM state stores."""
 from __future__ import annotations
 
+import json
 import math
+import os
 
 from ..compress.accounting import merged_svd_breakdown
 from ..merge.merger import CompressedReq, merge_member, pair_principal_angle_score
+from ..merge.next_methods import alignment_summary, token_alignment
+
+
+def cohort_eta_for_layer(layer_idx: int, default_eta: float) -> float:
+    raw = os.environ.get("SUBMERGE_COHORT_ETA_BY_LAYER")
+    if raw is None:
+        return default_eta
+    mapping = json.loads(raw)
+    if not isinstance(mapping, dict) or str(layer_idx) not in mapping:
+        raise ValueError("per-layer cohort eta plan lacks the active layer")
+    eta = float(mapping[str(layer_idx)])
+    if not math.isfinite(eta) or not 0 < eta <= 1:
+        raise ValueError("invalid per-layer cohort eta")
+    return eta
 
 
 def _fallback(member, reason: str, **extra) -> dict:
@@ -56,12 +72,21 @@ def merge_cohort_member(store, member_block: int, master_block: int,
                              merge_policy=policy, plan_sha256=member_registration.plan_sha256)
     elif score < tau:
         return _fallback(member, "below_tau", score=score, tau=tau)
+    independent_bytes = int(member.compressor.num_bytes())
     independent_k, independent_v = member.compressor.reconstruct()
     independent_k = independent_k.clone()
     independent_v = independent_v.clone()
+    alignment = os.environ.get("SUBMERGE_COHORT_ALIGNMENT")
+    mapping = None
+    if alignment is not None:
+        if alignment != "exact_token_sequence_match_v1":
+            raise ValueError("unsupported cohort alignment")
+        mapping = token_alignment(list(master_registration.envelope.prompt_token_ids),
+                                  list(member_registration.envelope.prompt_token_ids))
     merge_breakdown = {}
     member_bytes = merge_member(master.compressor, member.compressor, eta,
-                                breakdown=merge_breakdown, basis_transition=True)
+                                breakdown=merge_breakdown, basis_transition=True,
+                                master_row_indices=mapping)
     bytes_breakdown = merged_svd_breakdown(merge_breakdown)
     if sum(bytes_breakdown.values()) != member_bytes:
         raise RuntimeError("vLLM merged-member seven-component accounting mismatch")
@@ -84,7 +109,14 @@ def merge_cohort_member(store, member_block: int, master_block: int,
         "merge_policy": policy,
         "plan_sha256": member_registration.plan_sha256,
         "basis_transition": True,
+        "alignment": alignment or "positional_prefix_v0",
+        "aligned_positions": sum(index >= 0 for index in mapping) if mapping is not None else 0,
+        "unmatched_positions": sum(index < 0 for index in mapping) if mapping is not None else 0,
+        "alignment_summary": alignment_summary(mapping) if mapping is not None else None,
         "member_bytes": int(member_bytes),
+        "independent_bytes": independent_bytes,
+        "positive_logical_gain": int(member_bytes) < independent_bytes,
+        "logical_bytes_saved": independent_bytes - int(member_bytes),
         "bytes_breakdown": bytes_breakdown,
         "merge_induced_key_relative_error": key_error,
         "merge_induced_value_relative_error": value_error,

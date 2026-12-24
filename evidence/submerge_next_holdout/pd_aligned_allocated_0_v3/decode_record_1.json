@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_1",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 698.1241189932916,
+  "e2e_ms": 1078.5660709952936,
+  "tpot_ms": 54.34885028600028,
+  "completion_tokens": 8,
+  "prompt_tokens": 1233,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "### Interaction Between Hold-and-Wait and",
+  "output_token_ids": [
+    13962,
+    41292,
+    26260,
+    22041,
+    9485,
+    12630,
+    1269,
+    321
+  ]
+}

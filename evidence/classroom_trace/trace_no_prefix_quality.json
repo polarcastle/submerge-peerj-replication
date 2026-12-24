@@ -1,0 +1,96 @@
+{
+  "status": "classroom_trace_quality_scored",
+  "arm": "trace_no_prefix",
+  "n_requests": 7,
+  "mean_answer_token_f1": 0.8571428571428571,
+  "min_answer_token_f1": 0.6666666666666666,
+  "exact_answer_match_rate": 0.5714285714285714,
+  "scenario_mean_token_f1": {
+    "course_prefix_after_eviction": 0.6666666666666666,
+    "gpu_shared_lecture_question": 0.6666666666666666,
+    "new_question_same_course": 1.0,
+    "repeated_faq_exact_prompt": 0.6666666666666666,
+    "unrelated_course_cache_pressure": 1.0
+  },
+  "records": [
+    {
+      "request_id": "measurement_00_001",
+      "scenario": "gpu_shared_lecture_question",
+      "question": "What is the review time in hours plus six?",
+      "answers": [
+        "16"
+      ],
+      "output_text": "16 hours",
+      "answer_token_f1": 0.6666666666666666,
+      "exact_answer_match": false
+    },
+    {
+      "request_id": "measurement_00_002",
+      "scenario": "unrelated_course_cache_pressure",
+      "question": "What is the lesson code?",
+      "answers": [
+        "MS-101"
+      ],
+      "output_text": "MS-101",
+      "answer_token_f1": 1.0,
+      "exact_answer_match": true
+    },
+    {
+      "request_id": "measurement_00_003",
+      "scenario": "unrelated_course_cache_pressure",
+      "question": "What is the lesson code?",
+      "answers": [
+        "MS-102"
+      ],
+      "output_text": "MS-102",
+      "answer_token_f1": 1.0,
+      "exact_answer_match": true
+    },
+    {
+      "request_id": "measurement_00_004",
+      "scenario": "unrelated_course_cache_pressure",
+      "question": "What is the lesson code?",
+      "answers": [
+        "MS-103"
+      ],
+      "output_text": "MS-103",
+      "answer_token_f1": 1.0,
+      "exact_answer_match": true
+    },
+    {
+      "request_id": "measurement_00_005",
+      "scenario": "course_prefix_after_eviction",
+      "question": "What is the review time in hours plus six?",
+      "answers": [
+        "16"
+      ],
+      "output_text": "16 hours",
+      "answer_token_f1": 0.6666666666666666,
+      "exact_answer_match": false
+    },
+    {
+      "request_id": "measurement_00_006",
+      "scenario": "repeated_faq_exact_prompt",
+      "question": "What is the review time in hours plus six?",
+      "answers": [
+        "16"
+      ],
+      "output_text": "16 hours",
+      "answer_token_f1": 0.6666666666666666,
+      "exact_answer_match": false
+    },
+    {
+      "request_id": "measurement_00_007",
+      "scenario": "new_question_same_course",
+      "question": "Which storage format is assigned to this lesson?",
+      "answers": [
+        "row-major blocks"
+      ],
+      "output_text": "row-major blocks",
+      "answer_token_f1": 1.0,
+      "exact_answer_match": true
+    }
+  ],
+  "scope": "synthetic reference-answer token overlap; no teacher review or natural classroom-quality claim",
+  "formal_quality_gate_pass": false
+}

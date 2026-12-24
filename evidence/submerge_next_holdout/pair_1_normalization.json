@@ -1,0 +1,38 @@
+{
+  "spec_id": "submerge_next_holdout_1_normalization_v1",
+  "status": "frozen_before_inference",
+  "scope": "controlled_synthetic_document_independent_holdout",
+  "document": "Course note: Database normalization reduces redundancy and update anomalies. First normal form requires atomic attributes, second normal form removes partial dependency on a composite key, and third normal form removes transitive dependency on a non-key attribute. A functional dependency describes how one attribute determines another.\n",
+  "repetitions": 20,
+  "requests": [
+    {
+      "request_id": "holdout_1_normalization_beginner",
+      "student_context": "Student profile: beginner; give a short answer.",
+      "question": "How do second and third normal forms address different dependencies?"
+    },
+    {
+      "request_id": "holdout_1_normalization_advanced",
+      "student_context": "Student profile: senior learner preparing for a detailed course examination; provide a precise technical explanation.",
+      "question": "Using the course note, explain why partial and transitive dependencies create update anomalies and how normalization removes them."
+    }
+  ],
+  "construction": "Different-length profiles precede and shift the shared document; questions differ.",
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 8,
+    "ignore_eos": true,
+    "enable_thinking": false
+  },
+  "output_agreement_threshold": 0.9,
+  "rank_policy": "frozen_by_quality_tier_calibration_before_holdout_inference",
+  "allowed_claims": [
+    "controlled_real_model_quality",
+    "reconstruction",
+    "actual_PD_payload"
+  ],
+  "forbidden_claims": [
+    "natural_classroom",
+    "teacher_reviewed_dataset",
+    "production_performance"
+  ]
+}

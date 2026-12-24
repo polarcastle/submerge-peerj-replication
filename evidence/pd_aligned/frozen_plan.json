@@ -1,0 +1,33 @@
+{
+  "plan_id": "pd_frozen_rc_psm_development_pair0_v1",
+  "status": "frozen_before_validation_inference",
+  "frozen_on": "2026-12-24",
+  "source_evidence": "packed_cohort_pd_smoke_v4/producer/shadow",
+  "selection_scope": "development_pair_only",
+  "selection_rule": "principal_angle_score>=0.90 AND positive_complete_logical_byte_gain",
+  "cohort_tau": 0.90,
+  "cohort_eta": 0.15,
+  "formal_safety_gate_pass": false,
+  "layer_mask": [[3, true], [7, true], [11, true], [15, true], [19, false], [23, false], [27, true], [31, false]],
+  "development_prompt_hashes": [
+    "b10c6cd40f0146ae0b30bb7c841fa97e1dbb96872e2ccac7b9febf3b8a80dc50",
+    "0061aad1b3f080c78d69dbe42eb22e168f6d4572688db7ef22b8faef11740102"
+  ],
+  "validation_prompt_hashes": [
+    "25fe68a79282e9ed4b4935a33bab62f767556f3da60d64f071c911f8dbf0a154",
+    "e3c5a24e44329d111e89169c684c0efc0763bc9049fae1f2d249caca0f7273fa"
+  ],
+  "development_layers": [
+    {"layer_idx": 3, "score": 0.9343891739845276, "independent_bytes": 3044608, "member_bytes": 2527744},
+    {"layer_idx": 7, "score": 0.9366067945957184, "independent_bytes": 3044608, "member_bytes": 2527744},
+    {"layer_idx": 11, "score": 0.9454094171524048, "independent_bytes": 3044608, "member_bytes": 2527744},
+    {"layer_idx": 15, "score": 0.9101360738277435, "independent_bytes": 3044608, "member_bytes": 2527744},
+    {"layer_idx": 27, "score": 0.9140909910202026, "independent_bytes": 3044608, "member_bytes": 2527744}
+  ],
+  "validation_prompt_indices": [2, 3],
+  "notes": [
+    "The mask is frozen before prompts 2 and 3 are executed",
+    "The original formal RC-PSM safety-gate failure remains in effect",
+    "Validation uses the same synthetic generator and is not natural-classroom evidence"
+  ]
+}

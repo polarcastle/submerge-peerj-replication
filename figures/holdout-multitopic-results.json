@@ -1,0 +1,114 @@
+{
+  "topics": [
+    "deadlock",
+    "normalization",
+    "backpropagation",
+    "raid",
+    "scheduling",
+    "btree"
+  ],
+  "arms": [
+    "independent",
+    "aligned_fixed",
+    "aligned_allocated"
+  ],
+  "native_quality_by_topic": {
+    "independent": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.375
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.875,
+        1.0
+      ]
+    ],
+    "aligned_fixed": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.75
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.875,
+        1.0
+      ]
+    ],
+    "aligned_allocated": [
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.875,
+        1.0
+      ]
+    ]
+  },
+  "payload_saving_cluster_95_interval": [
+    0.009093927730990195,
+    0.015486127507362793
+  ],
+  "pair_plot_statistic": "minimum_of_two_per_request_native_agreement_scores",
+  "pair_pass_rule": "both_requests_must_have_native_agreement_at_least_0.90",
+  "interval_method": {
+    "name": "cluster_percentile_bootstrap",
+    "resampling_unit": "prompt_pair_cluster",
+    "resamples": 10000,
+    "seed": 20261224,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "quantile_interpolation": "linear",
+    "scope": "exploratory_descriptive_six_cluster_resampling"
+  },
+  "prompt_level_not_process_level_inference": true
+}

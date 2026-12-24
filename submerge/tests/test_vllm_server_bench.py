@@ -8,10 +8,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from scripts.rev7_vllm_server_bench import (GPUMemoryMonitor, _arrival_offsets,
+from scripts.rev7_vllm_server_bench import (GPUMemoryMonitor, ProcessTreeMemoryMonitor,
+                                            _arrival_offsets,
                                             _chat_template_arguments, _cpu_offload_arguments,
-                                            _execute_round,
-                                            _measurement_summary,
+                                            _execute_round, _kv_transfer_arguments,
+                                            _live_disk_storage, _measurement_summary,
                                             _parse_nvidia_smi_memory,
                                             _percentile, _prompts, _stream_request,
                                             _submerge_capture_summary, _submerge_server_command)
@@ -20,6 +21,7 @@ from submerge.constants import FULL_ATTN_LAYERS
 
 class _SSEHandler(BaseHTTPRequestHandler):
     include_usage = True
+    cached_tokens = None
 
     def do_POST(self):
         self.send_response(200)
@@ -34,6 +36,8 @@ class _SSEHandler(BaseHTTPRequestHandler):
             self.wfile.write(f"data: {json.dumps(chunk)}\n\n".encode())
         if self.include_usage:
             usage = {"choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 2}}
+            if self.cached_tokens is not None:
+                usage["usage"]["prompt_tokens_details"] = {"cached_tokens": self.cached_tokens}
             self.wfile.write(f"data: {json.dumps(usage)}\n\n".encode())
         self.wfile.write(b"data: [DONE]\n\n")
         self.close_connection = True
@@ -80,6 +84,17 @@ def test_stream_request_reads_ttft_usage_and_output():
     assert record["e2e_ms"] >= record["ttft_ms"]
 
 
+def test_stream_request_records_cached_and_computed_prompt_tokens():
+    class CachedUsage(_SSEHandler):
+        cached_tokens = 3
+
+    with _server(CachedUsage) as server:
+        record = _stream_request(server.server_address[1], "test-model", "hello", 4, "cached")
+    assert record["status"] == "ok"
+    assert record["cached_prompt_tokens"] == 3
+    assert record["computed_prompt_tokens"] == 2
+
+
 def test_stream_request_rejects_missing_token_usage():
     class NoUsage(_SSEHandler):
         include_usage = False
@@ -111,6 +126,20 @@ def test_gpu_monitor_records_whole_card_peak():
     assert _parse_nvidia_smi_memory("123\n") == 123
 
 
+def test_process_tree_monitor_records_peak_rss():
+    called = threading.Event()
+
+    def query():
+        called.set()
+        return 2048
+
+    monitor = ProcessTreeMemoryMonitor(0, query_fn=query)
+    monitor.start()
+    assert called.wait(timeout=2)
+    result = monitor.stop()
+    assert result["host_process_tree_rss_mib_max"] == 2.0
+
+
 def test_shared_prompts_keep_long_prefix_and_unique_prompts_vary():
     unique = _prompts("unique", 8)
     shared = _prompts("shared", 8)
@@ -120,6 +149,9 @@ def test_shared_prompts_keep_long_prefix_and_unique_prompts_vary():
     assert all(text.endswith(("What is the main topic?", "Why is the reservoir important?",
                              "Which processes are described?", "What does the report measure?"))
                for text in shared)
+    classroom = _prompts("classroom", 2)
+    assert len(classroom[0]) > 4 * len(shared[0])
+    assert classroom[0].split("\n\nQuestion")[0] == classroom[1].split("\n\nQuestion")[0]
 
 
 class _CompletionHandler(_SSEHandler):
@@ -231,6 +263,34 @@ def test_negative_prefix_flag_is_accepted_by_benchmark_cli():
     assert "--no-enable_prefix_caching" in result.stdout
 
 
+def test_kv_transfer_arguments_preserve_connector_and_disk_configuration():
+    extra = json.dumps({"kv_offload_backend": "disk", "disk_path": "/tmp/kv"})
+    arguments = _kv_transfer_arguments(
+        "SimpleCPUOffloadConnector", "kv_both", extra, "fail")
+    assert arguments[0] == "--kv-transfer-config"
+    assert json.loads(arguments[1]) == {
+        "kv_connector": "SimpleCPUOffloadConnector",
+        "kv_role": "kv_both",
+        "kv_connector_extra_config": {"kv_offload_backend": "disk", "disk_path": "/tmp/kv"},
+        "kv_load_failure_policy": "fail",
+    }
+    assert _kv_transfer_arguments(None, "kv_both", "{}", "fail") == []
+    with pytest.raises(ValueError, match="JSON object"):
+        _kv_transfer_arguments("Connector", "kv_both", "[]", "fail")
+
+
+def test_live_disk_storage_records_pre_shutdown_file(tmp_path):
+    path = tmp_path / "kv.rank_0"
+    path.write_bytes(b"x" * 4096)
+    extra = json.dumps({"kv_offload_backend": "disk", "disk_path": str(tmp_path / "kv")})
+    result = _live_disk_storage(extra)
+    assert result["exists"] is True
+    assert result["file_bytes"] == 4096
+    assert result["allocated_bytes"] >= 4096
+    path.unlink()
+    assert _live_disk_storage(extra)["exists"] is False
+
+
 def test_multi_mode_cli_flags_and_registry_requirement(tmp_path):
     result = subprocess.run([sys.executable, "scripts/rev7_vllm_server_bench.py",
                              "--submerge_multi_independent", "--submerge_cohort",
@@ -259,6 +319,20 @@ def test_ignore_eos_is_sent_and_recorded():
                                  ignore_eos=True)
     assert server.payload["ignore_eos"] is True
     assert record["ignore_eos"] is True
+
+
+def test_kv_transfer_params_are_forwarded_to_remote_prefill_request():
+    class TransferHandler(_SSEHandler):
+        def do_POST(self):
+            self.server.payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            super().do_POST()
+
+    params = {"do_remote_prefill": True, "remote_engine_id": "engine-p"}
+    with _server(TransferHandler) as server:
+        record = _stream_request(server.server_address[1], "model", "hello", 4, "remote",
+                                 kv_transfer_params=params)
+    assert server.payload["kv_transfer_params"] == params
+    assert record["status"] == "ok"
 
 
 def test_chat_template_arguments_explicitly_disable_thinking():

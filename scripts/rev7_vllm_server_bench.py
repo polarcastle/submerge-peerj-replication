@@ -42,6 +42,19 @@ def _health(port: int) -> bool:
         return False
 
 
+def _read_metrics(port: int) -> str:
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    try:
+        conn.request("GET", "/metrics")
+        response = conn.getresponse()
+        payload = response.read().decode("utf-8")
+        if response.status != 200:
+            raise RuntimeError(f"metrics endpoint returned HTTP {response.status}")
+        return payload
+    finally:
+        conn.close()
+
+
 def _parse_nvidia_smi_memory(text: str) -> int:
     line = text.strip().splitlines()[0].strip()
     if not line:
@@ -83,6 +96,53 @@ class GPUMemoryMonitor:
         return {"gpu_memory_used_mib_max": max(self.values, default=None)}
 
 
+def _process_tree_rss_kib(root_pid: int) -> int:
+    result = subprocess.run(["ps", "-eo", "pid=,ppid=,rss="],
+                            capture_output=True, text=True, timeout=5)
+    if result.returncode != 0:
+        raise RuntimeError("failed to query process-tree RSS")
+    children = {}
+    rss = {}
+    for line in result.stdout.splitlines():
+        pid, ppid, value = (int(item) for item in line.split())
+        children.setdefault(ppid, []).append(pid)
+        rss[pid] = value
+    total = 0
+    pending = [root_pid]
+    seen = set()
+    while pending:
+        pid = pending.pop()
+        if pid in seen:
+            continue
+        seen.add(pid)
+        total += rss.get(pid, 0)
+        pending.extend(children.get(pid, []))
+    return total
+
+
+class ProcessTreeMemoryMonitor:
+    def __init__(self, pid: int, query_fn=None):
+        self.query_fn = query_fn or (lambda: _process_tree_rss_kib(pid))
+        self.values = []
+        self.stop_event = threading.Event()
+        self.thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self):
+        while not self.stop_event.wait(0.5):
+            try:
+                self.values.append(self.query_fn())
+            except (ProcessLookupError, RuntimeError, subprocess.SubprocessError):
+                return
+
+    def start(self):
+        self.thread.start()
+
+    def stop(self) -> dict:
+        self.stop_event.set()
+        self.thread.join(timeout=10)
+        return {"host_process_tree_rss_mib_max": max(self.values, default=0) / 1024}
+
+
 def _prompts(mode: str, n_requests: int) -> list[str]:
     if mode == "unique":
         base = ["Explain KV cache in one short sentence.",
@@ -90,10 +150,11 @@ def _prompts(mode: str, n_requests: int) -> list[str]:
                 "Name one benefit of low-rank compression.",
                 "Why is memory important during LLM inference?"]
         return [base[i % len(base)] for i in range(n_requests)]
-    if mode != "shared":
+    if mode not in ("shared", "classroom"):
         raise ValueError(f"unknown prompt mode: {mode}")
+    repetitions = 64 if mode == "classroom" else 8
     document = ("The city reservoir stores water for the town. "
-                "The report describes rainfall, pipes, treatment, and annual usage. ") * 8
+                "The report describes rainfall, pipes, treatment, and annual usage. ") * repetitions
     questions = ["What is the main topic?", "Why is the reservoir important?",
                  "Which processes are described?", "What does the report measure?"]
     return [f"Summarize the report in one sentence.\n\nReport:\n{document}\n\n"
@@ -127,6 +188,34 @@ def _cpu_offload_arguments(cpu_offload_gb: float, offload_backend: str) -> list[
         return []
     return ["--cpu-offload-gb", str(cpu_offload_gb),
             "--offload-backend", offload_backend]
+
+
+def _kv_transfer_arguments(connector: str | None, role: str, extra_config: str,
+                           failure_policy: str) -> list[str]:
+    if connector is None:
+        return []
+    config = json.loads(extra_config)
+    if not isinstance(config, dict):
+        raise ValueError("kv_connector_extra_config must be a JSON object")
+    value = {
+        "kv_connector": connector,
+        "kv_role": role,
+        "kv_connector_extra_config": config,
+        "kv_load_failure_policy": failure_policy,
+    }
+    return ["--kv-transfer-config", json.dumps(value, separators=(",", ":"))]
+
+
+def _live_disk_storage(extra_config: str) -> dict | None:
+    config = json.loads(extra_config)
+    if config.get("kv_offload_backend") != "disk":
+        return None
+    path = Path(str(config["disk_path"]) + ".rank_0")
+    if not path.exists():
+        return {"exists": False, "file_bytes": 0, "allocated_bytes": 0}
+    stat = path.stat()
+    return {"exists": True, "path": str(path), "file_bytes": stat.st_size,
+            "allocated_bytes": stat.st_blocks * 512}
 
 
 def _submerge_capture_summary(out: Path, mode: str, *, expected_tokens: int | None = None,
@@ -213,7 +302,8 @@ def _submerge_capture_summary_multi(out: Path, registry_path: str, *,
 
 def _stream_request(port: int, model: str, prompt: str | list[int], max_tokens: int,
                     request_id: str, *, arrival_time: float | None = None,
-                    ignore_eos: bool = False, return_token_ids: bool = False) -> dict:
+                    ignore_eos: bool = False, return_token_ids: bool = False,
+                    kv_transfer_params: dict | None = None) -> dict:
     started = arrival_time if arrival_time is not None else time.perf_counter()
     queue_delay_ms = (time.perf_counter() - started) * 1000 if arrival_time is not None else 0.0
     token_prompt = not isinstance(prompt, str)
@@ -228,6 +318,8 @@ def _stream_request(port: int, model: str, prompt: str | list[int], max_tokens: 
         }
         if return_token_ids:
             payload_dict["return_token_ids"] = True
+        if kv_transfer_params is not None:
+            payload_dict["kv_transfer_params"] = kv_transfer_params
         if token_prompt:
             if not prompt or not all(isinstance(token, int) and not isinstance(token, bool)
                                      and token >= 0 for token in prompt):
@@ -275,11 +367,19 @@ def _stream_request(port: int, model: str, prompt: str | list[int], max_tokens: 
             raise RuntimeError("returned token IDs do not match completion token usage")
         end_ms = (time.perf_counter() - started) * 1000
         ttft_ms = first_content_ms if first_content_ms is not None else end_ms
+        prompt_tokens = int(usage.get("prompt_tokens") or 0)
+        prompt_details = usage.get("prompt_tokens_details") or {}
+        cached_tokens = prompt_details.get("cached_tokens")
+        cached_tokens = int(cached_tokens) if cached_tokens is not None else None
         record.update({
             "status": "ok", "ttft_ms": ttft_ms, "e2e_ms": end_ms,
             "tpot_ms": (end_ms - ttft_ms) / max(completion_tokens - 1, 1),
             "completion_tokens": completion_tokens,
-            "prompt_tokens": int(usage.get("prompt_tokens") or 0),
+            "prompt_tokens": prompt_tokens,
+            "cached_prompt_tokens": cached_tokens,
+            "computed_prompt_tokens": prompt_tokens - cached_tokens
+                if cached_tokens is not None else None,
+            "return_token_ids": return_token_ids,
             "text": "".join(text_parts),
             "output_token_ids": output_token_ids if return_token_ids else None,
         })
@@ -430,9 +530,10 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--n_requests", type=int, default=4)
     parser.add_argument("--concurrency", type=int, default=2)
+    parser.add_argument("--max_num_seqs", type=int, default=None)
     parser.add_argument("--max_tokens", type=int, default=16)
     parser.add_argument("--ignore_eos", action="store_true")
-    parser.add_argument("--prompt_mode", choices=["unique", "shared", "hardmerge", "course_qa"], default="unique")
+    parser.add_argument("--prompt_mode", choices=["unique", "shared", "classroom", "hardmerge", "course_qa"], default="unique")
     parser.add_argument("--submerge_mode", choices=["native", "shadow", "active"], default="native")
     parser.add_argument("--submerge_multi_independent", action="store_true")
     parser.add_argument("--submerge_cohort", action="store_true")
@@ -468,14 +569,29 @@ def main() -> None:
     parser.add_argument("--cpu_offload_gb", type=float, default=0.0)
     parser.add_argument("--offload_backend", choices=["auto", "uva", "prefetch"], default="auto")
     parser.add_argument("--kv_cache_memory_bytes", type=int, default=None)
+    parser.add_argument("--model_dtype", default="bfloat16")
+    parser.add_argument("--kv_cache_dtype", default="auto")
+    parser.add_argument("--kv_cache_metrics", action="store_true")
+    parser.add_argument("--enable_logging_iteration_details", action="store_true")
+    parser.add_argument("--return_token_ids", action="store_true")
+    parser.add_argument("--kv_connector", default=None)
+    parser.add_argument("--kv_role", choices=["kv_producer", "kv_consumer", "kv_both"], default="kv_both")
+    parser.add_argument("--kv_connector_extra_config", default="{}")
+    parser.add_argument("--kv_load_failure_policy", choices=["fail", "recompute"], default="fail")
     parser.add_argument("--startup_timeout_s", type=float, default=600)
     args = parser.parse_args()
     if min(args.n_requests, args.concurrency, args.max_tokens, args.repetitions) <= 0 \
             or args.warmup_requests < 0:
         raise SystemExit("request counts, repetitions and max_tokens must be positive")
+    if args.max_num_seqs is not None and args.max_num_seqs <= 0:
+        raise SystemExit("max_num_seqs must be positive")
     if args.prompt_mode in ("hardmerge", "course_qa") and args.max_input_tokens < 2:
         raise SystemExit("HardMerge/CourseQA max_input_tokens must be at least 2")
     multi = args.submerge_multi_independent or args.submerge_cohort
+    if args.kv_connector and not args.enable_prefix_caching:
+        raise SystemExit("KV transfer/offload connectors require prefix caching")
+    if args.kv_connector and args.submerge_mode != "native":
+        raise SystemExit("KV transfer/offload connectors are validated only for native serving")
     if args.native_cache_eviction and not (multi and args.hybrid_workload and args.ignore_eos):
         raise SystemExit("native-cache eviction requires fixed-length multi-request hybrid workloads")
     if args.cold_cohort and args.native_cache_eviction:
@@ -534,12 +650,22 @@ def main() -> None:
         raise SystemExit(f"refuse to overwrite an existing benchmark summary: {summary_path}")
     result = {"status": "production_server_smoke_running", "model": args.model,
               "n_requests": args.n_requests, "concurrency": args.concurrency,
+              "max_num_seqs": args.max_num_seqs,
               "max_tokens": args.max_tokens, "prompt_mode": args.prompt_mode,
               "max_model_len": args.max_model_len,
               "gpu_memory_utilization": args.gpu_memory_utilization,
               "cpu_offload_gb": args.cpu_offload_gb,
               "offload_backend": args.offload_backend if args.cpu_offload_gb > 0 else None,
               "kv_cache_memory_bytes": args.kv_cache_memory_bytes,
+              "model_dtype": args.model_dtype,
+              "kv_cache_dtype": args.kv_cache_dtype,
+              "kv_cache_metrics": args.kv_cache_metrics,
+              "enable_logging_iteration_details": args.enable_logging_iteration_details,
+              "return_token_ids": args.return_token_ids,
+              "kv_connector": args.kv_connector,
+              "kv_transfer_config": _kv_transfer_arguments(
+                  args.kv_connector, args.kv_role, args.kv_connector_extra_config,
+                  args.kv_load_failure_policy),
               "ignore_eos": args.ignore_eos,
               "enable_prefix_caching": args.enable_prefix_caching,
               "enable_chunked_prefill": False,
@@ -575,6 +701,7 @@ def main() -> None:
               "goodput_evaluated": False}
     measurement_indices = list(range(args.n_requests))
     process = None
+    host_monitor = None
     log_path = out / "server.log"
     monitor = GPUMemoryMonitor()
     monitor.start()
@@ -641,15 +768,26 @@ def main() -> None:
             if workload else None
         command = [sys.executable, "-m", "vllm.entrypoints.openai.api_server",
                    "--model", args.model, "--host", "127.0.0.1", "--port", str(args.port),
-                   "--dtype", "bfloat16", "--max-model-len", str(args.max_model_len),
+                   "--dtype", args.model_dtype, "--max-model-len", str(args.max_model_len),
+                   "--kv-cache-dtype", args.kv_cache_dtype,
                    "--gpu-memory-utilization", str(args.gpu_memory_utilization), "--enforce-eager"]
+        if args.kv_cache_metrics:
+            command.append("--kv-cache-metrics")
+        if args.enable_logging_iteration_details:
+            command.append("--enable-logging-iteration-details")
+        if args.max_num_seqs is not None:
+            command.extend(["--max-num-seqs", str(args.max_num_seqs)])
         if args.cold_cohort:
-            command.extend(["--max-num-seqs", str(args.concurrency),
-                            "--max-num-batched-tokens", "4096"])
+            if args.max_num_seqs is None:
+                command.extend(["--max-num-seqs", str(args.concurrency)])
+            command.extend(["--max-num-batched-tokens", "4096"])
         if args.native_cache_eviction:
             command.extend(["--max-num-seqs", "1"])
         if args.kv_cache_memory_bytes is not None:
             command.extend(["--kv-cache-memory-bytes", str(args.kv_cache_memory_bytes)])
+        command.extend(_kv_transfer_arguments(
+            args.kv_connector, args.kv_role, args.kv_connector_extra_config,
+            args.kv_load_failure_policy))
         command.extend(_cpu_offload_arguments(args.cpu_offload_gb, args.offload_backend))
         command.append("--enable-prefix-caching" if args.enable_prefix_caching
                        else "--no-enable-prefix-caching")
@@ -698,6 +836,8 @@ def main() -> None:
             process = subprocess.Popen(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
                                        env=server_env, preexec_fn=os.setsid)
             result["server_pid"] = process.pid
+            host_monitor = ProcessTreeMemoryMonitor(process.pid)
+            host_monitor.start()
             deadline = time.monotonic() + args.startup_timeout_s
             while time.monotonic() < deadline:
                 if process.poll() is not None:
@@ -719,13 +859,15 @@ def main() -> None:
                     repetition, phase,
                     arrival_rate=args.arrival_rate if phase == "measurement" else 0.0,
                     arrival_seed=args.arrival_seed + repetition, workload=workload,
-                    ignore_eos=args.ignore_eos, return_token_ids=bool(args.hybrid_workload))
+                    ignore_eos=args.ignore_eos,
+                    return_token_ids=args.return_token_ids or bool(args.hybrid_workload))
 
             warmup_indices = warmup_indices if args.hybrid_workload else \
                 [i % len(prompts) for i in range(args.warmup_requests)]
             warmup_records, warmup_wall_ms, _ = execute_round(warmup_indices, 0, "warmup") \
                 if warmup_indices else ([], 0.0, {})
             _write_jsonl(out / "warmup_records.jsonl", warmup_records)
+            (out / "metrics_warmup.prom").write_text(_read_metrics(args.port))
             result["warmup_wall_ms"] = warmup_wall_ms
             result["warmup_failed"] = sum(r["status"] != "ok" for r in warmup_records)
             if result["warmup_failed"]:
@@ -751,6 +893,8 @@ def main() -> None:
                 }, indent=2) + "\n")
             wall_ms = sum(row["wall_ms"] for row in rounds)
             result["rounds"] = rounds
+        (out / "metrics.prom").write_text(_read_metrics(args.port))
+        result["disk_storage_during_run"] = _live_disk_storage(args.kv_connector_extra_config)
         result.update(_measurement_summary(records, wall_ms))
         last_prompt_tokens = records[-1].get("prompt_tokens") if records else None
         if args.submerge_prefix_first:
@@ -846,6 +990,8 @@ def main() -> None:
     finally:
         result["gpu_memory_after_mib"] = _query_gpu_memory_mib()
         result.update(monitor.stop())
+        if host_monitor is not None:
+            result.update(host_monitor.stop())
         if process is not None and process.poll() is None:
             try:
                 os.killpg(os.getpgid(process.pid), signal.SIGTERM)

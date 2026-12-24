@@ -1,0 +1,23 @@
+{
+  "status": "course_qa_pairs_features_complete",
+  "model": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+  "dataset": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v5/native_eviction_micro_v1/micro_00/dataset",
+  "split": "validation",
+  "selection": "pairs",
+  "selected_ids": [
+    "validation_l2048_multisource_01_attention_mechanisms_0000_c1_hybrid"
+  ],
+  "n_selected": 1,
+  "n_unique_requests": 2,
+  "rank": 96,
+  "max_tokens": 16384,
+  "raw_keys_persisted": false,
+  "labels_ready": false,
+  "n_prefill_feature_calls": 2,
+  "total_prefill_feature_ms": 2496.8496869987575,
+  "max_peak_memory_mib": 0.0,
+  "feature_cache_bytes": 20028720,
+  "frozen_thresholds_sha256": null,
+  "formal_test_started": false,
+  "test_tuning_allowed": false
+}

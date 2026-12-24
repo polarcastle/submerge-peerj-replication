@@ -1,0 +1,81 @@
+{
+  "status": "aligned_pd_evidence_manifest",
+  "files": {
+    "native_bf16_summary.json": {
+      "path": "repeat_native_bf16_v2/summary.json",
+      "sha256": "42c87791278f64a68c1af3189f1829e55c42eb6f4243fcbefa43013d92defa86"
+    },
+    "native_bf16_protocol.json": {
+      "path": "repeat_native_bf16_v2/protocol.json",
+      "sha256": "e2e34d7ef0e02dd31a365891e02cf6011b089220c7d08ee779f28f40d324bff9"
+    },
+    "native_fp8_transfer_audit.json": {
+      "path": "native_fp8_existing_transfer_audit.json",
+      "sha256": "9eb0aa127ff4660db57ed6527bd95ff03edf99106b816de228dfa1f8f821fd34"
+    },
+    "independent_summary.json": {
+      "path": "repeat_independent_svd_pd_v2/summary.json",
+      "sha256": "a787c483f59bde9ce35ae6a5c084c9c0ba665fb358fc6305e9a2fce83039064f"
+    },
+    "native_prefix_summary.json": {
+      "path": "repeat_native_prefix_partial_v2/summary.json",
+      "sha256": "94150083116d41356c1565cc2aace15fa2212b3f0da3704f047c07966e1ce354"
+    },
+    "packed_independent_summary.json": {
+      "path": "repeat_packed_independent_pair_v1/summary.json",
+      "sha256": "197725aba50c379fb536a56988d9c6a4f360a62fa00d7f815dcac9378b648a58"
+    },
+    "packed_cohort_summary.json": {
+      "path": "repeat_packed_cohort_pd_v1/summary.json",
+      "sha256": "75469438096cd99c7142356eeaae63d9a05e161d41638938fa08ae2b6db92579"
+    },
+    "pool224_summary.json": {
+      "path": "repeat_independent_svd_pd_pool224_v1/summary.json",
+      "sha256": "919a1e0ffdeb949ebe3a4d5d27dbbd322b6d2699b854745eff09b53ad666f278"
+    },
+    "pool224_protocol.json": {
+      "path": "repeat_independent_svd_pd_pool224_v1/protocol.json",
+      "sha256": "fcbe6e69290990c4089e95398374600cef9f486388edf13b9454d2c6361994c0"
+    },
+    "pool224_native_failure.json": {
+      "path": "native_bf16_smoke/run_state.json",
+      "sha256": "45ba216de547e02b31f97dfddc680c577b3bbc38315d1b2a6be0c72a6617ecdc"
+    },
+    "validation_negative_audit.json": {
+      "path": "validation_negative_audit.json",
+      "sha256": "f83803a3f5a15032038912f2f89490b9779242d176e2da3c21f8736e6a67d0ab"
+    },
+    "frozen_validation_protocol.json": {
+      "path": "frozen_rc_psm_pd_validation_v2.json",
+      "sha256": "a7584fd3962ed6e00848d10cf4db5464d92d6fde3833d67d6e538f7f10f20bee"
+    },
+    "frozen_plan.json": {
+      "path": "frozen_rc_psm_pair_plan_v1.json",
+      "sha256": "7da19210d64499227475c9f1457224ba4eac13ab0215dcbf39202e4e59c5dac2"
+    },
+    "aligned_analysis.json": {
+      "path": "aligned_analysis_with_prefix.json",
+      "sha256": "c9493a7f7111fef26f279d8840afe83ad1a55d0f3681fe30431c545d4757a749"
+    },
+    "cohort_analysis.json": {
+      "path": "cohort_same_transport_analysis.json",
+      "sha256": "d419ffce734173d1f159d7ed822edfd08bc64ba7cec3d0378bcab47cdfea11b4"
+    },
+    "packed_cohort_diagnostic_run_state.json": {
+      "path": "packed_cohort_pd_smoke_v4/run_state.json",
+      "sha256": "59cd7688c7bc4a2f885e8b7352bb95b2c6b1eef1eb2ff2e078587ce96df1f95f"
+    },
+    "packed_independent_diagnostic_run_state.json": {
+      "path": "packed_independent_pair_smoke_v1/run_state.json",
+      "sha256": "9806e81778182d19781478638ae081e79cbb4c0226e74e05d4465a3ab14baf9b"
+    },
+    "independent_rounds.jsonl": {
+      "path": "repeat_independent_svd_pd_v2/round_*/run_state.json and decode records",
+      "sha256": "1e24d809f4aa8c33be2fe894c7ac18efab2f69d4116bb7e4670fae7b37dde68f"
+    },
+    "native_prefix_rounds.jsonl": {
+      "path": "repeat_native_prefix_partial_v2/round_*/run_state.json and decode records",
+      "sha256": "257c7f9e4fa9711828fd0618d4f6fad7087740f4fb513fb050c031f263678817"
+    }
+  }
+}

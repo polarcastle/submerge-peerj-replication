@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_0",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 856.8734909931663,
+  "e2e_ms": 1228.1908149889205,
+  "tpot_ms": 53.04533199939345,
+  "completion_tokens": 8,
+  "prompt_tokens": 1221,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "The four necessary conditions for deadlock are **",
+  "output_token_ids": [
+    760,
+    2943,
+    5689,
+    4530,
+    364,
+    90130,
+    513,
+    2972
+  ]
+}

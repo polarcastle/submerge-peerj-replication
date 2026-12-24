@@ -1,0 +1,24 @@
+{
+  "status": "pd_transfer_figure_complete",
+  "out": "/home/lxy/llm_svd/results_rev7/classroom_pd_fp8_v1/figures/pd_transfer_measured.png",
+  "single_nixl_bytes": [
+    108134400.0,
+    87162880.0,
+    78774272.0
+  ],
+  "single_control_bytes": [
+    0.0,
+    0.0,
+    3679739.0
+  ],
+  "pair_nixl_bytes": [
+    52690944.0,
+    52690944.0
+  ],
+  "pair_control_bytes": [
+    48850041.0,
+    46273178.0
+  ],
+  "single_reduction_vs_bf16": 0.2374858416933002,
+  "same_transport_sharing_reduction": 0.025377565521941706
+}

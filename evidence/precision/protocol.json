@@ -1,0 +1,88 @@
+{
+  "protocol_id": "classroom_pd_fp8_smoke_v5",
+  "status": "frozen_before_inference",
+  "frozen_on": "2026-12-23",
+  "supersedes": {
+    "protocol": "protocol_smoke_v4.json",
+    "reason": "v4 proved 2304 native prefix-hit tokens, but FP8 KV initialization required 0.18 GiB minimum KV with only 0.10 GiB available; v5 raises the shared memory budget without changing the workload or thresholds",
+    "changes": ["gpu_memory_utilization 0.62 -> 0.70"]
+  },
+  "scope": "native_vllm_capability_smoke_only",
+  "claims_allowed": {
+    "native_prefix_reuse": "only_if_observed_in_metrics_and_same_precision_tokens_match",
+    "physical_gpu_memory": "measured_allocated_reserved_and_whole_card_only",
+    "cpu_or_disk_reuse": "only_if_external_hit_is_observed_and_same_precision_tokens_match",
+    "classroom_quality": false,
+    "natural_student_workload": false,
+    "multi_gpu_pd_performance": false,
+    "submerge_prefill_saving": false,
+    "production_performance": false
+  },
+  "models": {
+    "bf16": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text",
+    "fp8": "/home/msi/models/Qwen3.5-4B-FP8"
+  },
+  "vllm_version": "0.35.0",
+  "prompt_mode": "classroom",
+  "n_requests": 2,
+  "warmup_requests": 1,
+  "concurrency": 1,
+  "max_num_seqs": 1,
+  "repetitions": 1,
+  "max_tokens": 8,
+  "ignore_eos": true,
+  "max_model_len": 2048,
+  "gpu_memory_utilization": 0.70,
+  "model_dtype": "bfloat16",
+  "kv_cache_metrics": true,
+  "enable_logging_iteration_details": true,
+  "enable_chunked_prefill": false,
+  "enable_thinking": false,
+  "generation": "greedy",
+  "return_token_ids": true,
+  "memory_warning_threshold_mib": 14336,
+  "memory_redline_mib": 16384,
+  "serial_gpu_engines": true,
+  "connector": {
+    "name": "SimpleCPUOffloadConnector",
+    "kv_role": "kv_both",
+    "kv_load_failure_policy": "fail",
+    "cpu": {
+      "kv_offload_backend": "cpu",
+      "cpu_bytes_to_use": 268435456,
+      "lazy_offload": false
+    },
+    "disk": {
+      "kv_offload_backend": "disk",
+      "cpu_bytes_to_use": 268435456,
+      "disk_capacity_bytes": 1073741824,
+      "disk_buffer_slots": 2,
+      "use_page_cache": false,
+      "lazy_offload": false
+    }
+  },
+  "arms": [
+    {"arm_id": "bf16_no_prefix", "model": "bf16", "kv_cache_dtype": "auto", "prefix": false, "connector": null},
+    {"arm_id": "bf16_prefix", "model": "bf16", "kv_cache_dtype": "auto", "prefix": true, "connector": null},
+    {"arm_id": "bf16_prefix_fp8kv", "model": "bf16", "kv_cache_dtype": "fp8", "prefix": true, "connector": null},
+    {"arm_id": "fp8_prefix_bf16kv", "model": "fp8", "kv_cache_dtype": "auto", "prefix": true, "connector": null},
+    {"arm_id": "fp8_prefix_fp8kv", "model": "fp8", "kv_cache_dtype": "fp8", "prefix": true, "connector": null},
+    {"arm_id": "bf16_prefix_cpu", "model": "bf16", "kv_cache_dtype": "auto", "prefix": true, "connector": "cpu"},
+    {"arm_id": "bf16_prefix_disk", "model": "bf16", "kv_cache_dtype": "auto", "prefix": true, "connector": "disk"}
+  ],
+  "required_same_precision_comparisons": [
+    ["bf16_no_prefix", "bf16_prefix"],
+    ["bf16_prefix", "bf16_prefix_cpu"],
+    ["bf16_prefix", "bf16_prefix_disk"]
+  ],
+  "cross_weight_precision_comparisons": [
+    {"left": "bf16_prefix", "right": "fp8_prefix_bf16kv", "exact_match_required": false}
+  ],
+  "formal_protocol": {
+    "requires_separate_freeze": true,
+    "repetitions": 5,
+    "teacher_authored_materials_required": true,
+    "two_reviewer_approval_required": true,
+    "real_cache_hit_source_required": true
+  }
+}

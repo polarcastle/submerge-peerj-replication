@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 122.8061540005001,
+  "e2e_ms": 207.60320299996238,
+  "tpot_ms": 12.113864142780326,
+  "completion_tokens": 8,
+  "prompt_tokens": 1444,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "The report details the city reservoir's function",
+  "output_token_ids": [
+    760,
+    1830,
+    3447,
+    279,
+    3177,
+    42936,
+    579,
+    709
+  ]
+}

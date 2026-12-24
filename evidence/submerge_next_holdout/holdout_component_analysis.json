@@ -1,0 +1,1318 @@
+{
+  "status": "submerge_next_holdout_components_pass",
+  "source": "actual_online_packed_cohort_payload.bin",
+  "accounting_scope": "member_bytes_by_actual_layer_mode; offline admitted-only planning cap is neither an online nor total-member cap",
+  "n_pairs": 6,
+  "pairs": [
+    {
+      "pair_index": 0,
+      "topic": "deadlock",
+      "arms": {
+        "independent": {
+          "payload_sha256": "5251b53f31a9d02e6a6ad5c8395d960fd819e545e636b18aba4f8c55df5d8c33",
+          "admitted_member_bytes": 0,
+          "fallback_member_bytes": 36569088,
+          "total_member_bytes": 36569088,
+          "total_master_bytes": 36274176,
+          "total_logical_bytes": 72843264,
+          "n_admitted_layers": 0,
+          "n_fallback_layers": 8,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            }
+          ]
+        },
+        "aligned_fixed": {
+          "payload_sha256": "8a6b920ff4cd8dd5e666045b6062b3c7f6f16222132aa58f53122468230d917e",
+          "admitted_member_bytes": 3585572,
+          "fallback_member_bytes": 31997952,
+          "total_member_bytes": 35583524,
+          "total_master_bytes": 36274176,
+          "total_logical_bytes": 71857700,
+          "n_admitted_layers": 1,
+          "n_fallback_layers": 7,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3585572,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 8119844
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            }
+          ]
+        },
+        "aligned_allocated": {
+          "payload_sha256": "8a6b920ff4cd8dd5e666045b6062b3c7f6f16222132aa58f53122468230d917e",
+          "admitted_member_bytes": 3585572,
+          "fallback_member_bytes": 31997952,
+          "total_member_bytes": 35583524,
+          "total_master_bytes": 36274176,
+          "total_logical_bytes": 71857700,
+          "n_admitted_layers": 1,
+          "n_fallback_layers": 7,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3585572,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 8119844
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4571136,
+              "master_bytes": 4534272,
+              "stored_tensor_bytes": 9105408
+            }
+          ]
+        }
+      },
+      "offline_admitted_budget_bytes": 3557488,
+      "offline_admitted_allocated_bytes": 3557488,
+      "offline_within_admitted_budget": true,
+      "online_allocated_admitted_within_offline_budget": false
+    },
+    {
+      "pair_index": 1,
+      "topic": "normalization",
+      "arms": {
+        "independent": {
+          "payload_sha256": "5039e2cb91818f26ad52018ff6dd370ad8f4b150834f025874e09523f146be8c",
+          "admitted_member_bytes": 0,
+          "fallback_member_bytes": 34136064,
+          "total_member_bytes": 34136064,
+          "total_master_bytes": 33693696,
+          "total_logical_bytes": 67829760,
+          "n_admitted_layers": 0,
+          "n_fallback_layers": 8,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            }
+          ]
+        },
+        "aligned_fixed": {
+          "payload_sha256": "6c3ace8bf281c9cde9bd75b2c385f7c14adb366e3b0f5a425dbbe6c3371d04e1",
+          "admitted_member_bytes": 3338972,
+          "fallback_member_bytes": 29869056,
+          "total_member_bytes": 33208028,
+          "total_master_bytes": 33693696,
+          "total_logical_bytes": 66901724,
+          "n_admitted_layers": 1,
+          "n_fallback_layers": 7,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3338972,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 7550684
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            }
+          ]
+        },
+        "aligned_allocated": {
+          "payload_sha256": "6c3ace8bf281c9cde9bd75b2c385f7c14adb366e3b0f5a425dbbe6c3371d04e1",
+          "admitted_member_bytes": 3338972,
+          "fallback_member_bytes": 29869056,
+          "total_member_bytes": 33208028,
+          "total_master_bytes": 33693696,
+          "total_logical_bytes": 66901724,
+          "n_admitted_layers": 1,
+          "n_fallback_layers": 7,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3338972,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 7550684
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4267008,
+              "master_bytes": 4211712,
+              "stored_tensor_bytes": 8478720
+            }
+          ]
+        }
+      },
+      "offline_admitted_budget_bytes": 3295756,
+      "offline_admitted_allocated_bytes": 3295756,
+      "offline_within_admitted_budget": true,
+      "online_allocated_admitted_within_offline_budget": false
+    },
+    {
+      "pair_index": 2,
+      "topic": "backpropagation",
+      "arms": {
+        "independent": {
+          "payload_sha256": "e22294efc7127239516b4e8d6a6fc4a5372ce19049c2ab93700a94f004a7f4e7",
+          "admitted_member_bytes": 0,
+          "fallback_member_bytes": 36003840,
+          "total_member_bytes": 36003840,
+          "total_master_bytes": 35659776,
+          "total_logical_bytes": 71663616,
+          "n_admitted_layers": 0,
+          "n_fallback_layers": 8,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            }
+          ]
+        },
+        "aligned_fixed": {
+          "payload_sha256": "94ef15c3ffb5c50583520ed6df2a0ea897fe4f199dff97aa27c79688d41edf25",
+          "admitted_member_bytes": 3527224,
+          "fallback_member_bytes": 31503360,
+          "total_member_bytes": 35030584,
+          "total_master_bytes": 35659776,
+          "total_logical_bytes": 70690360,
+          "n_admitted_layers": 1,
+          "n_fallback_layers": 7,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3527224,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 7984696
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            }
+          ]
+        },
+        "aligned_allocated": {
+          "payload_sha256": "94ef15c3ffb5c50583520ed6df2a0ea897fe4f199dff97aa27c79688d41edf25",
+          "admitted_member_bytes": 3527224,
+          "fallback_member_bytes": 31503360,
+          "total_member_bytes": 35030584,
+          "total_master_bytes": 35659776,
+          "total_logical_bytes": 70690360,
+          "n_admitted_layers": 1,
+          "n_fallback_layers": 7,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3527224,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 7984696
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4500480,
+              "master_bytes": 4457472,
+              "stored_tensor_bytes": 8957952
+            }
+          ]
+        }
+      },
+      "offline_admitted_budget_bytes": 3494780,
+      "offline_admitted_allocated_bytes": 3494780,
+      "offline_within_admitted_budget": true,
+      "online_allocated_admitted_within_offline_budget": false
+    },
+    {
+      "pair_index": 3,
+      "topic": "raid",
+      "arms": {
+        "independent": {
+          "payload_sha256": "ebb9db998742b93be5f39b2afe2fd8840860734b72ffec9ddc0f626d17cdaf42",
+          "admitted_member_bytes": 0,
+          "fallback_member_bytes": 36470784,
+          "total_member_bytes": 36470784,
+          "total_master_bytes": 36126720,
+          "total_logical_bytes": 72597504,
+          "n_admitted_layers": 0,
+          "n_fallback_layers": 8,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            }
+          ]
+        },
+        "aligned_fixed": {
+          "payload_sha256": "f88a12ce2c595aeb311cead6f07865425cc8eabf8a3cf7cd24f154c0f150d969",
+          "admitted_member_bytes": 7149600,
+          "fallback_member_bytes": 27353088,
+          "total_member_bytes": 34502688,
+          "total_master_bytes": 36126720,
+          "total_logical_bytes": 70629408,
+          "n_admitted_layers": 2,
+          "n_fallback_layers": 6,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3574800,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 8090640
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3574800,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 8090640
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            }
+          ]
+        },
+        "aligned_allocated": {
+          "payload_sha256": "c03b29c5a2f51bab5cafb9576a64964937b9a2ed99c8a56d6cee882794a14761",
+          "admitted_member_bytes": 6885752,
+          "fallback_member_bytes": 27353088,
+          "total_member_bytes": 34238840,
+          "total_master_bytes": 36126720,
+          "total_logical_bytes": 70365560,
+          "n_admitted_layers": 2,
+          "n_fallback_layers": 6,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3006064,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 7521904
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3879688,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 8395528
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4558848,
+              "master_bytes": 4515840,
+              "stored_tensor_bytes": 9074688
+            }
+          ]
+        }
+      },
+      "offline_admitted_budget_bytes": 7084712,
+      "offline_admitted_allocated_bytes": 6810216,
+      "offline_within_admitted_budget": true,
+      "online_allocated_admitted_within_offline_budget": true
+    },
+    {
+      "pair_index": 4,
+      "topic": "scheduling",
+      "arms": {
+        "independent": {
+          "payload_sha256": "0ccd37afe2aa46130477e6a025f9b9ec441fa19705bd630f117a5c11b1188ca3",
+          "admitted_member_bytes": 0,
+          "fallback_member_bytes": 37478400,
+          "total_member_bytes": 37478400,
+          "total_master_bytes": 37257216,
+          "total_logical_bytes": 74735616,
+          "n_admitted_layers": 0,
+          "n_fallback_layers": 8,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            }
+          ]
+        },
+        "aligned_fixed": {
+          "payload_sha256": "570137c708e8e4390093e746082b8eecda447efc6482d04a3e680c5226415397",
+          "admitted_member_bytes": 7352984,
+          "fallback_member_bytes": 28108800,
+          "total_member_bytes": 35461784,
+          "total_master_bytes": 37257216,
+          "total_logical_bytes": 72719000,
+          "n_admitted_layers": 2,
+          "n_fallback_layers": 6,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3676492,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 8333644
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3676492,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 8333644
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            }
+          ]
+        },
+        "aligned_allocated": {
+          "payload_sha256": "41c757381b87ef47b77a29485c833aa403e00f369e0de348944035d98f097225",
+          "admitted_member_bytes": 7355036,
+          "fallback_member_bytes": 28108800,
+          "total_member_bytes": 35463836,
+          "total_master_bytes": 37257216,
+          "total_logical_bytes": 72721052,
+          "n_admitted_layers": 2,
+          "n_fallback_layers": 6,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3364304,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 8021456
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3990732,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 8647884
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4684800,
+              "master_bytes": 4657152,
+              "stored_tensor_bytes": 9341952
+            }
+          ]
+        }
+      },
+      "offline_admitted_budget_bytes": 7314000,
+      "offline_admitted_allocated_bytes": 7314000,
+      "offline_within_admitted_budget": true,
+      "online_allocated_admitted_within_offline_budget": false
+    },
+    {
+      "pair_index": 5,
+      "topic": "btree",
+      "arms": {
+        "independent": {
+          "payload_sha256": "9b066bfd2653b08078cb489b67398935cdcb4e0fec1f1a97a6bc4f84640d96c6",
+          "admitted_member_bytes": 0,
+          "fallback_member_bytes": 39444480,
+          "total_member_bytes": 39444480,
+          "total_master_bytes": 39174144,
+          "total_logical_bytes": 78618624,
+          "n_admitted_layers": 0,
+          "n_fallback_layers": 8,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            }
+          ]
+        },
+        "aligned_fixed": {
+          "payload_sha256": "0bc29e86c564ad0a229b33b7b5f31a36c96d2bc5ca4d67e2baec11218212fd7e",
+          "admitted_member_bytes": 7751032,
+          "fallback_member_bytes": 29583360,
+          "total_member_bytes": 37334392,
+          "total_master_bytes": 39174144,
+          "total_logical_bytes": 76508536,
+          "n_admitted_layers": 2,
+          "n_fallback_layers": 6,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3875516,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 8772284
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3875516,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 8772284
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            }
+          ]
+        },
+        "aligned_allocated": {
+          "payload_sha256": "4ff2a0d257cc17656e8c51c109b6fcd3c7a149c1b240570e4c175c856e54e835",
+          "admitted_member_bytes": 7753084,
+          "fallback_member_bytes": 29583360,
+          "total_member_bytes": 37336444,
+          "total_master_bytes": 39174144,
+          "total_logical_bytes": 76510588,
+          "n_admitted_layers": 2,
+          "n_fallback_layers": 6,
+          "layers": [
+            {
+              "layer_idx": 3,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 7,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 3544880,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 8441648
+            },
+            {
+              "layer_idx": 11,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 15,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 19,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 23,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            },
+            {
+              "layer_idx": 27,
+              "layer_mode": "shared_key_subspace",
+              "member_bytes": 4208204,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9104972
+            },
+            {
+              "layer_idx": 31,
+              "layer_mode": "independent_svd_fallback",
+              "member_bytes": 4930560,
+              "master_bytes": 4896768,
+              "stored_tensor_bytes": 9827328
+            }
+          ]
+        }
+      },
+      "offline_admitted_budget_bytes": 7703328,
+      "offline_admitted_allocated_bytes": 7703328,
+      "offline_within_admitted_budget": true,
+      "online_allocated_admitted_within_offline_budget": false
+    }
+  ],
+  "aggregate_by_arm": {
+    "independent": {
+      "admitted_member_bytes": 0,
+      "fallback_member_bytes": 220102656,
+      "total_member_bytes": 220102656,
+      "total_master_bytes": 218185728,
+      "total_logical_bytes": 438288384
+    },
+    "aligned_fixed": {
+      "admitted_member_bytes": 32705384,
+      "fallback_member_bytes": 178415616,
+      "total_member_bytes": 211121000,
+      "total_master_bytes": 218185728,
+      "total_logical_bytes": 429306728
+    },
+    "aligned_allocated": {
+      "admitted_member_bytes": 32445640,
+      "fallback_member_bytes": 178415616,
+      "total_member_bytes": 210861256,
+      "total_master_bytes": 218185728,
+      "total_logical_bytes": 429046984
+    }
+  },
+  "n_pairs_online_allocated_within_offline_budget": 1,
+  "allocated_vs_fixed_online_member_saving_bytes": 259744,
+  "allocated_vs_fixed_online_member_saving_fraction": 0.0012303086855405194
+}

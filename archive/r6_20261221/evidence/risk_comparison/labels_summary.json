@@ -1,0 +1,67 @@
+{
+  "status": "test_labels_frozen_protocol",
+  "split": "test",
+  "n_pairs": 1234,
+  "n_labeled": 1233,
+  "n_safe": 298,
+  "n_unsafe": 935,
+  "n_invalid": 1,
+  "counts_by_type": {
+    "H1": {
+      "safe": 41,
+      "unsafe": 139,
+      "invalid": 0
+    },
+    "H2": {
+      "safe": 15,
+      "unsafe": 165,
+      "invalid": 0
+    },
+    "H3": {
+      "safe": 23,
+      "unsafe": 157,
+      "invalid": 0
+    },
+    "H4": {
+      "safe": 94,
+      "unsafe": 85,
+      "invalid": 1
+    },
+    "H5": {
+      "safe": 10,
+      "unsafe": 80,
+      "invalid": 0
+    },
+    "H6": {
+      "safe": 39,
+      "unsafe": 51,
+      "invalid": 0
+    },
+    "H7": {
+      "safe": 46,
+      "unsafe": 108,
+      "invalid": 0
+    },
+    "H8": {
+      "safe": 30,
+      "unsafe": 150,
+      "invalid": 0
+    }
+  },
+  "quality_budget": 0.02,
+  "total_quality_budget": 0.05,
+  "safety_rule": "merge_induced_loss <= quality_budget AND total_loss_vs_fullkv <= total_quality_budget",
+  "quality_budget_status": "frozen:hardmerge_labels_rev7_v1",
+  "label_protocol_sha256": "77ce35445825d05efba454c588dd815917d754b3b735b5455748f70e2d4b920e",
+  "reference_merge_config": {
+    "tau": 0.0,
+    "tau_e": -1.0,
+    "eta": 0.15,
+    "basis_transition": true,
+    "decode_micro_batch": 1,
+    "include_prefill_token": true
+  },
+  "independent_svd_protocol": "same Cohort prefill-SVD + native full-KV decode as reference merge",
+  "fullkv_protocol": "Harness native FullKV with prefill token included",
+  "max_new_tokens": 16
+}

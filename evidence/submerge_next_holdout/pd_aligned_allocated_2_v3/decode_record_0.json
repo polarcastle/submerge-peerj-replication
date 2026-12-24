@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_0",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 831.7973670054926,
+  "e2e_ms": 1207.0662920014001,
+  "tpot_ms": 53.609846427986795,
+  "completion_tokens": 8,
+  "prompt_tokens": 1196,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "Backpropagation needs the forward-pass activations",
+  "output_token_ids": [
+    3581,
+    2587,
+    26264,
+    3749,
+    279,
+    4487,
+    45398,
+    89303
+  ]
+}

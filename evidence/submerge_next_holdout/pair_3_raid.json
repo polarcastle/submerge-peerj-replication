@@ -1,0 +1,38 @@
+{
+  "spec_id": "submerge_next_holdout_3_raid_v1",
+  "status": "frozen_before_inference",
+  "scope": "controlled_synthetic_document_independent_holdout",
+  "document": "Course note: RAID combines several physical disks to improve reliability or performance. RAID 0 stripes data without redundancy, RAID 1 mirrors data across disks, and RAID 5 distributes parity across the array. A mirror survives one copy failing, whereas distributed parity allows reconstruction after a single disk failure.\n",
+  "repetitions": 20,
+  "requests": [
+    {
+      "request_id": "holdout_3_raid_beginner",
+      "student_context": "Student profile: beginner; give a short answer.",
+      "question": "Why does RAID 0 not improve fault tolerance?"
+    },
+    {
+      "request_id": "holdout_3_raid_advanced",
+      "student_context": "Student profile: senior learner preparing for a detailed course examination; provide a precise technical explanation.",
+      "question": "Compare mirroring and distributed parity for capacity overhead and recovery after one disk fails."
+    }
+  ],
+  "construction": "Different-length profiles precede and shift the shared document; questions differ.",
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 8,
+    "ignore_eos": true,
+    "enable_thinking": false
+  },
+  "output_agreement_threshold": 0.9,
+  "rank_policy": "frozen_by_quality_tier_calibration_before_holdout_inference",
+  "allowed_claims": [
+    "controlled_real_model_quality",
+    "reconstruction",
+    "actual_PD_payload"
+  ],
+  "forbidden_claims": [
+    "natural_classroom",
+    "teacher_reviewed_dataset",
+    "production_performance"
+  ]
+}

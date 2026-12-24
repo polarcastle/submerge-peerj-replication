@@ -1,0 +1,69 @@
+{
+  "status": "pd_validation_negative_replicated",
+  "checks": {
+    "three_independent_runs": true,
+    "three_frozen_runs": true,
+    "independent_all_match_native": true,
+    "independent_outputs_stable": true,
+    "frozen_all_fail_second_member": true,
+    "frozen_outputs_stable": true,
+    "merge_induced_drift_replicated": true
+  },
+  "n_independent_runs": 3,
+  "n_frozen_runs": 3,
+  "independent_native_output_match": [
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "frozen_native_output_match": [
+    [
+      true,
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    [
+      true,
+      false
+    ]
+  ],
+  "frozen_token_agreement_by_member": [
+    [
+      1.0,
+      0.625
+    ],
+    [
+      1.0,
+      0.625
+    ],
+    [
+      1.0,
+      0.625
+    ]
+  ],
+  "independent_total_payload_bytes": [
+    101526695,
+    101526695,
+    101526695
+  ],
+  "frozen_total_payload_bytes": [
+    98953135,
+    98953135,
+    98953135
+  ],
+  "frozen_quality_gate_pass": false,
+  "interpretation": "Merge-induced drift is replicated on the second held-out member; independent SVD matches native output in all three runs",
+  "production_performance_claim_allowed": false
+}

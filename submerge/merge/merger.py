@@ -82,7 +82,8 @@ def pair_principal_angle_score(req_a: CompressedReq, req_b: CompressedReq,
 def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
                  residual_mode: str = "both",
                  breakdown: dict | None = None,
-                 basis_transition: bool = True) -> int:
+                 basis_transition: bool = True,
+                 master_row_indices: list[int] | None = None) -> int:
     """residual_mode: "both"（默认）/ "sink"（仅 sink+窗口）/ "highdev"（仅高偏差）——A4 消融用。"""
     """把成员请求 mc（单层压缩机）并入主请求 pc 的共享基：δC 低秩 + Δ 稀疏残差。
 
@@ -130,8 +131,26 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
             Z_shared = torch.bmm(Z_K.float(), R)
     else:
         Z_shared = Z_K.float()
-    delta = Z_shared[:, :T_align] - C1[:, :T_align]
-    tail = Z_shared[:, T_align:].to(Z_K.dtype)
+    if master_row_indices is None:
+        delta = Z_shared[:, :T_align] - C1[:, :T_align]
+        tail = Z_shared[:, T_align:].to(Z_K.dtype)
+        unmatched = set()
+    else:
+        if len(master_row_indices) != T_i:
+            raise ValueError("master row mapping must cover every member token")
+        if any(index < -1 or index >= T1 for index in master_row_indices):
+            raise ValueError("master row mapping is out of range")
+        matched = [index >= 0 for index in master_row_indices]
+        unmatched = {index for index, present in enumerate(matched) if not present}
+        reference = torch.zeros_like(Z_shared)
+        for member_index, master_index in enumerate(master_row_indices):
+            if master_index >= 0:
+                reference[:, member_index] = C1[:, master_index]
+        delta = Z_shared - reference
+        if unmatched:
+            zero = torch.tensor(sorted(unmatched), device=Z_shared.device)
+            delta[:, zero] = 0
+        tail = Z_shared[:, :0].to(Z_K.dtype)
     r_delta = max(1, int(round(ratio * r)))
     z_k_recon = torch.zeros_like(Z_shared)
     delta_bytes = 0
@@ -140,10 +159,14 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
         U, S, Vh = torch.linalg.svd(delta[h], full_matrices=False)
         rd = min(r_delta, U.shape[1])
         delta_rec = (U[:, :rd] * S[:rd]) @ Vh[:rd]
-        z_k_recon[h, :T_align] = C1[h, :T_align] + delta_rec
+        if master_row_indices is None:
+            z_k_recon[h, :T_align] = C1[h, :T_align] + delta_rec
+        else:
+            z_k_recon[h] = reference[h] + delta_rec
         delta_payload.append(((U[:, :rd] * S[:rd]).contiguous(), Vh[:rd].contiguous()))
         delta_bytes += (U[:, :rd].numel() + Vh[:rd].numel()) * 4
-    z_k_recon[:, T_align:] = tail
+    if master_row_indices is None:
+        z_k_recon[:, T_align:] = tail
     # K_full 是成员独立 SVD 重构；残差存选中行的校正量，而非原始 Key/Value 行。
     K_full = Z_K.float() @ mc.key_basis.float().transpose(1, 2)
     K_shared = z_k_recon @ Q_s.float().transpose(1, 2)
@@ -151,6 +174,8 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
     idx_base = set(range(min(SINK_TOKENS, T_i)))
     idx_base.update(range(max(0, T_i - RECENT_WINDOW), T_i))
     mandatory = set(idx_base) if residual_mode in {"sink", "both"} else set()
+    if master_row_indices is not None:
+        mandatory |= unmatched
     target = max(int(round(eta * T_i)), 1)
     if residual_mode == "sink":
         idx = sorted(mandatory)
@@ -168,9 +193,10 @@ def merge_member(pc, mc, eta: float, delta_rank_ratio: float | None = None,
     mc.residual_k = res_k.to(Z_K.dtype)
     mc.residual_v = torch.zeros(H, T_i, mc.head_dim, device=tgt_dev).to(Z_K.dtype)
     mc.merged_correction = {"factors": delta_payload, "tail": tail,
-                            "residual_row_idx": idx, "master_tokens": T1}
+                            "residual_row_idx": idx, "master_tokens": T1,
+                            "master_row_indices": master_row_indices}
     res_bytes = len(idx) * mc.head_dim * 2 * H
-    index_bytes = len(idx) * 4
+    index_bytes = len(idx) * 4 + (T_i * 4 if master_row_indices is not None else 0)
     # T13：量化开启时 Z^V 按量化口径记账；尾块按 bits/8 折算（逐组 scale/zero 开销忽略）
     tail_bytes = tail.numel() * (2 if mc.quant_bits is None else mc.quant_bits // 8)
     value_bytes = stored_bytes(mc.Z_V)

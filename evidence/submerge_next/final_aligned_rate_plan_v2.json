@@ -1,0 +1,24 @@
+{
+  "status": "frozen_before_online_merge",
+  "plan_id": "submerge_next_aligned_longest_allocated",
+  "prompt_spec_sha256": "f64ddc0daf1aad4524165f58d300063fd619581ec526cdb2d2ff770fec38ce70",
+  "snapshot_manifest_sha256": "66a4f165cc2f4d6ce61fd1e053fe409e64d580561d759d75fe1242f42a9c0dd2",
+  "source_alignment_analysis_sha256": "b8b4618de1f8c666500f8aed12afeb61e66aa39858abbd7c858262f5cc1079a2",
+  "layer_eta": {
+    "3": 0.05,
+    "7": 0.05,
+    "11": 0.1,
+    "15": 0.2,
+    "19": 0.2,
+    "23": 0.2,
+    "27": 0.2,
+    "31": 0.2
+  },
+  "budget_bytes": 27287680,
+  "allocated_member_bytes": 27086128,
+  "within_budget": true,
+  "selection_path": "greedy_marginal_gain",
+  "allocated_aggregate_relative_key_error": 0.2953692814501288,
+  "native_outputs_used_for_planning": false,
+  "evidence_role": "final_controlled_prompt_not_used_for_method_design"
+}

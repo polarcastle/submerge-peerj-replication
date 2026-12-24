@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_0",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 860.5800329969497,
+  "e2e_ms": 1232.5810129987076,
+  "tpot_ms": 53.14299714310827,
+  "completion_tokens": 8,
+  "prompt_tokens": 1261,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "First-come first-served increases the",
+  "output_token_ids": [
+    5170,
+    1723,
+    617,
+    1118,
+    1284,
+    2683,
+    12339,
+    279
+  ]
+}

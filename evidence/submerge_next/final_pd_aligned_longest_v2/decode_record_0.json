@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_0",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 925.6601810047869,
+  "e2e_ms": 1495.245840997086,
+  "tpot_ms": 81.36937999889986,
+  "completion_tokens": 8,
+  "prompt_tokens": 2003,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "When a cache miss occurs in the L",
+  "output_token_ids": [
+    4350,
+    264,
+    6297,
+    3016,
+    13273,
+    303,
+    279,
+    436
+  ]
+}

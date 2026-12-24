@@ -1,0 +1,175 @@
+{
+  "status": "hybrid_prefix_comparison_complete",
+  "n_measurement_requests": 3,
+  "n_prefix_requests": 1,
+  "n_fuzzy_requests": 2,
+  "output_path_gates": {
+    "native_prefix_hybrid_matches_native_prefix": true,
+    "fuzzy_hybrid_matches_submerge_only": true
+  },
+  "path_output_gate_pass": true,
+  "native_prefix": {
+    "n_native_events": 2,
+    "n_prefill_events": 1,
+    "n_cache_hit_events": 1,
+    "reused_prefix_tokens": 1920,
+    "full_attention_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "native_prefix_path_validated": true
+  },
+  "native_prefix_ledger": {
+    "cohorts": 1,
+    "full_final_tokens": 4298,
+    "common_prefix_tokens_by_cohort": {
+      "prefix_validation_l2048_multisource_06_gradient_clipping_0000_c1": 2005
+    },
+    "observed_reused_prefix_tokens": 1920,
+    "dense_equivalent_before_prefix_reuse_bytes": 140836864,
+    "logical_bytes_after_observed_prefix_reuse": 77922304,
+    "method": "dense-equivalent final tokens with observed hybrid prefix hits; logical, not allocator bytes"
+  },
+  "native_prefix_baseline": {
+    "n_native_events": 4,
+    "n_prefill_events": 3,
+    "n_cache_hit_events": 1,
+    "reused_prefix_tokens": 1920,
+    "full_attention_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "native_prefix_path_validated": true
+  },
+  "native_prefix_baseline_ledger": {
+    "all_final_tokens": 8596,
+    "observed_reused_prefix_tokens": 1920,
+    "logical_bytes_after_observed_prefix_reuse": 218759168
+  },
+  "fuzzy_logical_bytes": {
+    "dense_equivalent": 140836864,
+    "submerge": 65436416,
+    "saving_vs_dense_equivalent": 0.535374374709167,
+    "merged_member_layers": 4,
+    "cohorts_with_merged_member": 1,
+    "independent_svd_counterfactual": 68956160,
+    "cohort_saving_vs_independent_svd": 0.051043213543213506,
+    "independent_svd_formula": "(T+head_dim)*(rK+rV)*4*2 bytes; BF16, 4 KV heads, head_dim=256"
+  },
+  "mixed_logical_bytes": {
+    "prefix_only": 218759168,
+    "hybrid": 143358720,
+    "submerge_only": 134392576,
+    "hybrid_saving_vs_prefix_only": 0.34467331673157575,
+    "native_prefix_plus_independent_fuzzy_svd": 146878464,
+    "hybrid_saving_vs_independent_fuzzy_svd": 0.023963649293064493
+  },
+  "quality_reference_answer_scorer": {
+    "prefix_only": {
+      "n": 2,
+      "qa_f1": 0.061111111111111116
+    },
+    "submerge_only": {
+      "n": 2,
+      "qa_f1": 0.039128829826504244
+    },
+    "hybrid": {
+      "n": 2,
+      "qa_f1": 0.039128829826504244
+    }
+  },
+  "runtime": {
+    "prefix_only": {
+      "wall_ms": 12179.923864998273,
+      "throughput_requests_per_s": 0.24630695833995883,
+      "throughput_completion_tokens_per_s": 31.52729066751473,
+      "ttft_ms_p50": 312.1421819960233,
+      "tpot_ms_p50": 30.010922275681605,
+      "tpot_ms_p95": 30.027962692964667,
+      "whole_card_peak_mib": 13934
+    },
+    "submerge_only": {
+      "wall_ms": 24799.45707200386,
+      "throughput_requests_per_s": 0.12097039025046656,
+      "throughput_completion_tokens_per_s": 15.48420995205972,
+      "ttft_ms_p50": 502.17566899664234,
+      "tpot_ms_p50": 58.45887219674489,
+      "tpot_ms_p95": 65.39642703939434,
+      "whole_card_peak_mib": 14224
+    },
+    "hybrid": {
+      "wall_ms": 21506.020545988576,
+      "throughput_requests_per_s": 0.13949582134848174,
+      "throughput_completion_tokens_per_s": 17.855465132605662,
+      "ttft_ms_p50": 626.1928769963561,
+      "tpot_ms_p50": 60.53214067720174,
+      "tpot_ms_p95": 67.4658766614253,
+      "whole_card_peak_mib": 14220
+    }
+  },
+  "ratios": {
+    "hybrid_over_prefix_only": {
+      "throughput_requests": 0.5663494945033027,
+      "ttft_p50": 2.0061142425291747,
+      "tpot_p50": 2.0170036802318476
+    },
+    "hybrid_over_submerge_only": {
+      "throughput_requests": 1.1531402110851976,
+      "ttft_p50": 1.2469598103936472,
+      "tpot_p50": 1.0354654204323204
+    }
+  },
+  "memory_warning_threshold_mib": 14336,
+  "memory_warning_gate_pass": true,
+  "hybrid_multi_audit": {
+    "n_request_states": 2,
+    "n_full_attention_layers": 8,
+    "batch_size_min": 1,
+    "native_batch_calls_per_layer": 0,
+    "native_batch_calls_allowed_range": [
+      0,
+      0
+    ],
+    "max_dense_path_relative_error": null,
+    "max_rope_key_relative_error": null,
+    "max_native_value_relative_error": null,
+    "dense_native_tolerance": null,
+    "rope_and_value_tolerance": null,
+    "native_consistency_evaluated": false,
+    "expected_states": 2,
+    "allow_retired_snapshots": true,
+    "expected_prefill_count": 2,
+    "expected_warmup_states": 0,
+    "max_batch_size_required": 1,
+    "active_merge_enabled": true,
+    "cohort_merge_evaluated": true,
+    "merge_required": true,
+    "merged_layer_ids": [
+      19,
+      23,
+      27,
+      31
+    ],
+    "n_merged_layers": 4,
+    "partial_layer_merge": true,
+    "reference_storage_not_freed": true,
+    "physical_memory_saving_claimed": false,
+    "task_quality_evaluated": false
+  },
+  "dense_reference_retained_on_fuzzy": true,
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false,
+  "logical_ledger_scope": "actual SubMerge shadow state plus dense-equivalent native-prefix final tokens; no allocator saving or fuzzy-prefill saving is claimed"
+}

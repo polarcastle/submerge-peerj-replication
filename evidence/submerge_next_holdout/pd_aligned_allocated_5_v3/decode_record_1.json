@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_1",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 733.3627879997948,
+  "e2e_ms": 1130.9446679952089,
+  "tpot_ms": 56.797411427916295,
+  "completion_tokens": 8,
+  "prompt_tokens": 1350,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "### Node Splitting During Insertion\n\n",
+  "output_token_ids": [
+    13962,
+    5829,
+    26907,
+    1235,
+    11615,
+    16598,
+    289,
+    271
+  ]
+}

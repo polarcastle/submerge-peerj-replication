@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_1",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 695.9957950020907,
+  "e2e_ms": 1060.328859006404,
+  "tpot_ms": 52.047580572044744,
+  "completion_tokens": 8,
+  "prompt_tokens": 1229,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "Based on the course notes provided, here",
+  "output_token_ids": [
+    27775,
+    383,
+    279,
+    3199,
+    8129,
+    3766,
+    11,
+    1532
+  ]
+}

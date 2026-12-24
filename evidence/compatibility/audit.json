@@ -1,0 +1,75 @@
+{
+  "status": "pd_compatibility_control_pass",
+  "cases": [
+    {
+      "case": "exact_same_domain",
+      "mode": "PREFIX_REUSE",
+      "expected_mode": "PREFIX_REUSE",
+      "pass": true,
+      "reused_prefix_tokens": 4,
+      "fallback_reason": "exact_prefix_hit",
+      "compatibility_key": "9e2298607aa8226b6ff30f8098de9e85e22488976f870ac30c7de9d2f1ca62d8"
+    },
+    {
+      "case": "wrong_tenant",
+      "mode": "FULL_KV",
+      "expected_mode": "FULL_KV",
+      "pass": true,
+      "reused_prefix_tokens": 0,
+      "fallback_reason": "no_reusable_candidate",
+      "compatibility_key": "701db91dd70d317cc69e33a5b8810c133b5f613337d071487a10e8722d047b17"
+    },
+    {
+      "case": "wrong_course_scope",
+      "mode": "FULL_KV",
+      "expected_mode": "FULL_KV",
+      "pass": true,
+      "reused_prefix_tokens": 0,
+      "fallback_reason": "no_reusable_candidate",
+      "compatibility_key": "ae5bdd698d929fd22df069ffd0379d74cc516eb5aeebe8e9878cc317531b3683"
+    },
+    {
+      "case": "wrong_model",
+      "mode": "FULL_KV",
+      "expected_mode": "FULL_KV",
+      "pass": true,
+      "reused_prefix_tokens": 0,
+      "fallback_reason": "no_reusable_candidate",
+      "compatibility_key": "25e54cb405a7d887c0394b0bf0de37a021c000e096bf03a8d2da70dc74c20ae4"
+    },
+    {
+      "case": "wrong_chat_template",
+      "mode": "FULL_KV",
+      "expected_mode": "FULL_KV",
+      "pass": true,
+      "reused_prefix_tokens": 0,
+      "fallback_reason": "no_reusable_candidate",
+      "compatibility_key": "573671172ae67f785515910b4c0d1b6febe7d7889bac5c3ddbe354b9ac46a9c9"
+    },
+    {
+      "case": "wrong_rope",
+      "mode": "FULL_KV",
+      "expected_mode": "FULL_KV",
+      "pass": true,
+      "reused_prefix_tokens": 0,
+      "fallback_reason": "no_reusable_candidate",
+      "compatibility_key": "7fa06f56744b2e3df882264a7b1869fe750eb3c3efa1d5c0b22eeb1286b57f55"
+    },
+    {
+      "case": "wrong_dtype",
+      "mode": "FULL_KV",
+      "expected_mode": "FULL_KV",
+      "pass": true,
+      "reused_prefix_tokens": 0,
+      "fallback_reason": "no_reusable_candidate",
+      "compatibility_key": "23a212a3139f28ebfd6fb36712bfd9770d29ad2329ec761bbbd3ff43fc7c14df"
+    }
+  ],
+  "implementation": [
+    "PromptEnvelope.compatibility_key",
+    "TokenPrefixIndex",
+    "CacheCoordinator.prepare"
+  ],
+  "scope": "actual in-process control-plane routing; no GPU inference or natural classroom trace",
+  "production_security_claim_allowed": false
+}

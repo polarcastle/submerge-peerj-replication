@@ -1,0 +1,72 @@
+{
+  "protocol_id": "classroom_native_eviction_smoke_v2",
+  "status": "frozen_before_inference",
+  "frozen_on": "2026-12-23",
+  "scope": "native_vllm_external_eviction_smoke",
+  "base_protocol": "protocol_eviction_v1.json",
+  "supersedes_reason": "v1 workload generation stopped before inference because six filler prompts were 2463 tokens against max_model_len=2048; v2 uses a separately generated shorter filler workload",
+  "purpose": "Force natural GPU-prefix eviction with unrelated lessons and distinguish local hits from CPU/disk external hits without reset_prefix_cache",
+  "claims_allowed": {
+    "external_cpu_or_disk_reuse": "only_if_external_hit_tokens_are_positive_and_outputs_match_no_prefix",
+    "persistent_across_restart": false,
+    "classroom_quality": false,
+    "natural_student_workload": false,
+    "multi_gpu_pd_performance": false,
+    "production_performance": false
+  },
+  "models": {"bf16": "/home/msi/llm_svd/models_local/qwen35-4b-bf16-text"},
+  "vllm_version": "0.35.0",
+  "token_workload": "eviction_workload_v2.jsonl",
+  "prompt_mode": "classroom",
+  "n_requests": 7,
+  "warmup_requests": 1,
+  "concurrency": 1,
+  "max_num_seqs": 1,
+  "repetitions": 1,
+  "max_tokens": 8,
+  "ignore_eos": true,
+  "max_model_len": 2048,
+  "gpu_memory_utilization": 0.70,
+  "kv_cache_memory_bytes": 268435456,
+  "model_dtype": "bfloat16",
+  "kv_cache_metrics": true,
+  "enable_logging_iteration_details": true,
+  "enable_chunked_prefill": false,
+  "enable_thinking": false,
+  "generation": "greedy",
+  "return_token_ids": true,
+  "memory_warning_threshold_mib": 14336,
+  "memory_redline_mib": 16384,
+  "serial_gpu_engines": true,
+  "connector": {
+    "name": "SimpleCPUOffloadConnector",
+    "kv_role": "kv_both",
+    "kv_load_failure_policy": "fail",
+    "cpu": {"kv_offload_backend": "cpu", "cpu_bytes_to_use": 1073741824, "lazy_offload": false},
+    "disk": {
+      "kv_offload_backend": "disk",
+      "cpu_bytes_to_use": 1073741824,
+      "disk_capacity_bytes": 2147483648,
+      "disk_buffer_slots": 2,
+      "use_page_cache": false,
+      "lazy_offload": false
+    }
+  },
+  "arms": [
+    {"arm_id": "eviction_no_prefix", "model": "bf16", "kv_cache_dtype": "auto", "prefix": false, "connector": null},
+    {"arm_id": "eviction_native_prefix", "model": "bf16", "kv_cache_dtype": "auto", "prefix": true, "connector": null},
+    {"arm_id": "eviction_cpu", "model": "bf16", "kv_cache_dtype": "auto", "prefix": true, "connector": "cpu"},
+    {"arm_id": "eviction_disk", "model": "bf16", "kv_cache_dtype": "auto", "prefix": true, "connector": "disk"}
+  ],
+  "required_same_precision_comparisons": [
+    ["eviction_no_prefix", "eviction_native_prefix"],
+    ["eviction_no_prefix", "eviction_cpu"],
+    ["eviction_no_prefix", "eviction_disk"]
+  ],
+  "expected_external_hit_arms": ["eviction_cpu", "eviction_disk"],
+  "persistent_storage_allowed": false,
+  "notes": [
+    "The built-in disk backend is process-local and unlinks its file during shutdown",
+    "No reset_prefix_cache call is permitted in this protocol"
+  ]
+}

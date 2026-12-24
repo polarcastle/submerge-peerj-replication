@@ -1,0 +1,8 @@
+{"request_id": "target_cold", "phase": "warmup", "expected_path": "prefix_only", "prompt_tokens": 1444, "prompt_sha256": "3d57fcbe87e32a4a9e770f56a8dfa55e3d90b60f30a95f176b0e5bd4191e7999", "role": "target_cold"}
+{"request_id": "unrelated_0", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1247, "prompt_sha256": "cb968f618b6638a5a5d2d6721703af9a79e262b0c97242cc9bfc3d6bd74fa499", "role": "eviction_filler"}
+{"request_id": "unrelated_1", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1247, "prompt_sha256": "0aa2a2467532c5026ee47f6e8b96db47844ffcf77b84ebd80823dd8811b9949c", "role": "eviction_filler"}
+{"request_id": "unrelated_2", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1247, "prompt_sha256": "dc76a68bd05127af06454fcb2a34e45a9288f7a919a113262bb2a2556e3d1d3c", "role": "eviction_filler"}
+{"request_id": "unrelated_3", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1247, "prompt_sha256": "2767b7bc2d1760df63baf79b1d786bbd70976e3f9a6d20fa1de329d512335c22", "role": "eviction_filler"}
+{"request_id": "unrelated_4", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1247, "prompt_sha256": "6863cecd5a0858aa19a4bb95c5443aeb073e0c15d718e80fa349c7a00e885e2e", "role": "eviction_filler"}
+{"request_id": "unrelated_5", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1247, "prompt_sha256": "4a483828a012c8c5d90e6022f5223b334ffb50fbcf71a8a102b2d68d56b662bb", "role": "eviction_filler"}
+{"request_id": "target_warm", "phase": "measurement", "expected_path": "prefix_only", "prompt_tokens": 1444, "prompt_sha256": "df18b83d247d501c7fda4d0ccc2cd62c5052595049bccf13ec4ebe371839d295", "role": "target_after_unrelated_lessons"}

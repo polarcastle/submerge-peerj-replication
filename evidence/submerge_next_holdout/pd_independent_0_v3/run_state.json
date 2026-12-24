@@ -1,0 +1,198 @@
+{
+  "status": "packed_cohort_pd_smoke_pass",
+  "protocol_sha256": "ff6a7e70e19287399d00370cb7a15b041232108e6d6aa649ad0051d50463602c",
+  "policy": "all_independent_fallback",
+  "physical_kv_reduction_claimed": false,
+  "online_pd_performance_claim_allowed": false,
+  "producer_healthy": true,
+  "consumer_healthy": true,
+  "packed_cohort_state": {
+    "layers": [
+      11,
+      15,
+      19,
+      23,
+      27,
+      3,
+      31,
+      7
+    ],
+    "packed_tensor_bytes": 72843264,
+    "logical_master_bytes": 36274176,
+    "logical_member_bytes": 36569088,
+    "logical_total_bytes": 72843264,
+    "member_full_key_cache_bytes_excluded": 0,
+    "original_runtime_dense_residual_bytes": 0,
+    "basis_versions": {
+      "11": 2,
+      "15": 2,
+      "19": 2,
+      "23": 2,
+      "27": 2,
+      "3": 2,
+      "31": 2,
+      "7": 2
+    },
+    "merged_member_layers": [],
+    "fallback_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "merge_policy": "principal_angle"
+  },
+  "compressed_control_channel": {
+    "payload_bytes": 72966338,
+    "sha256": "5251b53f31a9d02e6a6ad5c8395d960fd819e545e636b18aba4f8c55df5d8c33",
+    "consumer_receipt": {
+      "status": "compressed_pd_payload_installed",
+      "payload_bytes": 72966338,
+      "sha256": "5251b53f31a9d02e6a6ad5c8395d960fd819e545e636b18aba4f8c55df5d8c33",
+      "layers": [
+        11,
+        15,
+        19,
+        23,
+        27,
+        3,
+        31,
+        7
+      ]
+    },
+    "accounting_rule": "one packed cohort payload added once to both NIXL GDN transfers"
+  },
+  "native_output_match": [
+    true,
+    true
+  ],
+  "native_output_agreement": [
+    1.0,
+    1.0
+  ],
+  "decode_output_token_ids": [
+    [
+      760,
+      2943,
+      5689,
+      4530,
+      364,
+      90130,
+      513,
+      2972
+    ],
+    [
+      13962,
+      41292,
+      26260,
+      22041,
+      9485,
+      12630,
+      1269,
+      321
+    ]
+  ],
+  "producer_nixl_transfer": {
+    "successful_transfers": 0,
+    "bytes_transferred": 0,
+    "descriptors": 0,
+    "transfer_time_seconds": 0.0,
+    "post_time_seconds": 0.0
+  },
+  "producer_cache_config": {
+    "kv_cache_memory_bytes": "268435456",
+    "kv_cache_size_tokens": "5120",
+    "num_gpu_blocks": "25",
+    "kv_cache_dtype": null,
+    "cache_dtype": "auto",
+    "enable_prefix_caching": "False",
+    "block_size": "320",
+    "effective_attention_block_size": "320",
+    "mamba_block_size": "2048"
+  },
+  "producer_prefix_cache": {
+    "local_queries": 0,
+    "local_hits": 0,
+    "external_queries": 2452,
+    "external_hits": 0
+  },
+  "consumer_nixl_transfer": {
+    "successful_transfers": 2,
+    "bytes_transferred": 52690944,
+    "descriptors": 192,
+    "transfer_time_seconds": 0.001962,
+    "post_time_seconds": 0.00153
+  },
+  "consumer_cache_config": {
+    "kv_cache_memory_bytes": "268435456",
+    "kv_cache_size_tokens": "5120",
+    "num_gpu_blocks": "25",
+    "kv_cache_dtype": null,
+    "cache_dtype": "auto",
+    "enable_prefix_caching": "False",
+    "block_size": "320",
+    "effective_attention_block_size": "320",
+    "mamba_block_size": "2048"
+  },
+  "consumer_prefix_cache": {
+    "local_queries": 0,
+    "local_hits": 0,
+    "external_queries": 2454,
+    "external_hits": 2452
+  },
+  "total_pd_payload_bytes": 125657282,
+  "packed_cohort_consumer_audit": {
+    "status": "packed_cohort_consumer_pass",
+    "checks": {
+      "sixteen_layer_member_records": true,
+      "valid_roles": true,
+      "merged_and_fallback_layers": true,
+      "remote_state_imported": true,
+      "consumer_prefill_avoided": true,
+      "dense_reference_released": true,
+      "compressed_attention": true
+    },
+    "merged_member_layers": [],
+    "fallback_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "dense_reference_bytes": 0
+  },
+  "producer_stopped": true,
+  "producer_exit": {
+    "gpu_before_mib": 12439,
+    "gpu_after_consumer_only_mib": 6458,
+    "whole_card_reduction_mib": 5981,
+    "released_producer_kv_pool_bytes": 268435456,
+    "includes_model_process_release": true
+  },
+  "physical_kv_pool_release_observed": true,
+  "checks": {
+    "producer_healthy": true,
+    "consumer_healthy": true,
+    "native_output_match": true,
+    "packed_consumer": true,
+    "positive_nixl_gdn_transfer": true,
+    "producer_exit_release": true
+  },
+  "consumer_stopped": true,
+  "consumer_host_rss": {
+    "host_process_tree_rss_mib_max": 5923.5078125
+  },
+  "producer_host_rss": {
+    "host_process_tree_rss_mib_max": 5557.15234375
+  },
+  "gpu_memory_used_mib_max": 13425,
+  "gpu_memory_after_mib": 2
+}

@@ -1,0 +1,48 @@
+{
+  "protocol_id": "native_fp8_pd_matched_v1",
+  "status": "frozen_before_inference",
+  "frozen_on": "2026-12-24",
+  "scope": "native_vllm_capability_smoke_only",
+  "purpose": "Provide a same-model, same-KV-precision, same-context and same-KV-pool native reference for the Qwen3.5 NIXL PD repeat",
+  "claims_allowed": {
+    "native_prefix_reuse": "only_if_observed_in_metrics_and_same_precision_tokens_match",
+    "matched_pd_latency_comparison": "descriptive_single_gpu_configuration_only",
+    "classroom_quality": false,
+    "natural_student_workload": false,
+    "multi_gpu_pd_performance": false,
+    "production_performance": false
+  },
+  "models": {"fp8": "/home/msi/models/Qwen3.5-4B-FP8"},
+  "vllm_version": "0.35.0",
+  "prompt_mode": "classroom",
+  "n_requests": 2,
+  "warmup_requests": 1,
+  "concurrency": 1,
+  "max_num_seqs": 1,
+  "repetitions": 1,
+  "max_tokens": 8,
+  "ignore_eos": true,
+  "max_model_len": 1536,
+  "gpu_memory_utilization": 0.45,
+  "kv_cache_memory_bytes": 234881024,
+  "model_dtype": "bfloat16",
+  "kv_cache_metrics": true,
+  "enable_logging_iteration_details": true,
+  "enable_chunked_prefill": false,
+  "enable_thinking": false,
+  "generation": "greedy",
+  "return_token_ids": true,
+  "environment": {"PYTORCH_NO_CUDA_MEMORY_CACHING": "1"},
+  "memory_warning_threshold_mib": 14336,
+  "memory_redline_mib": 16384,
+  "serial_gpu_engines": true,
+  "arms": [
+    {"arm_id": "fp8_no_prefix_pd_matched", "model": "fp8", "kv_cache_dtype": "fp8", "prefix": false, "connector": null},
+    {"arm_id": "fp8_prefix_pd_matched", "model": "fp8", "kv_cache_dtype": "fp8", "prefix": true, "connector": null}
+  ],
+  "required_same_precision_comparisons": [["fp8_no_prefix_pd_matched", "fp8_prefix_pd_matched"]],
+  "notes": [
+    "Both native arms use the FP8 checkpoint, FP8 KV, 1536-token limit, 224-MiB KV pool and disabled PyTorch CUDA caching used by the PD v8 engines",
+    "The comparison measures this single-GPU configuration and does not estimate multi-GPU PD throughput"
+  ]
+}

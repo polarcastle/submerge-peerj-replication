@@ -59,12 +59,16 @@ def run(root: Path) -> dict:
             or comparison["mixed_logical_bytes"]["hybrid_saving_vs_prefix_only"] <= 0 \
             or comparison["mixed_logical_bytes"]["hybrid_saving_vs_independent_fuzzy_svd"] <= 0:
         raise ValueError("hybrid output, memory or positive-saving gate failed")
-    vector_path = evidence / "vector_index_context_only_canonical/summary.json"
+    vector_path = evidence / "vector_index_context_only_canonical_summary.json"
+    if not vector_path.is_file():
+        vector_path = evidence / "vector_index_context_only_canonical/summary.json"
     if not vector_path.is_file():
         vector_path = evidence / "vector_index_context_only/summary.json"
     if not vector_path.is_file():
         vector_path = evidence / "vector_index/summary.json"
     vector = json.loads(vector_path.read_text())
+    if vector["scale_benchmark"]["backends"]["python"]["recall_at_10"] != 1.0:
+        raise ValueError("exact Python stress-test reference must have recall=1.0")
     if vector["coarse_member_recall_at_8"] != 1.0 \
             or vector["n_fuzzy_members_with_prior_candidate"] != 6 \
             or not vector["snapshot_search_results_identical"] \
@@ -87,6 +91,7 @@ def run(root: Path) -> dict:
                              "top1": vector["coarse_member_top1_accuracy"],
                              "real_candidate_query_latency_ms": vector["real_candidate_query_latency_ms"]},
         "synthetic_scale_recall_at_10": vector["scale_benchmark"]["backends"]["faiss"]["recall_at_10"],
+        "synthetic_scale_python_recall_at_10": vector["scale_benchmark"]["backends"]["python"]["recall_at_10"],
         "physical_memory_saving_claimed": False,
         "production_performance_claim_allowed": False,
     }
@@ -130,12 +135,16 @@ def run_micro(evidence: Path) -> dict:
             expected_warmup_states=0, validate_native=False, full_attention_layers=layers,
             max_batch_size=1, require_merge=True, allow_retired_snapshots=True)
         merged_ids.update(audit["merged_layer_ids"])
-    vector_path = evidence / "vector_index_context_only_canonical/summary.json"
+    vector_path = evidence / "vector_index_context_only_canonical_summary.json"
+    if not vector_path.is_file():
+        vector_path = evidence / "vector_index_context_only_canonical/summary.json"
     if not vector_path.is_file():
         vector_path = evidence / "vector_index_context_only/summary.json"
     if not vector_path.is_file():
         vector_path = evidence / "vector_index/summary.json"
     vector = json.loads(vector_path.read_text())
+    if vector["scale_benchmark"]["backends"]["python"]["recall_at_10"] != 1.0:
+        raise ValueError("exact Python stress-test reference must have recall=1.0")
     if vector["coarse_member_recall_at_8"] != 1.0 \
             or vector["n_fuzzy_members_with_prior_candidate"] != 6 \
             or not vector["snapshot_search_results_identical"] \
@@ -164,6 +173,7 @@ def run_micro(evidence: Path) -> dict:
                                  "baseline_comparison": vector.get("baseline_comparison"),
                                  "real_candidate_query_latency_ms": vector["real_candidate_query_latency_ms"]},
             "synthetic_scale_recall_at_10": vector["scale_benchmark"]["backends"]["faiss"]["recall_at_10"],
+        "synthetic_scale_python_recall_at_10": vector["scale_benchmark"]["backends"]["python"]["recall_at_10"],
             "physical_memory_saving_claimed": False,
             "production_performance_claim_allowed": False}
 

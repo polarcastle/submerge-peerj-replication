@@ -1,0 +1,65 @@
+{
+  "status": "sequential_pd_mp_reuse_pass",
+  "checks": {
+    "producer_completed": true,
+    "consumer_completed": true,
+    "same_protocol": true,
+    "persistent_gds_file_present": true,
+    "consumer_first_request_has_external_hits": true,
+    "consumer_first_request_has_no_local_hits": true,
+    "stored_tokens_observed": true,
+    "same_tokens_retrieved": true,
+    "producer_consumer_outputs_match": true
+  },
+  "model": "Qwen2.5-3B-Instruct full-attention functional control",
+  "producer_root": "/home/msi/llm_svd/results_rev7/classroom_pd_fp8_v1/smoke_pd_gds_qwen25_v8_producer",
+  "consumer_root": "/home/msi/llm_svd/results_rev7/classroom_pd_fp8_v1/smoke_pd_gds_qwen25_v8_consumer",
+  "producer_protocol_sha256": "093199792571484a6db975ae594b751b9ebaea813205f6ed27bce425838e7fae",
+  "consumer_warmup_local_hit_tokens": 0.0,
+  "consumer_warmup_external_hit_tokens": 1280.0,
+  "stored_token_events": [
+    1280
+  ],
+  "retrieved_token_events": [
+    1280
+  ],
+  "persistent_storage": {
+    "exists": true,
+    "file_count": 1,
+    "file_bytes": 1073741824,
+    "allocated_bytes": 1073745920,
+    "files": {
+      "lmcache_gds_slab.bin": {
+        "bytes": 1073741824,
+        "allocated_bytes": 1073745920,
+        "sha256": "c771a67b803424ae6c6d9bcc3d5e4872f3e7bccd688fad4646998edb51f768b0"
+      }
+    }
+  },
+  "output_comparison": {
+    "n_requests": 2,
+    "exact_token_match_rate": 1.0,
+    "mean_token_f1": 1.0,
+    "records": [
+      {
+        "request_id": "measurement_00_000",
+        "exact_token_match": true,
+        "token_f1": 1.0
+      },
+      {
+        "request_id": "measurement_00_001",
+        "exact_token_match": true,
+        "token_f1": 1.0
+      }
+    ]
+  },
+  "producer_service_baseline_mib": 270,
+  "consumer_service_baseline_mib": 4958,
+  "server_log_sha256": "f5036e0fb4ec66731200ffa323563135188c28e152b26e1dff061b52aa0336fd",
+  "scope": "one GPU; sequential P/D engines; persistent LMCache MP service with NVMe GDS L1",
+  "online_pd_performance_claim_allowed": false,
+  "multi_gpu_claim_allowed": false,
+  "qwen35_hybrid_compatibility_claim_allowed": false,
+  "cache_server_restart_validated": false,
+  "physical_memory_saving_claim_allowed": false
+}

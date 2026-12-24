@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_1",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 691.6105350101134,
+  "e2e_ms": 1072.7800550084794,
+  "tpot_ms": 54.45278857119514,
+  "completion_tokens": 8,
+  "prompt_tokens": 1210,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "To explain the coordinated training procedure of back",
+  "output_token_ids": [
+    1206,
+    10033,
+    279,
+    45016,
+    4706,
+    10018,
+    314,
+    1142
+  ]
+}

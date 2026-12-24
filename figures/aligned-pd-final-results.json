@@ -1,0 +1,24 @@
+{
+  "error": {
+    "Current": 0.541500398813631,
+    "Longest": 0.537716709257694,
+    "Aligned": 0.3287765388380677,
+    "Aligned\nlongest": 0.3235736915348553,
+    "Aligned\nallocated": 0.2953692814501288
+  },
+  "payload_mb": {
+    "Independent": 117.298894,
+    "Longest": 116.657646,
+    "Aligned\nlongest": 116.032596,
+    "Aligned\nallocated": 114.622084
+  },
+  "payload_saving_vs_independent_percent": {
+    "Independent": 0.0,
+    "Longest": 0.5466786413177983,
+    "Aligned\nlongest": 1.079548115773373,
+    "Aligned\nallocated": 2.282041977309695
+  },
+  "payload_axis_zero_based": true,
+  "native_quality_pass": false,
+  "source": "results_rev7/submerge_next_v1/final_analysis_v2.json"
+}

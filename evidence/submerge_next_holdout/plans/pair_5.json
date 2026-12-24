@@ -1,0 +1,148 @@
+{
+  "member_bytes": 37102368,
+  "squared_key_error": 431724.42078345595,
+  "aggregate_relative_key_error": 0.13267183193830454,
+  "layer_eta": {
+    "11": 0.15,
+    "15": 0.15,
+    "19": 0.15,
+    "23": 0.15,
+    "27": 0.2,
+    "31": 0.15,
+    "3": 0.15,
+    "7": 0.1
+  },
+  "allocated_layer_eta": {
+    "7": 0.1,
+    "27": 0.2
+  },
+  "admitted_layers": [
+    7,
+    27
+  ],
+  "rejected_layers": [
+    3,
+    11,
+    15,
+    19,
+    23,
+    31
+  ],
+  "admitted_budget_bytes": 7703328,
+  "admitted_allocated_bytes": 7703328,
+  "within_admitted_budget": true,
+  "selection_path": "greedy_marginal_gain",
+  "fixed_aligned_gated": {
+    "member_bytes": 37102368,
+    "squared_key_error": 530290.206485153,
+    "aggregate_relative_key_error": 0.14703889199735137
+  },
+  "mapping_summary": {
+    "matched_positions": 1321,
+    "unmatched_positions": 18,
+    "mapping_sha256": "8198c3a51ba3765560551c1c6640daf82385b006170a070cf84db6666e40d424"
+  },
+  "records": [
+    {
+      "squared_key_error": 735.5220681557112,
+      "reference_squared_norm": 2727633.6922264695,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4899840,
+      "layer_idx": 3
+    },
+    {
+      "relative_key_error": 0.08539335910174232,
+      "squared_key_error": 21881.63047001604,
+      "reference_squared_norm": 3000761.535154596,
+      "relative_to_independent_error": 0.07899888906474642,
+      "independent_reference_error": 0.0403525531506027,
+      "independent_bytes": 4899840,
+      "merged_bytes": 3522308,
+      "logical_saving_fraction": 0.2811381596133751,
+      "positive_logical_gain": true,
+      "variant": "aligned_longest",
+      "layer_idx": 7,
+      "master_index": 1,
+      "member_index": 0,
+      "matched_positions": 1321,
+      "unmatched_positions": 18,
+      "mapping_sha256": "8198c3a51ba3765560551c1c6640daf82385b006170a070cf84db6666e40d424",
+      "medoid_costs": [
+        0.6920776940139282,
+        0.6891924888813048
+      ],
+      "aligned_positions": 1321,
+      "residual_rows": 134,
+      "residual_index_bytes": 5892,
+      "delta_rank": 16,
+      "eta": 0.1
+    },
+    {
+      "squared_key_error": 22344.61125657335,
+      "reference_squared_norm": 3105743.1963962466,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4899840,
+      "layer_idx": 11
+    },
+    {
+      "squared_key_error": 33902.673056928674,
+      "reference_squared_norm": 3208815.77929987,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4899840,
+      "layer_idx": 15
+    },
+    {
+      "squared_key_error": 40488.07653174177,
+      "reference_squared_norm": 3616319.2425055653,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4899840,
+      "layer_idx": 19
+    },
+    {
+      "squared_key_error": 28159.0532746932,
+      "reference_squared_norm": 3117568.2883931547,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4899840,
+      "layer_idx": 23
+    },
+    {
+      "relative_key_error": 0.29534842427593244,
+      "squared_key_error": 258706.9033290781,
+      "reference_squared_norm": 2965778.4229516983,
+      "relative_to_independent_error": 0.28668505857092785,
+      "independent_reference_error": 0.08422066161981315,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4181020,
+      "logical_saving_fraction": 0.14670274947753395,
+      "positive_logical_gain": true,
+      "variant": "aligned_longest",
+      "layer_idx": 27,
+      "master_index": 1,
+      "member_index": 0,
+      "matched_positions": 1321,
+      "unmatched_positions": 18,
+      "mapping_sha256": "8198c3a51ba3765560551c1c6640daf82385b006170a070cf84db6666e40d424",
+      "medoid_costs": [
+        0.7587168922587354,
+        0.7563169262827233
+      ],
+      "aligned_positions": 1321,
+      "residual_rows": 268,
+      "residual_index_bytes": 6428,
+      "delta_rank": 32,
+      "eta": 0.2
+    },
+    {
+      "squared_key_error": 25505.950796269113,
+      "reference_squared_norm": 2784647.1181813627,
+      "independent_bytes": 4899840,
+      "merged_bytes": 4899840,
+      "layer_idx": 31
+    }
+  ],
+  "status": "frozen_before_online_merge",
+  "pair_index": 5,
+  "topic": "btree",
+  "prompt_spec_sha256": "1ffd4fa799aec01b5c9b3ce66aabdce82fe683fb494975a1caefd9ccef787a95",
+  "native_outputs_used_for_planning": false
+}

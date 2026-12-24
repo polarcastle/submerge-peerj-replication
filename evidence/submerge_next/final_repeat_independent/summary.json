@@ -1,0 +1,33 @@
+{
+  "status": "submerge_next_replicated_quality_negative_pass",
+  "checks": {
+    "expected_agreement_replicated": true,
+    "outputs_stable": true,
+    "payload_stable": true,
+    "consumer_prefill_avoided": true,
+    "dense_reference_released": true,
+    "gpu_idle": true,
+    "quality_threshold_still_failed": true
+  },
+  "n_independent_process_pairs": 3,
+  "native_output_agreement": [
+    [
+      1.0,
+      0.25
+    ],
+    [
+      1.0,
+      0.25
+    ],
+    [
+      1.0,
+      0.25
+    ]
+  ],
+  "total_payload_bytes": 117298894,
+  "payload_stable": true,
+  "ttft_ms_mean": 715.4581231685976,
+  "tpot_ms_mean": 54.49181528577659,
+  "native_quality_pass": false,
+  "production_performance_claimed": false
+}

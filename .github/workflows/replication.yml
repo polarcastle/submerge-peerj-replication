@@ -12,26 +12,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install package
-        run: python -m pip install -e .
-      - name: Reproduce Qasper comparison
-        run: python reproduce_core_result.py
-      - name: Reproduce A1 scan
-        run: python reproduce_a1_design_space.py
-      - name: Reproduce threshold transfer
-        run: python reproduce_threshold_transfer.py
-      - name: Reproduce stratified threshold metrics
-        run: python reproduce_threshold_strata.py
-      - name: Verify model architecture matrix
-        run: python reproduce_model_matrix.py
-      - name: Recompute theory-check distributions
-        run: python reproduce_theory_checks.py
+      - name: Install CPU PyTorch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Install CPU test dependencies
         run: python -m pip install -r requirements-test.txt
-      - name: Verify corrected accounting and serialization
-        run: python reproduce_accounting_examples.py
-      - name: Reproduce frozen risk comparison
-        run: python reproduce_risk_comparison.py
+      - name: Reproduce SubMerge primary results
+        run: python reproduce_pd_result.py
+      - name: Reproduce aligned PD results
+        run: python reproduce_aligned_pd_result.py
+      - name: Reproduce exact-alignment PD results
+        run: python reproduce_submerge_next_result.py
+      - name: Reproduce multi-topic holdout results
+        run: python reproduce_submerge_next_holdout.py
+      - name: Verify package
+        run: python verify_package.py
       - name: Run CPU tests
         run: PYTHONDONTWRITEBYTECODE=1 python -m pytest -q -p no:cacheprovider
       - name: Verify package manifest

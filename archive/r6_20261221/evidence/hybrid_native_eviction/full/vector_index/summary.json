@@ -1,0 +1,108 @@
+{
+  "status": "hybrid_vector_index_complete",
+  "cold_cohort_prepare_before_register": false,
+  "native_prefix_evictions": 12,
+  "native_eviction_preserves_ann_candidates": true,
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "embedding_device": "cpu",
+  "embedding_max_seq_length": 512,
+  "embedding_truncation": "BGE sees at most 512 tokens; this is coarse retrieval only",
+  "embedding_encoding_ms": {
+    "context": 3051.86727399996,
+    "question": 75.32357900345232,
+    "total": 3127.1908530034125,
+    "n_requests": 24
+  },
+  "n_requests": 24,
+  "n_fuzzy_requests": 12,
+  "n_prefix_hits": 6,
+  "prefix_reused_tokens": 12000,
+  "n_fuzzy_shadow_candidates": 12,
+  "coarse_candidate_coverage": 1.0,
+  "n_fuzzy_members_with_prior_candidate": 6,
+  "coarse_member_recall_at_8": 0.6666666666666666,
+  "coarse_member_top1_accuracy": 0,
+  "member_checks": [
+    {
+      "request_id": "cq_multisource_01_attention_mechanisms_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_01_attention_mechanisms_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": false
+    },
+    {
+      "request_id": "cq_multisource_03_index_structures_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_03_index_structures_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": false
+    },
+    {
+      "request_id": "cq_multisource_05_thread_scheduling_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_05_thread_scheduling_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": false
+    },
+    {
+      "request_id": "cq_multisource_07_vector_quantization_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_07_vector_quantization_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": false
+    },
+    {
+      "request_id": "cq_multisource_09_experiment_preregistration_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_09_experiment_preregistration_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": false,
+      "top1": false
+    },
+    {
+      "request_id": "cq_multisource_11_checkpoint_recovery_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_11_checkpoint_recovery_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": false,
+      "top1": false
+    }
+  ],
+  "snapshot": {
+    "status": "candidate_index_snapshot_saved",
+    "n_vectors": 48,
+    "path": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v5/native_eviction_micro_v1/vector_index/candidate_snapshot"
+  },
+  "snapshot_reload_validated": true,
+  "snapshot_search_results_identical": true,
+  "n_snapshot_query_checks": 24,
+  "real_candidate_query_latency_ms": {
+    "median_ms": 0.8980320053524338,
+    "p95_ms": 1.2122899934183806,
+    "queries_per_s": 683.0441686423515,
+    "first_query_includes_index_build": true,
+    "embedding_encoding_excluded": true
+  },
+  "scale_benchmark": {
+    "n_vectors": 10000,
+    "n_queries": 100,
+    "dimension": 768,
+    "synthetic_scale_vectors": true,
+    "backends": {
+      "python": {
+        "build_ms": 973.7613960023737,
+        "first_query_ms": 287.2982929984573,
+        "median_ms": 287.38647200225387,
+        "p95_ms": 419.57965299661737,
+        "queries_per_s": 3.3518943230096863,
+        "recall_at_10": 1.0,
+        "snapshot_written": false
+      },
+      "faiss": {
+        "build_ms": 998.497991997283,
+        "first_query_ms": 285.17861998989247,
+        "median_ms": 0.337111996486783,
+        "p95_ms": 0.41377700108569115,
+        "queries_per_s": 313.03319531224776,
+        "recall_at_10": 0.528,
+        "snapshot_written": false
+      }
+    },
+    "faiss_over_python_median_speedup": 852.4955356002031
+  },
+  "active_submerge_activated": false,
+  "candidate_similarity_is_not_merge_certification": true,
+  "production_performance_claim_allowed": false
+}

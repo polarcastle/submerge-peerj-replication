@@ -1,0 +1,51 @@
+{
+  "status": "pd_nixl_smoke_pass",
+  "protocol_sha256": "472d56612ee2fceeb56fb77b078db12e65334cdb35e3ab9b9f4e8a77616d5423",
+  "model": "/home/msi/models/Qwen3.5-4B-FP8",
+  "kv_cache_dtype": "fp8",
+  "physical_kv_reduction_claimed": true,
+  "online_pd_performance_claim_allowed": false,
+  "producer_pid": 52508,
+  "producer_healthy": true,
+  "gpu_memory_before_consumer_mib": 6854,
+  "consumer_pid": 53068,
+  "consumer_healthy": true,
+  "decode_status": "ok",
+  "decode_output_token_ids": [
+    760,
+    1830,
+    3447,
+    279,
+    3177,
+    42936,
+    579,
+    709
+  ],
+  "aggregate_exact_token_match": true,
+  "producer_stopped": true,
+  "producer_exit": {
+    "gpu_before_mib": 13703,
+    "gpu_after_consumer_only_mib": 7076,
+    "whole_card_reduction_mib": 6627,
+    "released_producer_kv_pool_bytes": 234881024,
+    "includes_model_process_release": true
+  },
+  "checks": {
+    "producer_healthy": true,
+    "consumer_healthy": true,
+    "transfer_metadata_received": true,
+    "decode_ok": true,
+    "aggregate_exact_token_match": true,
+    "producer_exit_released_kv_pool": true
+  },
+  "consumer_stopped": true,
+  "consumer_host_rss": {
+    "host_process_tree_rss_mib_max": 5450.296875
+  },
+  "producer_host_rss": {
+    "host_process_tree_rss_mib_max": 5714.37109375
+  },
+  "gpu_memory_used_mib_max": 14317,
+  "gpu_memory_after_mib": 2,
+  "both_engines_stopped": true
+}

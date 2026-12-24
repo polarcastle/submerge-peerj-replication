@@ -1,0 +1,95 @@
+{
+  "status": "packed_same_transport_analysis_pass",
+  "same_transport_incremental_sharing": {
+    "baseline_bytes": 101540985.0,
+    "treatment_bytes": 98964122.0,
+    "saved_bytes": 2576863.0,
+    "reduction_fraction": 0.025377565521941706,
+    "n_native": 10,
+    "n_treatment": 10,
+    "scope": "descriptive actual-payload comparison over independent process pairs"
+  },
+  "cohort_total_payload_bytes": {
+    "n": 10,
+    "mean": 98964122.0,
+    "sd": 0.0,
+    "median": 98964122.0,
+    "min": 98964122,
+    "max": 98964122,
+    "values": [
+      98964122,
+      98964122,
+      98964122,
+      98964122,
+      98964122,
+      98964122,
+      98964122,
+      98964122,
+      98964122,
+      98964122
+    ]
+  },
+  "independent_total_payload_bytes": {
+    "n": 10,
+    "mean": 101540985.0,
+    "sd": 0.0,
+    "median": 101540985.0,
+    "min": 101540985,
+    "max": 101540985,
+    "values": [
+      101540985,
+      101540985,
+      101540985,
+      101540985,
+      101540985,
+      101540985,
+      101540985,
+      101540985,
+      101540985,
+      101540985
+    ]
+  },
+  "cohort_logical_total_bytes": {
+    "n": 10,
+    "mean": 46129408.0,
+    "sd": 0.0,
+    "median": 46129408.0,
+    "min": 46129408,
+    "max": 46129408,
+    "values": [
+      46129408,
+      46129408,
+      46129408,
+      46129408,
+      46129408,
+      46129408,
+      46129408,
+      46129408,
+      46129408,
+      46129408
+    ]
+  },
+  "independent_logical_total_bytes": {
+    "n": 10,
+    "mean": 48713728.0,
+    "sd": 0.0,
+    "median": 48713728.0,
+    "min": 48713728,
+    "max": 48713728,
+    "values": [
+      48713728,
+      48713728,
+      48713728,
+      48713728,
+      48713728,
+      48713728,
+      48713728,
+      48713728,
+      48713728,
+      48713728
+    ]
+  },
+  "scope": "both arms use one packed HTTP bundle and two GDN-only NIXL transfers",
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false
+}

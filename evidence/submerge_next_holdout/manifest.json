@@ -1,0 +1,44 @@
+{
+  "status": "frozen_before_inference",
+  "n_pairs": 6,
+  "independent_document_clusters": 6,
+  "pairs": [
+    {
+      "pair_index": 0,
+      "topic": "deadlock",
+      "path": "pair_0_deadlock.json",
+      "sha256": "d1b6f297345615797b3e4be5fe6e205f07656483531f8aaba4bc0acca4b202f5"
+    },
+    {
+      "pair_index": 1,
+      "topic": "normalization",
+      "path": "pair_1_normalization.json",
+      "sha256": "5dbf8088926469d886f7ba27b2e9524c0f4b08702773a12b5920d03d81c54e7e"
+    },
+    {
+      "pair_index": 2,
+      "topic": "backpropagation",
+      "path": "pair_2_backpropagation.json",
+      "sha256": "77124340211b71b16a205cefef72b6f8c7de56299ced2d19f925f1d4ad8d9fca"
+    },
+    {
+      "pair_index": 3,
+      "topic": "raid",
+      "path": "pair_3_raid.json",
+      "sha256": "34019e6c6bb76999757c21d74b34b57822821119299afb706b1a7c7cb189cd0e"
+    },
+    {
+      "pair_index": 4,
+      "topic": "scheduling",
+      "path": "pair_4_scheduling.json",
+      "sha256": "8bb55e2c53008a0c3031956e79e0fd2071d3d95235bc36387d96cf965a8be833"
+    },
+    {
+      "pair_index": 5,
+      "topic": "btree",
+      "path": "pair_5_btree.json",
+      "sha256": "1ffd4fa799aec01b5c9b3ce66aabdce82fe683fb494975a1caefd9ccef787a95"
+    }
+  ],
+  "selection_or_tuning_on_holdout_outputs": false
+}

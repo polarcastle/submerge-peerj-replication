@@ -1,0 +1,44 @@
+{
+  "status": "submerge_next_capture_pass",
+  "n_requests": 2,
+  "n_pairs": 1,
+  "request_ids": [
+    "holdout_4_scheduling_beginner",
+    "holdout_4_scheduling_advanced"
+  ],
+  "selection_sha256": "8bb55e2c53008a0c3031956e79e0fd2071d3d95235bc36387d96cf965a8be833",
+  "prompt_spec_id": "submerge_next_holdout_4_scheduling_v1",
+  "n_snapshots": 16,
+  "snapshot_bytes": 157776288,
+  "actual_prompt_tokens": [
+    1261,
+    1270
+  ],
+  "request_hashes": [
+    "31c61009f27920a64986e67be57cad98d431e10e704a6130c3eac0d559ecf9de",
+    "f3851e3a3ccd76fd7d6467b99132621bfb1bc331871286d22d7cb7a90a51bccc"
+  ],
+  "output_token_ids": [
+    [
+      5170,
+      1723,
+      617,
+      1118,
+      1284,
+      2683,
+      12339,
+      279
+    ],
+    [
+      27775,
+      383,
+      279,
+      3199,
+      8129,
+      3766,
+      11,
+      1532
+    ]
+  ],
+  "elapsed_ms": 23189.232784992782
+}

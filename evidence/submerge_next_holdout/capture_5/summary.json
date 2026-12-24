@@ -1,0 +1,44 @@
+{
+  "status": "submerge_next_capture_pass",
+  "n_requests": 2,
+  "n_pairs": 1,
+  "request_ids": [
+    "holdout_5_btree_beginner",
+    "holdout_5_btree_advanced"
+  ],
+  "selection_sha256": "1ffd4fa799aec01b5c9b3ce66aabdce82fe683fb494975a1caefd9ccef787a95",
+  "prompt_spec_id": "submerge_next_holdout_5_btree_v1",
+  "n_snapshots": 16,
+  "snapshot_bytes": 166836640,
+  "actual_prompt_tokens": [
+    1339,
+    1350
+  ],
+  "request_hashes": [
+    "ec8a7d6d9a1eb0da6987fae8116092eccbb24bef49be64f7927119294f4d4baf",
+    "ad6623cac6b6c61f109be37a0e7275c6d3013908f8da48e5a2cda037df3861ee"
+  ],
+  "output_token_ids": [
+    [
+      33119,
+      2357,
+      8145,
+      11336,
+      2070,
+      777,
+      6679,
+      310
+    ],
+    [
+      13962,
+      5829,
+      26907,
+      1235,
+      11615,
+      16598,
+      289,
+      271
+    ]
+  ],
+  "elapsed_ms": 23249.431032003486
+}

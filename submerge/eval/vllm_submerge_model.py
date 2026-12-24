@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 
 from ..serving.schema import token_ids_sha256
-from .vllm_cohort import merge_registered_cohort
+from .vllm_cohort import cohort_eta_for_layer, merge_registered_cohort
 from .vllm_latent_cache import (bind_latent_backing, compressed_layer_config,
                                 pooled_protocol_enabled, record_cache_view,
                                 record_hybrid_cache_view, record_cache_layout,
@@ -43,7 +43,9 @@ def _install_input_capture() -> None:
 
     def capture_inputs(runner, *args, **kwargs):
         input_batch = original(runner, *args, **kwargs)
-        if type(runner.model).__name__ in {"SubmergeQwen3_5ForCausalLM", "SubmergeTransformersForCausalLM"}:
+        if type(runner.model).__name__ in {"SubmergeQwen3_5ForCausalLM",
+                                           "SubmergeQwen3_5ForConditionalGeneration",
+                                           "SubmergeTransformersForCausalLM"}:
             _INPUT_IDS_BY_MODEL[runner.model] = input_batch.input_ids[:input_batch.num_tokens].detach().clone()
             _INPUT_REQUEST_IDS_BY_MODEL[runner.model] = [str(x) for x in input_batch.req_ids]
             _record_input_batch_debug(input_batch)
@@ -631,6 +633,8 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
             "generation": state.identity.generation,
             "prefill_count": store.prefill_count,
             "prefill_index": state.prefill_index,
+            "remote_state_imported": state.prefill_index == 0,
+            "remote_import_count": store.remote_import_count,
             "cohort_eligible": state.cohort_eligible,
             "tokens": state.compressor.n_tokens,
             "decode_steps": state.decode_steps,
@@ -659,7 +663,8 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
     if os.environ.get("SUBMERGE_COHORT_ENABLE") == "1":
         attention._submerge_cohort_report = merge_registered_cohort(
             store, tau=float(os.environ.get("SUBMERGE_COHORT_TAU", "0.90")),
-            eta=float(os.environ.get("SUBMERGE_COHORT_ETA", "0.15")))
+            eta=cohort_eta_for_layer(int(attention.layer_idx),
+                float(os.environ.get("SUBMERGE_COHORT_ETA", "0.15"))))
     for state in store.active_states():
         state.shadow_record["prefill_count"] = store.prefill_count
         state.shadow_record["role"] = state.role
@@ -676,6 +681,18 @@ def _record_shadow_batch(attention, metadata, rows, key, value, positions) -> No
         if state in states or any(row.is_prefill for row in rows) \
                 or os.environ.get("SUBMERGE_COHORT_ENABLE") == "1":
             _write_shadow_record(attention, state)
+    cohort_export = os.environ.get("SUBMERGE_PD_COHORT_EXPORT_DIR")
+    if cohort_export:
+        states = [state for state in store.active_states()
+                  if state.identity.registration is not None]
+        masters = [state for state in states if state.identity.registration.envelope.request_id
+                   == state.identity.registration.master_request_id]
+        members = [state for state in states if state.identity.registration.envelope.request_id
+                   != state.identity.registration.master_request_id]
+        if len(masters) == 1 and len(members) == 1 and members[0].merge_report is not None:
+            from .pd_cohort_state import write_producer_cohort_layer
+            write_producer_cohort_layer(cohort_export, masters[0], members[0],
+                                        layer_idx=int(attention.layer_idx))
     attention._submerge_prefill_count = store.prefill_count
     if os.environ.get("SUBMERGE_DEBUG_POOL_TENSORS") == "1":
         for state in store.active_states():
@@ -720,6 +737,10 @@ def _record_shadow(attention, key: torch.Tensor, value: torch.Tensor,
     owner = getattr(attention, "_submerge_model_owner", None)
     model = owner() if owner is not None else None
     request_ids = _INPUT_REQUEST_IDS_BY_MODEL.get(model) if model is not None else None
+    if request_ids is None and model is not None:
+        top_level_ref = getattr(model, "_submerge_top_level_model", None)
+        top_level = top_level_ref() if top_level_ref is not None else None
+        request_ids = _INPUT_REQUEST_IDS_BY_MODEL.get(top_level) if top_level is not None else None
     rows = parse_request_batch(metadata, key.shape[0],
                                allow_cached_prefix=os.environ.get("SUBMERGE_PREFIX_FIRST") == "1",
                                request_ids=request_ids)
@@ -829,10 +850,23 @@ def _write_shadow_record(attention, state=None) -> None:
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     os.replace(temporary, path)
+    export_dir = os.environ.get("SUBMERGE_PD_EXPORT_DIR")
+    if export_dir and state is not None and state.decode_steps == 0:
+        from .pd_compressed_state import write_producer_layer
+        write_producer_layer(export_dir, int(attention.layer_idx),
+                             state.prompt_token_ids, state.compressor)
+    latent_audit_dir = os.environ.get("SUBMERGE_PD_LATENT_AUDIT_DIR")
+    if latent_audit_dir and state is not None and state.compressor.latent_store is not None \
+            and (state.decode_steps == 0
+                 or (state.prefill_index == 0 and state.decode_steps == 1)):
+        from .pd_compressed_state import write_latent_layer
+        write_latent_layer(latent_audit_dir, int(attention.layer_idx),
+                           state.prompt_token_ids, state.compressor)
 
 
-def _capture_input_forward(model, input_ids, *args, **kwargs):
-    model._submerge_current_input_ids = input_ids.detach()
+def _capture_input_forward(model, input_ids=None, *args, **kwargs):
+    if input_ids is not None:
+        model._submerge_current_input_ids = input_ids.detach()
     return model._submerge_original_model_forward(input_ids, *args, **kwargs)
 
 
@@ -842,12 +876,16 @@ def _request_token_ids(attention, row, token_count: int) -> list[int] | None:
     input_ids = getattr(model, "_submerge_current_input_ids", None)
     if input_ids is None and model is not None:
         input_ids = _INPUT_IDS_BY_MODEL.get(model)
+    if input_ids is None and model is not None:
+        top_level_ref = getattr(model, "_submerge_top_level_model", None)
+        top_level = top_level_ref() if top_level_ref is not None else None
+        input_ids = _INPUT_IDS_BY_MODEL.get(top_level) if top_level is not None else None
     if input_ids is None:
         _metadata_debug_write({"event": "lookup", "block_id": row.block_id,
                                "input_ids_present": False, "registered": False})
         return None
     flattened = input_ids.reshape(-1)
-    if flattened.numel() != token_count:
+    if flattened.numel() not in (token_count, token_count + 1):
         raise ValueError(f"input IDs do not match captured tokens: "
                          f"input_ids={flattened.numel()}, tokens={token_count}")
     token_ids = flattened[row.start:row.end].detach().cpu().tolist()
@@ -977,10 +1015,59 @@ def submerge_shadow_metrics(model) -> dict:
     }
 
 
+def _disable_attention_transfer_for_packed_cohort() -> None:
+    if os.environ.get("SUBMERGE_PD_PACKED_COHORT") != "1":
+        return
+    from vllm.v1.engine import core as engine_core
+    from vllm.v1.kv_cache_interface import AttentionSpec
+    if getattr(engine_core, "_submerge_packed_transfer_installed", False):
+        return
+    original = engine_core.get_kv_cache_configs
+
+    def filtered_configs(*args, **kwargs):
+        configs = original(*args, **kwargs)
+        audit = []
+        for config in configs:
+            for group in config.kv_cache_groups:
+                if any(isinstance(spec, AttentionSpec)
+                       for spec in group.kv_cache_specs.values()):
+                    group.enable_kv_transfer = False
+                    audit.append({"layers": group.layer_names, "enable_kv_transfer": False})
+            for name in ("transfer_group_ids", "transfer_groups",
+                         "transfer_group_index_by_layer", "prefix_cacheable_group_ids",
+                         "prefix_cacheable_groups"):
+                config.__dict__.pop(name, None)
+        output = os.environ.get("SUBMERGE_PD_TRANSFER_AUDIT")
+        if output:
+            path = Path(output)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"event": "packed_cohort_attention_transfer_disabled",
+                                         "groups": audit}) + "\n")
+        return configs
+
+    engine_core.get_kv_cache_configs = filtered_configs
+    engine_core._submerge_packed_transfer_installed = True
+
+
+def submerge_architecture(model_path: str) -> str:
+    config = json.loads((Path(model_path) / "config.json").read_text())
+    architectures = config.get("architectures", [])
+    if "Qwen3_5ForConditionalGeneration" in architectures:
+        return "SubmergeQwen3_5ForConditionalGeneration"
+    if "Qwen3_5ForCausalLM" in architectures:
+        return "SubmergeQwen3_5ForCausalLM"
+    raise ValueError(f"unsupported Qwen3.5 architectures: {architectures}")
+
+
 def register_submerge_model():
     from vllm.model_executor.models import ModelRegistry
-    from vllm.model_executor.models.qwen3_5 import Qwen3_5ForCausalLM
+    from vllm.model_executor.models.qwen3_5 import (Qwen3_5ForCausalLM,
+                                                    Qwen3_5ForConditionalGeneration)
 
+    from .vllm_latent_cache import install_physical_cache_audit
+    install_physical_cache_audit()
+    _disable_attention_transfer_for_packed_cohort()
     _install_input_capture()
     _install_prefill_synchronization()
     from .vllm_cold_schedule import install_cold_cohort_schedule
@@ -996,4 +1083,14 @@ def register_submerge_model():
 
         SubmergeQwen3_5ForCausalLM.__module__ = __name__
         ModelRegistry.register_model(name, SubmergeQwen3_5ForCausalLM)
+    conditional_name = "SubmergeQwen3_5ForConditionalGeneration"
+    if conditional_name not in ModelRegistry.get_supported_archs():
+        class SubmergeQwen3_5ForConditionalGeneration(Qwen3_5ForConditionalGeneration):
+            def __init__(self, *, vllm_config, prefix="model"):
+                super().__init__(vllm_config=vllm_config, prefix=prefix)
+                self.language_model._submerge_top_level_model = weakref.ref(self)
+                _install_shadow(self.language_model)
+
+        SubmergeQwen3_5ForConditionalGeneration.__module__ = __name__
+        ModelRegistry.register_model(conditional_name, SubmergeQwen3_5ForConditionalGeneration)
     return ModelRegistry.get_model_cls(name) if hasattr(ModelRegistry, "get_model_cls") else name

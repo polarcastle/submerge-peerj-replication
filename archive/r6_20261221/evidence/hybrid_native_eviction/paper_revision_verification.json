@@ -1,0 +1,129 @@
+{
+  "status": "hybrid_revision_verification_pass",
+  "main": {
+    "sha256": "54c85cee93b79c70510e245434441583762297e04d223e69bfe8e54395380455",
+    "paragraphs": 447,
+    "math_objects": 316
+  },
+  "supplement": {
+    "sha256": "e452479aaf7e7485b3c803889b2c760982ccd6000fe10407dabd36afadfea8f1",
+    "paragraphs": 205,
+    "math_objects": 0
+  },
+  "pdf": {
+    "SubMerge_PeerJ_Computer_Science_revised_r4.pdf": {
+      "sha256": "08e9bbc4dc3ab200ab645ed2bd405622541880017db5354ea7d138d0dc4d0722",
+      "pages": 36
+    },
+    "SubMerge_PeerJ_Computer_Science_Supplementary_Information_revised_r4.pdf": {
+      "sha256": "c94290714eff3b06528da95ec25a0b9fed2f4b55deeb839c8a836adb4b293030",
+      "pages": 13
+    }
+  },
+  "evidence": {
+    "status": "hybrid_native_eviction_micro_reproduction_pass",
+    "aggregation": "six disjoint two-document serial micro-batches; all 12 documents included",
+    "n_documents": 12,
+    "n_measurement_requests": 18,
+    "n_fuzzy_requests": 12,
+    "n_fuzzy_cohorts": 6,
+    "n_merged_member_layers": 23,
+    "merged_layer_ids": [
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "output_path_gates": {
+      "native_prefix_hybrid_matches_native_prefix": true,
+      "fuzzy_hybrid_matches_submerge_only": true
+    },
+    "native_prefix_reused_tokens": 11520,
+    "native_prefix_resets_per_arm": 12,
+    "logical_bytes": {
+      "prefix_only": 1312555008,
+      "hybrid": 861032256,
+      "submerge_only": 807235392,
+      "native_prefix_plus_independent_fuzzy_svd": 881270784,
+      "hybrid_saving_vs_prefix_only": 0.344002917400015,
+      "hybrid_saving_vs_independent_fuzzy_svd": 0.02296516390585346
+    },
+    "fuzzy_logical_bytes": {
+      "dense_equivalent": 845021184,
+      "submerge": 393498432,
+      "independent_svd_counterfactual": 413736960,
+      "merged_member_layers": 23,
+      "cohorts_with_merged_member": 6,
+      "saving_vs_dense_equivalent": 0.534333056436133,
+      "cohort_saving_vs_independent_svd": 0.048916412978913026,
+      "independent_svd_formula": "(T+head_dim)*(rK+rV)*4*2 bytes; BF16, 4 KV heads, head_dim=256"
+    },
+    "runtime": {
+      "prefix_only": {
+        "wall_ms": 73244.29957798566,
+        "throughput_requests_per_s": 0.2457529132466452,
+        "throughput_completion_tokens_per_s": 31.456372895570585,
+        "ttft_ms_p50": 313.72493199887685,
+        "tpot_ms_p50": 30.044445622021215,
+        "tpot_ms_p95": 30.12981167712568,
+        "whole_card_peak_mib": 13960
+      },
+      "submerge_only": {
+        "wall_ms": 148888.43824800279,
+        "throughput_requests_per_s": 0.12089588830274035,
+        "throughput_completion_tokens_per_s": 15.474673702750765,
+        "ttft_ms_p50": 502.17566899664234,
+        "tpot_ms_p50": 58.593676771668854,
+        "tpot_ms_p95": 65.48573241734559,
+        "whole_card_peak_mib": 14258
+      },
+      "hybrid": {
+        "wall_ms": 128807.21406001248,
+        "throughput_requests_per_s": 0.13974372577931568,
+        "throughput_completion_tokens_per_s": 17.887196899752407,
+        "ttft_ms_p50": 624.8463679949054,
+        "tpot_ms_p50": 60.456618007916894,
+        "tpot_ms_p95": 67.4658766614253,
+        "whole_card_peak_mib": 14270
+      }
+    },
+    "quality_reference_answer_scorer": {
+      "prefix_only": {
+        "n": 12,
+        "qa_f1": 0.10028894283017221
+      },
+      "submerge_only": {
+        "n": 12,
+        "qa_f1": 0.04669620750214174
+      },
+      "hybrid": {
+        "n": 12,
+        "qa_f1": 0.04669620750214174
+      }
+    },
+    "vector_retrieval": {
+      "recall_at_8": 1,
+      "top1": 1,
+      "candidate_fields": "context",
+      "canonicalize_instruction": true,
+      "baseline_comparison": {
+        "path": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v5/native_eviction_micro_v1/vector_index/summary.json",
+        "coarse_member_recall_at_8": 0.6666666666666666,
+        "coarse_member_top1_accuracy": 0
+      },
+      "real_candidate_query_latency_ms": {
+        "median_ms": 0.45844300620956346,
+        "p95_ms": 0.9326060098828748,
+        "queries_per_s": 955.6334795815366,
+        "first_query_includes_index_build": true,
+        "embedding_encoding_excluded": true
+      }
+    },
+    "synthetic_scale_recall_at_10": 0.506,
+    "physical_memory_saving_claimed": false,
+    "production_performance_claim_allowed": false
+  },
+  "physical_memory_saving_claimed": false,
+  "production_performance_claim_allowed": false
+}

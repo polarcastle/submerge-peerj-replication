@@ -30,9 +30,17 @@ def pooled_protocol_enabled() -> bool:
 
 
 def validate_pooled_protocol() -> None:
+    packed_cohort = os.environ.get("SUBMERGE_PD_PACKED_COHORT") == "1"
     if os.environ.get("SUBMERGE_RELEASE_DENSE_REFERENCES") == "1" \
-            and not pooled_protocol_enabled():
-        raise RuntimeError("dense-reference release requires latent pooling")
+            and not pooled_protocol_enabled() and not packed_cohort:
+        raise RuntimeError("dense-reference release requires latent pooling or packed cohort")
+    if packed_cohort:
+        if pooled_protocol_enabled() or os.environ.get("SUBMERGE_ACTIVE") != "1" \
+                or os.environ.get("SUBMERGE_MULTI_INDEPENDENT") != "1" \
+                or os.environ.get("SUBMERGE_COHORT_ENABLE") != "1" \
+                or os.environ.get("SUBMERGE_VALIDATE_NATIVE") == "1":
+            raise RuntimeError("packed cohort requires active multi-request cohort without native validation")
+        return
     if not pooled_protocol_enabled():
         return
     if os.environ.get("SUBMERGE_ACTIVE") != "1" \

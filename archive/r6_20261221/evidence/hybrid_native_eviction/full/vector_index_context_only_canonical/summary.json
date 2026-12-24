@@ -1,0 +1,115 @@
+{
+  "status": "hybrid_vector_index_complete",
+  "candidate_fields": "context",
+  "canonicalize_instruction": true,
+  "baseline_comparison": {
+    "path": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v5/native_eviction_micro_v1/vector_index/summary.json",
+    "coarse_member_recall_at_8": 0.6666666666666666,
+    "coarse_member_top1_accuracy": 0
+  },
+  "cold_cohort_prepare_before_register": false,
+  "native_prefix_evictions": 12,
+  "native_eviction_preserves_ann_candidates": true,
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "embedding_device": "cpu",
+  "embedding_max_seq_length": 512,
+  "embedding_truncation": "BGE sees at most 512 tokens; this is coarse retrieval only",
+  "embedding_encoding_ms": {
+    "context": 2873.2445420027943,
+    "question": 76.38081899494864,
+    "total": 2949.625360997743,
+    "n_requests": 24
+  },
+  "n_requests": 24,
+  "n_fuzzy_requests": 12,
+  "n_prefix_hits": 6,
+  "prefix_reused_tokens": 12000,
+  "n_fuzzy_shadow_candidates": 12,
+  "coarse_candidate_coverage": 1.0,
+  "n_fuzzy_members_with_prior_candidate": 6,
+  "coarse_member_recall_at_8": 1,
+  "coarse_member_top1_accuracy": 1,
+  "member_checks": [
+    {
+      "request_id": "cq_multisource_01_attention_mechanisms_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_01_attention_mechanisms_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": true
+    },
+    {
+      "request_id": "cq_multisource_03_index_structures_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_03_index_structures_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": true
+    },
+    {
+      "request_id": "cq_multisource_05_thread_scheduling_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_05_thread_scheduling_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": true
+    },
+    {
+      "request_id": "cq_multisource_07_vector_quantization_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_07_vector_quantization_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": true
+    },
+    {
+      "request_id": "cq_multisource_09_experiment_preregistration_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_09_experiment_preregistration_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": true
+    },
+    {
+      "request_id": "cq_multisource_11_checkpoint_recovery_q_1_l2048_prefix_hybrid_eviction",
+      "expected_candidate": "cq_multisource_11_checkpoint_recovery_q_0_l2048_prefix_hybrid_eviction",
+      "recall_at_8": true,
+      "top1": true
+    }
+  ],
+  "snapshot": {
+    "status": "candidate_index_snapshot_saved",
+    "n_vectors": 48,
+    "path": "/home/msi/llm_svd/results_rev7/course_qa_v1/optimization_v5/native_eviction_micro_v1/vector_index_context_only_canonical/candidate_snapshot"
+  },
+  "snapshot_reload_validated": true,
+  "snapshot_search_results_identical": true,
+  "n_snapshot_query_checks": 24,
+  "real_candidate_query_latency_ms": {
+    "median_ms": 0.45844300620956346,
+    "p95_ms": 0.9326060098828748,
+    "queries_per_s": 955.6334795815366,
+    "first_query_includes_index_build": true,
+    "embedding_encoding_excluded": true
+  },
+  "scale_benchmark": {
+    "n_vectors": 10000,
+    "n_queries": 100,
+    "dimension": 768,
+    "synthetic_scale_vectors": true,
+    "backends": {
+      "python": {
+        "build_ms": 994.7393639886286,
+        "first_query_ms": 288.9640990033513,
+        "median_ms": 288.2208265000372,
+        "p95_ms": 419.68422300124075,
+        "queries_per_s": 3.3410842129079734,
+        "recall_at_10": 1.0,
+        "snapshot_written": false
+      },
+      "faiss": {
+        "build_ms": 1000.9919650037773,
+        "first_query_ms": 268.15368499956094,
+        "median_ms": 0.39154000114649534,
+        "p95_ms": 0.5214429984334856,
+        "queries_per_s": 325.3427495193284,
+        "recall_at_10": 0.506,
+        "snapshot_written": false
+      }
+    },
+    "faiss_over_python_median_speedup": 736.1210237934257
+  },
+  "active_submerge_activated": false,
+  "candidate_similarity_is_not_merge_certification": true,
+  "production_performance_claim_allowed": false
+}

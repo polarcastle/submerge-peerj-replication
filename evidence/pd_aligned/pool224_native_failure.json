@@ -1,0 +1,20 @@
+{
+  "status": "pd_nixl_smoke_failed",
+  "protocol_sha256": "88181118591cc02ac60fb5fe93ae687eeba7c8f1febbe5a8196e56bffe324a56",
+  "model": "/home/msi/models/Qwen3.5-4B-FP8",
+  "kv_cache_dtype": "auto",
+  "physical_kv_reduction_claimed": false,
+  "physical_kv_pool_release_observed": false,
+  "online_pd_performance_claim_allowed": false,
+  "producer_pid": 258101,
+  "error_type": "RuntimeError",
+  "error": "server on port 18370 exited with 1",
+  "consumer_stopped": true,
+  "producer_stopped": true,
+  "producer_host_rss": {
+    "host_process_tree_rss_mib_max": 6100.66015625
+  },
+  "gpu_memory_used_mib_max": 7344,
+  "gpu_memory_after_mib": 2,
+  "both_engines_stopped": true
+}

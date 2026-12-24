@@ -1,0 +1,28 @@
+{
+  "status": "draft_requires_teacher_and_second_review",
+  "version": "classroomqa_draft_v1",
+  "length_target": 2048,
+  "n_rows": 8,
+  "n_warmup": 1,
+  "n_measurement": 7,
+  "n_source_courses": 4,
+  "scenario_counts": {
+    "course_prefix_after_eviction": 1,
+    "gpu_shared_lecture_question": 1,
+    "new_question_same_course": 1,
+    "repeated_faq_exact_prompt": 1,
+    "teacher_preload_course_prefix": 1,
+    "unrelated_course_cache_pressure": 3
+  },
+  "natural_student_trace": false,
+  "teacher_materials_supplied": false,
+  "formal_review_gate_pass": false,
+  "scope": "existing synthetic CourseQA templates adapted to a classroom cache-reuse trace",
+  "source": {
+    "dataset": "/home/lxy/llm_svd/results_rev7/course_qa_v1/optimization_v3/multisource/dataset",
+    "requests_sha256": "703b0e40ea8c3303ce36256860f3ecd1eaaa911105493a399fffdad5bc62b670",
+    "dataset_stats_sha256": "a626f7dae13cf44d587d6d0d474685da4ac0d5ef1841cc43ec44932c0eb1ab57",
+    "model": "/home/lxy/llm_svd/models_local/qwen35-4b"
+  },
+  "trace_sha256": "1bbcc1ab987ae8188bfe4cb22b59afa3113ec825999df5a22f47259c4d69d273"
+}

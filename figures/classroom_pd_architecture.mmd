@@ -1,0 +1,24 @@
+flowchart TB
+  Teacher["Teacher-reviewed lecture materials"] --> Prefix["Canonical system + lecture prefix"]
+  FAQ["Repeated FAQ / student question"] --> Key["Compatibility key: model, template, tenant, scope, dtype"]
+  Prefix --> Key
+  Key --> P["Prefill process P: compute KV once"]
+  P --> GPU[("GPU hot KV blocks")]
+  P --> CPU[("CPU RAM KV tier")]
+  P --> SSD[("NVMe / SSD KV tier")]
+  GPU --> D["Decode process D"]
+  CPU -->|restore| D
+  SSD -->|load| D
+  D --> Suffix["Compute only the question suffix on a KV hit"]
+  Suffix --> Answer["Greedy classroom answer"]
+  Key -->|non-prefix or incompatible state| Fallback["Full-prefill fallback"]
+  Key -.-> Aux["SubMerge compressed candidates: auxiliary path"]
+  Aux -.->|physical pool required| D
+  classDef source fill:#EAF2F8,stroke:#2C7FB8,color:#17202A;
+  classDef store fill:#FEF5E7,stroke:#C46A1B,color:#17202A;
+  classDef compute fill:#E9F7EF,stroke:#1E8449,color:#17202A;
+  classDef caution fill:#F5EEF8,stroke:#7D3C98,color:#17202A;
+  class Teacher,FAQ,Prefix,Key source;
+  class GPU,CPU,SSD store;
+  class P,D,Suffix,Answer compute;
+  class Fallback,Aux caution;

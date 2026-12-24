@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+import os
+from pathlib import Path
+
 import torch
 
 from ..compress.accounting import independent_svd_breakdown
@@ -26,6 +29,7 @@ class RequestKVState:
     shadow_record: dict = field(default_factory=dict)
     accounting_bytes: int | None = None
     merge_report: dict | None = None
+    prompt_token_ids: tuple[int, ...] = ()
 
     @property
     def reference_retained(self) -> bool:
@@ -72,6 +76,7 @@ class RequestStateStore:
         self.native_prefix_request_ids: set[str] = set()
         self._completed_cohorts: set[str] = set()
         self.prefill_count = 0
+        self.remote_import_count = 0
 
     def begin_prefill(self, block_id: int, token_ids, key: torch.Tensor,
                       value: torch.Tensor, positions: torch.Tensor,
@@ -106,17 +111,147 @@ class RequestStateStore:
                                positions.detach().clone(),
                                basis_version=self.prefill_count,
                                prefill_index=self.prefill_count,
-                               cohort_eligible=self.prefill_count > self.warmup_states)
+                               cohort_eligible=self.prefill_count > self.warmup_states,
+                               prompt_token_ids=tuple(int(token) for token in token_ids)
+                                   if token_ids is not None else ())
         key_id = (identity.block_id, identity.generation)
         self._states[key_id] = state
         self._active_by_block[block_id] = key_id
+        return state
+
+    def begin_remote_packed_cohort(self, block_id: int, positions: torch.Tensor,
+                                   request_key: str | None = None) -> RequestKVState:
+        source = os.environ.get("SUBMERGE_PD_IMPORT_FILE")
+        if not source or self.latent_backing is not None or self.retain_reference:
+            raise RuntimeError("packed cohort import requires explicit continuous compressed state")
+        from .pd_cohort_state import (PackedCohortCompressor, PackedCohortLayer,
+                                      unpack_cohort_bundle)
+        header, layers = unpack_cohort_bundle(Path(source).read_bytes())
+        if self.layer_idx not in layers:
+            raise ValueError(f"packed cohort lacks layer {self.layer_idx}")
+        packed = PackedCohortLayer(layers[self.layer_idx].metadata,
+                                   layers[self.layer_idx].tensors, positions.device)
+        ordinal = self.remote_import_count
+        if ordinal not in (0, 1):
+            raise ValueError("the initial packed cohort protocol supports one master and one member")
+        merged = packed.metadata.get("layer_mode") == "shared_key_subspace"
+        role = ("cohort_master" if ordinal == 0 else "cohort_member") if merged \
+            else "independent_svd"
+        prompt_token_ids = tuple(int(token) for token in header[
+            "master_prompt_token_ids" if ordinal == 0 else "member_prompt_token_ids"])
+        prompt_tokens = len(prompt_token_ids)
+        if prompt_tokens != int(positions.reshape(-1)[-1].item()):
+            raise ValueError("packed cohort prompt length differs from decode position")
+        if ordinal == 0:
+            compressor = SVDCompressor(self.layer_idx, self.num_kv_heads, self.head_dim,
+                                       self.rK, self.rV)
+            compressor.key_basis = packed.tensors["master_key_basis"]
+            compressor.value_basis_used = packed.tensors["master_value_basis"]
+            compressor.Z_K = packed.tensors["master_z_k"]
+            compressor.Z_V = packed.tensors["master_z_v"]
+            compressor.n_tokens = prompt_tokens
+            accounting_bytes = None
+            merge_report = None
+        elif not merged:
+            compressor = SVDCompressor(self.layer_idx, self.num_kv_heads, self.head_dim,
+                                       self.rK, self.rV)
+            compressor.key_basis = packed.tensors["member_key_basis"]
+            compressor.value_basis_used = packed.tensors["member_value_basis"]
+            compressor.Z_K = packed.tensors["member_z_k"]
+            compressor.Z_V = packed.tensors["member_z_v"]
+            compressor.n_tokens = prompt_tokens
+            accounting_bytes = None
+            merge_report = {"merged": False, "reason": packed.metadata["fallback_reason"],
+                            "bytes_breakdown": packed.metadata["bytes_breakdown"],
+                            "merge_policy": packed.metadata.get("merge_policy"),
+                            "plan_sha256": packed.metadata.get("plan_sha256"),
+                            "basis_version": packed.metadata["basis_version"]}
+        else:
+            compressor = PackedCohortCompressor(packed, layer_idx=self.layer_idx,
+                num_kv_heads=self.num_kv_heads, head_dim=self.head_dim,
+                member_bytes=int(packed.metadata["member_bytes"]))
+            accounting_bytes = int(packed.metadata["member_bytes"])
+            merge_report = {"merged": True, "bytes_breakdown": packed.metadata["bytes_breakdown"],
+                            "merge_policy": packed.metadata.get("merge_policy"),
+                            "plan_sha256": packed.metadata.get("plan_sha256"),
+                            "basis_version": packed.metadata["basis_version"]}
+        if request_key is not None and request_key in self._request_block_ids:
+            raise ValueError("request_key already has an active remote state")
+        if request_key is not None and block_id in self._active_by_block:
+            block_id = 1_000_000_000 + self.remote_import_count
+            while block_id in self._active_by_block:
+                block_id += 1
+        identity = self.tracker.begin_prefill(block_id, prompt_token_ids)
+        position_rows = int(os.environ.get("SUBMERGE_PD_POSITION_ROWS", "1"))
+        initial_positions = torch.arange(prompt_tokens, device=positions.device,
+                                         dtype=positions.dtype)
+        if position_rows == 3:
+            initial_positions = initial_positions.reshape(1, prompt_tokens).repeat(3, 1)
+        elif position_rows != 1:
+            raise ValueError("compressed PD position rows must be 1 or 3")
+        state = RequestKVState(identity, compressor, None, None, initial_positions,
+            prefill_index=0, cohort_eligible=False, role=role,
+            basis_version=int(packed.metadata["basis_version"]), accounting_bytes=accounting_bytes,
+            merge_report=merge_report, prompt_token_ids=prompt_token_ids)
+        key_id = (identity.block_id, identity.generation)
+        self._states[key_id] = state
+        self._active_by_block[block_id] = key_id
+        if request_key is not None:
+            self._request_block_ids[request_key] = block_id
+        self.remote_import_count += 1
+        return state
+
+    def begin_remote_decode(self, block_id: int, positions: torch.Tensor,
+                            block_ids=None) -> RequestKVState:
+        source = os.environ.get("SUBMERGE_PD_IMPORT_FILE")
+        if not source or self.latent_backing is None or self.retain_reference:
+            raise RuntimeError("remote compressed decode requires an imported BF16 latent payload")
+        from .pd_compressed_state import read_consumer_layer
+        header, tensors = read_consumer_layer(source, self.layer_idx, positions.device)
+        prompt_tokens = int(header["prompt_tokens"])
+        if prompt_tokens != int(positions.reshape(-1)[-1].item()):
+            raise ValueError("remote compressed prompt length differs from the decode position")
+        latent_store = self.latent_backing.writer(block_ids)
+        latent_store.rank_k = int(header["rank_k"]) if "rank_k" in header else self.rK
+        latent_store.rank_v = int(header["rank_v"]) if "rank_v" in header else self.rV
+        latent_store.n_tokens = prompt_tokens
+        compressor = SVDCompressor(self.layer_idx, self.num_kv_heads, self.head_dim,
+                                   self.rK, self.rV, latent_store=latent_store)
+        compressor.key_basis = tensors["key_basis"]
+        compressor.value_basis_used = tensors["value_basis"]
+        compressor.n_tokens = prompt_tokens
+        prompt_token_ids = tuple(int(token) for token in header["prompt_token_ids"])
+        identity = self.tracker.begin_prefill(block_id, prompt_token_ids)
+        position_rows = int(os.environ.get("SUBMERGE_PD_POSITION_ROWS", "1"))
+        if position_rows not in (1, 3):
+            raise ValueError("compressed PD position rows must be 1 or 3")
+        initial_positions = torch.arange(
+            prompt_tokens, device=positions.device, dtype=positions.dtype)
+        if position_rows == 3:
+            initial_positions = initial_positions.reshape(1, prompt_tokens).repeat(3, 1)
+        state = RequestKVState(
+            identity, compressor, None, None, initial_positions,
+            prefill_index=0, cohort_eligible=False, basis_version=0,
+            prompt_token_ids=prompt_token_ids)
+        key_id = (identity.block_id, identity.generation)
+        self._states[key_id] = state
+        self._active_by_block[block_id] = key_id
+        self.remote_import_count += 1
         return state
 
     def append_decode(self, block_id: int, key: torch.Tensor,
                       value: torch.Tensor, positions: torch.Tensor,
                       block_ids=None, request_key: str | None = None) -> RequestKVState:
         self._check_kv(key, value, positions, decode=True)
-        state = self.get(block_id, request_key=request_key)
+        try:
+            state = self.get(block_id, request_key=request_key)
+        except KeyError:
+            if not os.environ.get("SUBMERGE_PD_IMPORT_FILE"):
+                raise
+            if os.environ.get("SUBMERGE_PD_PACKED_COHORT") == "1":
+                state = self.begin_remote_packed_cohort(block_id, positions, request_key=request_key)
+            else:
+                state = self.begin_remote_decode(block_id, positions, block_ids=block_ids)
         if state.compressor.latent_store is not None and block_ids is not None:
             state.compressor.latent_store.set_block_ids(block_ids)
         if self.retain_reference and not state.reference_retained:
@@ -125,7 +260,13 @@ class RequestStateStore:
         if self.retain_reference:
             state.reference_k = torch.cat([state.reference_k, key], dim=0)
             state.reference_v = torch.cat([state.reference_v, value], dim=0)
-        state.rope_positions = torch.cat([state.rope_positions, positions.detach()], dim=-1)
+        appended_positions = positions.detach()
+        if state.rope_positions.ndim == 2:
+            if appended_positions.ndim == 1:
+                appended_positions = appended_positions.unsqueeze(0)
+            if state.rope_positions.shape[0] == 3 and appended_positions.shape[0] == 1:
+                appended_positions = appended_positions.repeat(3, 1)
+        state.rope_positions = torch.cat([state.rope_positions, appended_positions], dim=-1)
         state.decode_steps += 1
         self._check_token_count(state)
         return state

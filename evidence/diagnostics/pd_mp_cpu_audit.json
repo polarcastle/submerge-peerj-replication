@@ -1,0 +1,51 @@
+{
+  "status": "sequential_pd_mp_reuse_pass",
+  "checks": {
+    "producer_completed": true,
+    "consumer_completed": true,
+    "same_protocol": true,
+    "consumer_first_request_has_external_hits": true,
+    "consumer_first_request_has_no_local_hits": true,
+    "stored_tokens_observed": true,
+    "same_tokens_retrieved": true,
+    "producer_consumer_outputs_match": true
+  },
+  "model": "Qwen2.5-3B-Instruct full-attention functional control",
+  "producer_root": "/home/msi/llm_svd/results_rev7/classroom_pd_fp8_v1/smoke_pd_mp_qwen25_v7",
+  "consumer_root": "/home/msi/llm_svd/results_rev7/classroom_pd_fp8_v1/smoke_pd_mp_qwen25_v7_dconsumer",
+  "producer_protocol_sha256": "e280aed1f6561be6071a6a1dbfc3e6591d75e7594df0b0ead6b8e5f20c7ca3fb",
+  "consumer_warmup_local_hit_tokens": 0.0,
+  "consumer_warmup_external_hit_tokens": 1280.0,
+  "stored_token_events": [
+    1280
+  ],
+  "retrieved_token_events": [
+    1280
+  ],
+  "output_comparison": {
+    "n_requests": 2,
+    "exact_token_match_rate": 1.0,
+    "mean_token_f1": 1.0,
+    "records": [
+      {
+        "request_id": "measurement_00_000",
+        "exact_token_match": true,
+        "token_f1": 1.0
+      },
+      {
+        "request_id": "measurement_00_001",
+        "exact_token_match": true,
+        "token_f1": 1.0
+      }
+    ]
+  },
+  "producer_service_baseline_mib": 272,
+  "consumer_service_baseline_mib": 340,
+  "server_log_sha256": "d55ef176840aff625acb2d4183f324bdc6ff5bfe77b64661ffeea25bd4f41af5",
+  "scope": "one GPU; sequential P/D engines; persistent LMCache MP CPU service",
+  "online_pd_performance_claim_allowed": false,
+  "multi_gpu_claim_allowed": false,
+  "qwen35_hybrid_compatibility_claim_allowed": false,
+  "cache_server_restart_validated": false,
+  "physical_memory_saving_claim_allowed": false
+}

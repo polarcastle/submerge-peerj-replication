@@ -1,0 +1,44 @@
+{
+  "status": "submerge_next_capture_pass",
+  "n_requests": 2,
+  "n_pairs": 1,
+  "request_ids": [
+    "holdout_3_raid_beginner",
+    "holdout_3_raid_advanced"
+  ],
+  "selection_sha256": "34019e6c6bb76999757c21d74b34b57822821119299afb706b1a7c7cb189cd0e",
+  "prompt_spec_id": "submerge_next_holdout_3_raid_v1",
+  "n_snapshots": 16,
+  "snapshot_bytes": 152787360,
+  "actual_prompt_tokens": [
+    1215,
+    1229
+  ],
+  "request_hashes": [
+    "44f1d1a6ef774cd71371033e1d7a91858af1e3b99220aa14e29ce6cabafe6cca",
+    "5604291e097c354ff809fe1a7bdf107a60404e42b84bdcac23f52a23ea193192"
+  ],
+  "output_token_ids": [
+    [
+      5434,
+      887,
+      220,
+      15,
+      1503,
+      524,
+      7042,
+      14109
+    ],
+    [
+      27775,
+      383,
+      279,
+      3199,
+      8129,
+      3766,
+      11,
+      1532
+    ]
+  ],
+  "elapsed_ms": 23182.12258499989
+}

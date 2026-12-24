@@ -1,0 +1,26 @@
+{
+  "request_id": "remote_decode_0",
+  "status": "ok",
+  "queue_delay_ms": 0.0,
+  "prompt_format": "chat_text",
+  "ignore_eos": true,
+  "ttft_ms": 818.0257189960685,
+  "e2e_ms": 1188.2930819992907,
+  "tpot_ms": 52.895337571888895,
+  "completion_tokens": 8,
+  "prompt_tokens": 1215,
+  "cached_prompt_tokens": null,
+  "computed_prompt_tokens": null,
+  "return_token_ids": true,
+  "text": "RAID 0 does not improve fault",
+  "output_token_ids": [
+    5434,
+    887,
+    220,
+    15,
+    1503,
+    524,
+    7042,
+    14109
+  ]
+}

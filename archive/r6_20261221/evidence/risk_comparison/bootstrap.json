@@ -1,0 +1,30 @@
+{
+  "n_boot": 1000,
+  "n_clusters": 90,
+  "seed": 42,
+  "convention": "accepted_b_minus_accepted_a",
+  "safe_recall": {
+    "mean_difference": 0.00938561454709728,
+    "ci95": [
+      -0.010103586889301176,
+      0.02838421214924451
+    ],
+    "n_valid": 1000
+  },
+  "fmr": {
+    "mean_difference": -0.0022461358931649593,
+    "ci95": [
+      -0.01179441515137732,
+      0.008512464615103642
+    ],
+    "n_valid": 1000
+  },
+  "mcnemar_rc_psm_vs_rev6_two_stage": {
+    "n_01_a_correct_only": 8,
+    "n_10_b_correct_only": 13,
+    "n_discordant": 21,
+    "p_value_exact": 0.38331031799316406,
+    "correct_difference_b_minus_a": 0.0040551500405515,
+    "discordant_odds_b_over_a": 1.625
+  }
+}

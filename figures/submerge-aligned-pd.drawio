@@ -1,0 +1,36 @@
+<mxGraphModel adaptiveColors="auto">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="t1" value="1. EXACT ALIGNMENT" style="text;html=1;fontStyle=1;fontSize=16;align=left;fontColor=#3465A4;" vertex="1" parent="1"><mxGeometry x="20" y="5" width="300" height="30" as="geometry"/></mxCell>
+    <mxCell id="a" value="Shifted course prefixes" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FA;strokeColor=#3465A4;fontSize=14;" vertex="1" parent="1"><mxGeometry x="20" y="45" width="210" height="60" as="geometry"/></mxCell>
+    <mxCell id="b" value="Exact token-sequence alignment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F1FA;strokeColor=#3465A4;fontSize=14;" vertex="1" parent="1"><mxGeometry x="270" y="45" width="230" height="60" as="geometry"/></mxCell>
+    <mxCell id="c" value="Matched block?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#9A6700;fontSize=14;" vertex="1" parent="1"><mxGeometry x="550" y="25" width="150" height="100" as="geometry"/></mxCell>
+    <mxCell id="t2" value="2. CORRECT WITH A CAPTURED-STATE PLAN" style="text;html=1;fontStyle=1;fontSize=16;align=left;fontColor=#2E7D32;" vertex="1" parent="1"><mxGeometry x="20" y="175" width="540" height="30" as="geometry"/></mxCell>
+    <mxCell id="d" value="Master subspace projection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F6EC;strokeColor=#2E7D32;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="230" width="220" height="60" as="geometry"/></mxCell>
+    <mxCell id="f" value="Matched low-rank correction" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F6EC;strokeColor=#2E7D32;fontSize=14;" vertex="1" parent="1"><mxGeometry x="300" y="230" width="220" height="60" as="geometry"/></mxCell>
+    <mxCell id="e" value="Unmatched independent residual" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F6EC;strokeColor=#2E7D32;fontSize=14;" vertex="1" parent="1"><mxGeometry x="800" y="230" width="230" height="60" as="geometry"/></mxCell>
+    <mxCell id="g" value="Complete ledger plus alignment map" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F6EC;strokeColor=#2E7D32;fontSize=14;" vertex="1" parent="1"><mxGeometry x="550" y="350" width="240" height="60" as="geometry"/></mxCell>
+    <mxCell id="h" value="Marginal-gain layer allocation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F6EC;strokeColor=#2E7D32;fontSize=14;" vertex="1" parent="1"><mxGeometry x="840" y="350" width="230" height="60" as="geometry"/></mxCell>
+    <mxCell id="t3" value="3. ADMIT, PACK AND TRANSFER" style="text;html=1;fontStyle=1;fontSize=16;align=left;fontColor=#6A3D9A;" vertex="1" parent="1"><mxGeometry x="20" y="475" width="400" height="30" as="geometry"/></mxCell>
+    <mxCell id="i" value="RC-PSM and positive gain" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF3CD;strokeColor=#9A6700;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="515" width="180" height="110" as="geometry"/></mxCell>
+    <mxCell id="j" value="Independent SVD fallback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6A3D9A;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="665" width="190" height="60" as="geometry"/></mxCell>
+    <mxCell id="k" value="Pack basis, corrections, map and private Value" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6A3D9A;fontSize=14;" vertex="1" parent="1"><mxGeometry x="520" y="540" width="230" height="60" as="geometry"/></mxCell>
+    <mxCell id="l" value="NIXL GDN plus packed HTTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6A3D9A;fontSize=14;" vertex="1" parent="1"><mxGeometry x="800" y="540" width="210" height="60" as="geometry"/></mxCell>
+    <mxCell id="m" value="D reconstructs and decodes without model prefill" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#6A3D9A;fontSize=14;" vertex="1" parent="1"><mxGeometry x="1060" y="540" width="240" height="60" as="geometry"/></mxCell>
+    <mxCell id="ab" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="a" target="b"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="bc" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="b" target="c"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="cd" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="c" target="d"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="150"/></Array></mxGeometry></mxCell>
+    <mxCell id="ce" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=1;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="c" target="e"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="df" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="d" target="f"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="fg" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="f" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="eg" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="e" target="g"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="gh" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="g" target="h"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="hi" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="h" target="i"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="955" y="450"/><mxPoint x="130" y="450"/></Array></mxGeometry></mxCell>
+    <mxCell id="ik" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="i" target="k"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="ij" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="i" target="j"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="jk" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;exitX=1;exitY=0.5;entryX=0;entryY=1;" edge="1" parent="1" source="j" target="k"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="255" y="695"/><mxPoint x="255" y="600"/></Array></mxGeometry></mxCell>
+    <mxCell id="kl" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="k" target="l"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="lm" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;" edge="1" parent="1" source="l" target="m"><mxGeometry relative="1" as="geometry"/></mxCell>
+  </root>
+</mxGraphModel>

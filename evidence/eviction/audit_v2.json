@@ -1,0 +1,303 @@
+{
+  "status": "classroom_native_kv_smoke_pass",
+  "protocol_id": "classroom_native_eviction_smoke_v2",
+  "protocol_sha256": "49eadd5fa84ffe97870321859cf2114d1c855530aaf00df391f31045b652e03d",
+  "arms": {
+    "eviction_no_prefix": {
+      "model": "bf16",
+      "kv_cache_dtype": "auto",
+      "prefix_enabled": false,
+      "connector": null,
+      "dtype_verified_in_engine_log": true,
+      "prompt_queries": 0.0,
+      "local_hit_tokens": 0.0,
+      "external_hit_tokens": 0.0,
+      "hit_token_fraction": null,
+      "lmcache_hit_tokens_by_request": [],
+      "lmcache_hit_tokens_total": 0,
+      "persistent_storage": null,
+      "target_after_eviction": {
+        "prompt_tokens": 1444,
+        "ttft_ms": 108.28535400014516,
+        "e2e_ms": 181.02048099990498,
+        "external_hit_tokens": 0.0,
+        "computed_prompt_tokens": 1444,
+        "external_hit_fraction": 0.0
+      },
+      "warm_measurement_exact_token_match": null,
+      "ttft_ms": {
+        "p50": 94.6289630001047,
+        "p95": 108.28535400014516,
+        "p99": 108.28535400014516
+      },
+      "tpot_ms": {
+        "p50": 10.363764714254232,
+        "p95": 10.390732428537117,
+        "p99": 10.390732428537117
+      },
+      "wall_ms": 1183.37890300063,
+      "gpu_peak_mib": 9022,
+      "available_kv_cache_gib": 0.25,
+      "kv_cache_size_tokens": 4096,
+      "kv_cache_max_concurrency": 2.0,
+      "cache_block_size": 576,
+      "host_process_tree_rss_mib_max": 10753.59375,
+      "summary_sha256": "491f17345419c02cfb37bc3f6018aecda749cbadd43c4ff894805f13352e2956"
+    },
+    "eviction_native_prefix": {
+      "model": "bf16",
+      "kv_cache_dtype": "auto",
+      "prefix_enabled": true,
+      "connector": null,
+      "dtype_verified_in_engine_log": true,
+      "prompt_queries": 8926.0,
+      "local_hit_tokens": 0.0,
+      "external_hit_tokens": 0.0,
+      "hit_token_fraction": 0.0,
+      "lmcache_hit_tokens_by_request": [],
+      "lmcache_hit_tokens_total": 0,
+      "persistent_storage": null,
+      "target_after_eviction": {
+        "prompt_tokens": 1444,
+        "ttft_ms": 108.93838400079403,
+        "e2e_ms": 181.74853500022436,
+        "external_hit_tokens": 0.0,
+        "computed_prompt_tokens": 1444,
+        "external_hit_fraction": 0.0
+      },
+      "warm_measurement_exact_token_match": null,
+      "ttft_ms": {
+        "p50": 94.78032100014389,
+        "p95": 108.93838400079403,
+        "p99": 108.93838400079403
+      },
+      "tpot_ms": {
+        "p50": 10.372947000048173,
+        "p95": 10.401450142775762,
+        "p99": 10.401450142775762
+      },
+      "wall_ms": 1187.1966520002388,
+      "gpu_peak_mib": 9042,
+      "available_kv_cache_gib": 0.25,
+      "kv_cache_size_tokens": 2205,
+      "kv_cache_max_concurrency": 1.0769230769230769,
+      "cache_block_size": 576,
+      "host_process_tree_rss_mib_max": 10492.08984375,
+      "summary_sha256": "85da5d0bdbd12034d1d522a3b2c957c3b95371e7ec35ccd27b638769a97f07fc"
+    },
+    "eviction_cpu": {
+      "model": "bf16",
+      "kv_cache_dtype": "auto",
+      "prefix_enabled": true,
+      "connector": "cpu",
+      "dtype_verified_in_engine_log": true,
+      "prompt_queries": 8926.0,
+      "local_hit_tokens": 0.0,
+      "external_hit_tokens": 1152.0,
+      "hit_token_fraction": 0.12906116961684966,
+      "lmcache_hit_tokens_by_request": [],
+      "lmcache_hit_tokens_total": 0,
+      "persistent_storage": null,
+      "target_after_eviction": {
+        "prompt_tokens": 1444,
+        "ttft_ms": 35.262212999441545,
+        "e2e_ms": 108.14372400000138,
+        "external_hit_tokens": 1152.0,
+        "computed_prompt_tokens": 292,
+        "external_hit_fraction": 0.7977839335180056
+      },
+      "warm_measurement_exact_token_match": null,
+      "ttft_ms": {
+        "p50": 96.58643000057054,
+        "p95": 97.70210399983625,
+        "p99": 97.70210399983625
+      },
+      "tpot_ms": {
+        "p50": 10.222353857118703,
+        "p95": 10.411644428651405,
+        "p99": 10.411644428651405
+      },
+      "wall_ms": 1120.2813760000936,
+      "gpu_peak_mib": 9044,
+      "available_kv_cache_gib": 0.25,
+      "kv_cache_size_tokens": 2205,
+      "kv_cache_max_concurrency": 1.0769230769230769,
+      "cache_block_size": 576,
+      "host_process_tree_rss_mib_max": 10615.2734375,
+      "summary_sha256": "425630a63a8af29a9d4e726b5e506108ab7070a0631deca83220dbf4c37d60a7"
+    },
+    "eviction_disk": {
+      "model": "bf16",
+      "kv_cache_dtype": "auto",
+      "prefix_enabled": true,
+      "connector": "disk",
+      "dtype_verified_in_engine_log": true,
+      "prompt_queries": 8926.0,
+      "local_hit_tokens": 0.0,
+      "external_hit_tokens": 1152.0,
+      "hit_token_fraction": 0.12906116961684966,
+      "lmcache_hit_tokens_by_request": [],
+      "lmcache_hit_tokens_total": 0,
+      "persistent_storage": null,
+      "target_after_eviction": {
+        "prompt_tokens": 1444,
+        "ttft_ms": 61.06213600014598,
+        "e2e_ms": 133.90273200002412,
+        "external_hit_tokens": 1152.0,
+        "computed_prompt_tokens": 292,
+        "external_hit_fraction": 0.7977839335180056
+      },
+      "warm_measurement_exact_token_match": null,
+      "ttft_ms": {
+        "p50": 95.89546100050939,
+        "p95": 97.59925299931638,
+        "p99": 97.59925299931638
+      },
+      "tpot_ms": {
+        "p50": 10.291268714224445,
+        "p95": 10.405799428554019,
+        "p99": 10.405799428554019
+      },
+      "wall_ms": 1143.4338720000596,
+      "gpu_peak_mib": 9042,
+      "available_kv_cache_gib": 0.25,
+      "kv_cache_size_tokens": 2205,
+      "kv_cache_max_concurrency": 1.0769230769230769,
+      "cache_block_size": 576,
+      "host_process_tree_rss_mib_max": 11595.6796875,
+      "summary_sha256": "13a358f8ca74f9daa3903286b706c15ee12844b5f5c36bce65b59fba79a2c536"
+    }
+  },
+  "output_comparisons": {
+    "eviction_no_prefix__vs__eviction_native_prefix": {
+      "n_requests": 7,
+      "exact_token_match_rate": 1.0,
+      "mean_token_f1": 1.0,
+      "records": [
+        {
+          "request_id": "measurement_00_001",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_002",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_003",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_004",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_005",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_006",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_007",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        }
+      ]
+    },
+    "eviction_no_prefix__vs__eviction_cpu": {
+      "n_requests": 7,
+      "exact_token_match_rate": 1.0,
+      "mean_token_f1": 1.0,
+      "records": [
+        {
+          "request_id": "measurement_00_001",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_002",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_003",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_004",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_005",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_006",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_007",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        }
+      ]
+    },
+    "eviction_no_prefix__vs__eviction_disk": {
+      "n_requests": 7,
+      "exact_token_match_rate": 1.0,
+      "mean_token_f1": 1.0,
+      "records": [
+        {
+          "request_id": "measurement_00_001",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_002",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_003",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_004",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_005",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_006",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        },
+        {
+          "request_id": "measurement_00_007",
+          "exact_token_match": true,
+          "token_f1": 1.0
+        }
+      ]
+    }
+  },
+  "errors": [],
+  "scope": "short synthetic native-vLLM capability smoke; not classroom quality or production serving evidence",
+  "submerge_gain_attribution_allowed": false,
+  "multi_gpu_pd_claim_allowed": false
+}
